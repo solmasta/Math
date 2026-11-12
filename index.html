@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Kids, $15 Each — Sales Tax Challenge</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #1c2434;
+    --muted: #5b6474;
+    --accent: #2e6fe0;
+    --accent-dark: #1f4fb0;
+    --accent2: #a24fd1;
+    --accent2-dark: #7c34a8;
+    --good: #1f8a4c;
+    --good-bg: #e7f6ec;
+    --bad: #c23b3b;
+    --bad-bg: #fdecec;
+    --line: #e4e8f0;
+    --step-bg: #eef3ff;
+    --step-bg2: #f6eefc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 20px 14px 48px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 18px; }
+  header h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  header p { color: var(--muted); margin: 0; font-size: 0.92rem; }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 1px 3px rgba(20,30,60,0.06), 0 8px 24px rgba(20,30,60,0.05);
+    margin-bottom: 16px;
+  }
+
+  .budget-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--step-bg);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+  .budget-row .label { font-size: 0.82rem; color: var(--muted); }
+  .budget-row .value { font-size: 1.3rem; font-weight: 700; color: var(--accent-dark); }
+
+  .kids-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 560px) {
+    .kids-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .kid-col { border-radius: 14px; padding: 14px; }
+  .kid-col.kid1 { background: var(--step-bg); border: 2px solid #d7e3fb; }
+  .kid-col.kid2 { background: var(--step-bg2); border: 2px solid #ead9f5; }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .card-head input.kid-name {
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 2px 0;
+    min-width: 0;
+    flex: 1;
+  }
+  .card-head input.kid-name:focus { outline: none; border-bottom: 2px solid var(--accent); }
+  .kid-budget-chip {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    background: #fff;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .kid2 .kid-budget-chip { color: var(--accent2-dark); }
+
+  .item-row {
+    display: grid;
+    grid-template-columns: 1fr 86px 28px;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .item-row input[type="text"] {
+    padding: 7px 8px;
+    border: 2px solid var(--line);
+    border-radius: 7px;
+    font-size: 0.85rem;
+    width: 100%;
+    color: var(--ink);
+    background: #fff;
+  }
+  .item-row .price-box {
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--line);
+    border-radius: 7px;
+    padding: 0 6px;
+    background: #fff;
+  }
+  .item-row .price-box span { color: var(--muted); font-size: 0.82rem; margin-right: 2px; }
+  .item-row input[type="number"] {
+    border: none;
+    padding: 7px 0;
+    font-size: 0.85rem;
+    width: 100%;
+    font-weight: 600;
+    color: var(--ink);
+    -moz-appearance: textfield;
+    background: transparent;
+  }
+  .item-row input:focus { outline: none; border-color: var(--accent); }
+  .item-row .price-box:focus-within { border-color: var(--accent); }
+  .remove-btn {
+    background: #fff;
+    color: var(--bad);
+    border: none;
+    border-radius: 7px;
+    width: 28px;
+    height: 32px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .add-row { display: flex; justify-content: center; margin: 4px 0 10px; }
+  .add-item-btn {
+    background: #fff;
+    color: var(--accent-dark);
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .kid2 .add-item-btn { color: var(--accent2-dark); }
+  .add-item-btn:active { filter: brightness(0.95); }
+
+  .steps { display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 0.8rem;
+  }
+  .step .name { color: var(--muted); }
+  .step .formula { font-size: 0.64rem; color: var(--muted); display: block; margin-top: 1px; }
+  .step .num { font-weight: 700; font-size: 0.88rem; }
+
+  .step.total { border: 2px solid var(--accent); }
+  .kid2 .step.total { border: 2px solid var(--accent2); }
+  .step.total .num { color: var(--accent-dark); font-size: 1rem; }
+  .kid2 .step.total .num { color: var(--accent2-dark); }
+
+  .result-banner {
+    margin-top: 8px;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-weight: 700;
+    text-align: center;
+    font-size: 0.82rem;
+  }
+  .result-banner.good { background: var(--good-bg); color: var(--good); }
+  .result-banner.bad { background: var(--bad-bg); color: var(--bad); }
+  .result-banner .sub { display: block; font-weight: 500; font-size: 0.72rem; margin-top: 3px; opacity: 0.85; }
+
+  .combined-strip {
+    margin-top: 16px;
+    background: #1c2434;
+    color: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .combined-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .combined-row:last-child { border-bottom: none; }
+  .combined-row .num { font-weight: 700; }
+  .combined-row.grand { font-size: 1rem; padding-top: 10px; }
+  .combined-row.grand .num { font-size: 1.1rem; }
+  .combined-banner {
+    margin-top: 10px;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-weight: 700;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+  .combined-banner.good { background: rgba(31,138,76,0.25); color: #8fe4b0; }
+  .combined-banner.bad { background: rgba(194,59,59,0.25); color: #ff9d9d; }
+
+  .teach-card p { font-size: 0.88rem; color: var(--muted); margin: 0 0 10px; line-height: 1.4; }
+  .teach-card ol { margin: 0; padding-left: 20px; font-size: 0.9rem; line-height: 1.6; color: var(--ink); }
+  .teach-card li { margin-bottom: 6px; }
+  .teach-card .highlight { color: var(--accent-dark); font-weight: 700; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🛍️ Two Kids, $15 Each — Sales Tax Challenge</h1>
+    <p>Cook County, Chicago — sales tax rate 10.5%</p>
+  </header>
+
+  <div class="budget-row">
+    <div>
+      <div class="label">Total given</div>
+      <div class="value">$30.00</div>
+    </div>
+    <div style="text-align:center;">
+      <div class="label">Per kid</div>
+      <div class="value">$15.00</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="label">Tax rate</div>
+      <div class="value">10.5%</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kids-grid">
+      <div class="kid-col kid1" data-kid="1">
+        <div class="card-head">
+          <input type="text" class="kid-name" value="Jude">
+          <span class="kid-budget-chip">$15.00</span>
+        </div>
+        <div class="itemList"></div>
+        <div class="add-row"><button class="add-item-btn">+ Add item</button></div>
+        <div class="steps">
+          <div class="step"><div><span class="name">Subtotal</span><span class="formula">items added together</span></div><div class="num outSubtotal">$0.00</div></div>
+          <div class="step"><div><span class="name">Tax</span><span class="formula">subtotal × 10.5%</span></div><div class="num outTax">$0.00</div></div>
+          <div class="step total"><div><span class="name">Total</span><span class="formula">subtotal + tax</span></div><div class="num outTotal">$0.00</div></div>
+        </div>
+        <div class="result-banner good"><span class="resultMain">—</span><span class="sub resultSub"></span></div>
+      </div>
+
+      <div class="kid-col kid2" data-kid="2">
+        <div class="card-head">
+          <input type="text" class="kid-name" value="Child 2">
+          <span class="kid-budget-chip">$15.00</span>
+        </div>
+        <div class="itemList"></div>
+        <div class="add-row"><button class="add-item-btn">+ Add item</button></div>
+        <div class="steps">
+          <div class="step"><div><span class="name">Subtotal</span><span class="formula">items added together</span></div><div class="num outSubtotal">$0.00</div></div>
+          <div class="step"><div><span class="name">Tax</span><span class="formula">subtotal × 10.5%</span></div><div class="num outTax">$0.00</div></div>
+          <div class="step total"><div><span class="name">Total</span><span class="formula">subtotal + tax</span></div><div class="num outTotal">$0.00</div></div>
+        </div>
+        <div class="result-banner good"><span class="resultMain">—</span><span class="sub resultSub"></span></div>
+      </div>
+    </div>
+
+    <div class="combined-strip">
+      <div class="combined-row"><span id="cName1">Jude</span> spent <span class="num" id="cTotal1">$0.00</span></div>
+      <div class="combined-row"><span id="cName2">Child 2</span> spent <span class="num" id="cTotal2">$0.00</span></div>
+      <div class="combined-row grand"><span>Total of both $15 budgets ($30.00)</span><span class="num" id="cGrandTotal">$0.00</span></div>
+      <div class="combined-banner good" id="cBanner"><span id="cBannerText">—</span></div>
+    </div>
+  </div>
+
+  <div class="card teach-card">
+    <h2 style="font-size:1rem;margin:0 0 10px;">📝 The 3-step method (per person)</h2>
+    <ol>
+      <li>Add up that kid's item prices to get their <span class="highlight">subtotal</span> — tax isn't on the price tag yet.</li>
+      <li>Find their <span class="highlight">tax</span>: multiply their subtotal by 10.5% (as a decimal, 0.105).</li>
+      <li>Add tax to subtotal for their <span class="highlight">total</span>, then check it against their own $15 — each kid's tax is figured separately, since they're paying separately.</li>
+    </ol>
+    <p style="margin-top:10px;">Even though $30 was handed out total, each $15 is its own budget — one kid going over doesn't borrow from the other kid's $15.</p>
+  </div>
+
+  <footer>Edit names, items, or prices in either column — every number updates live.</footer>
+</div>
+
+<script>
+(function() {
+  var TAX_RATE = 0.105;
+  var KID_BUDGET = 15.00;
+
+  function fmt(n) { return '$' + n.toFixed(2); }
+  function fmtCents(c) { return '$' + (c / 100).toFixed(2); }
+
+  var kidCols = document.querySelectorAll('.kid-col[data-kid]');
+  var kidState = {};
+
+  kidCols.forEach(function(col) {
+    var kidNum = col.getAttribute('data-kid');
+    var itemList = col.querySelector('.itemList');
+    var addBtn = col.querySelector('.add-item-btn');
+    var outSubtotal = col.querySelector('.outSubtotal');
+    var outTax = col.querySelector('.outTax');
+    var outTotal = col.querySelector('.outTotal');
+    var banner = col.querySelector('.result-banner');
+    var resultMain = col.querySelector('.resultMain');
+    var resultSub = col.querySelector('.resultSub');
+    var nameInput = col.querySelector('.kid-name');
+
+    function addItemRow(name, price) {
+      var row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML =
+        '<input type="text" class="item-name" placeholder="Item name">' +
+        '<div class="price-box"><span>$</span><input type="number" class="item-price" min="0" step="0.01" inputmode="decimal"></div>' +
+        '<button class="remove-btn" title="Remove item">&times;</button>';
+      // Set values via the DOM (not innerHTML) so item names can't inject markup.
+      row.querySelector('.item-name').value = name;
+      row.querySelector('.item-price').value = price.toFixed(2);
+      itemList.appendChild(row);
+
+      row.querySelector('.item-price').addEventListener('input', recalc);
+      row.querySelector('.item-name').addEventListener('input', recalc);
+      row.querySelector('.remove-btn').addEventListener('click', function() {
+        row.remove(); recalc();
+      });
+    }
+
+    function recalc() {
+      var rows = itemList.querySelectorAll('.item-row');
+      var subtotalCents = 0;
+      rows.forEach(function(row) {
+        var p = parseFloat(row.querySelector('.item-price').value);
+        if (!isNaN(p) && p > 0) subtotalCents += Math.round(p * 100);
+      });
+      // Round subtotal and tax to whole cents BEFORE adding, so the
+      // displayed numbers always add up exactly (no floating-point drift).
+      var taxCents = Math.round(subtotalCents * TAX_RATE);
+      var totalCents = subtotalCents + taxCents;
+      var remainingCents = Math.round(KID_BUDGET * 100) - totalCents;
+
+      outSubtotal.textContent = fmtCents(subtotalCents);
+      outTax.textContent = fmtCents(taxCents);
+      outTotal.textContent = fmtCents(totalCents);
+
+      if (totalCents <= Math.round(KID_BUDGET * 100)) {
+        banner.className = 'result-banner good';
+        resultMain.textContent = '✅ Affordable on $15';
+        resultSub.textContent = fmtCents(remainingCents) + ' left over';
+      } else {
+        banner.className = 'result-banner bad';
+        resultMain.textContent = '❌ Over the $15 budget';
+        resultSub.textContent = fmtCents(Math.abs(remainingCents)) + ' more than $15';
+      }
+
+      kidState[kidNum].totalCents = totalCents;
+      updateCombined();
+    }
+
+    addBtn.addEventListener('click', function() { addItemRow('', 0); recalc(); });
+    nameInput.addEventListener('input', updateCombined);
+
+    kidState[kidNum] = { totalCents: 0, nameInput: nameInput };
+
+    if (kidNum === '1') {
+      addItemRow('Toy', 9.00);
+      addItemRow('Candy', 4.00);
+    } else {
+      addItemRow('Book', 6.50);
+      addItemRow('Sticker pack', 3.00);
+    }
+    recalc();
+  });
+
+  function updateCombined() {
+    var name1 = kidState['1'].nameInput.value || 'Kid 1';
+    var name2 = kidState['2'].nameInput.value || 'Kid 2';
+    var total1Cents = kidState['1'].totalCents;
+    var total2Cents = kidState['2'].totalCents;
+    var grandCents = total1Cents + total2Cents;
+    var budgetCents = Math.round(KID_BUDGET * 100);
+
+    document.getElementById('cName1').textContent = name1;
+    document.getElementById('cName2').textContent = name2;
+    document.getElementById('cTotal1').textContent = fmtCents(total1Cents);
+    document.getElementById('cTotal2').textContent = fmtCents(total2Cents);
+    document.getElementById('cGrandTotal').textContent = fmtCents(grandCents);
+
+    var cBanner = document.getElementById('cBanner');
+    var cBannerText = document.getElementById('cBannerText');
+    var bothOk = total1Cents <= budgetCents && total2Cents <= budgetCents;
+
+    if (bothOk) {
+      cBanner.className = 'combined-banner good';
+      cBannerText.textContent = '✅ Both kids stayed within their own $15 — ' + fmtCents(3000 - grandCents) + ' left over overall';
+    } else {
+      cBanner.className = 'combined-banner bad';
+      var who = [];
+      if (total1Cents > budgetCents) who.push(name1);
+      if (total2Cents > budgetCents) who.push(name2);
+      cBannerText.textContent = '❌ ' + who.join(' and ') + ' went over their own $15 budget';
+    }
+  }
+})();
+</script>
+</body>
+</html>
