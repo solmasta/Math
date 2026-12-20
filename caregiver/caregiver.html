@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Caregiver Organizer</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .slots td { vertical-align: top; }
+  .tick { display:flex; gap:10px; align-items:center; font-size:10.5pt; padding: 7px 0; border-bottom:1px solid var(--line); }
+  .tick .chk { width:14px; height:14px; }
+  .tick span.w { flex:1; } .tick span.where { width: 45%; border-bottom: 1px dotted var(--line); height: 14px; }
+  .brand { position:absolute; bottom: 0.7in; left: 1in; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight:600; }
+</style>
+</head>
+<body>
+<div id="book"></div>
+<script>
+const TITLE = "The Caregiver Organizer";
+const pages = [];
+const foot = (n) => `<div class="foot"><span>${TITLE} · Kind Keeping With Love</span><span>${n}</span></div>`;
+const header = (title, tag, sub) => `<div class="ph"><h2>${title}</h2><span class="tag">${tag}</span></div>${sub ? `<p class="sub">${sub}</p>` : ""}`;
+const rows = (cols, n, h) => Array.from({length:n}, () => `<tr style="height:${h}in">${cols.map(()=>"<td></td>").join("")}</tr>`).join("");
+const tablePage = (title, tag, sub, cols, widths, n, h) =>
+  `${header(title, tag, sub)}<div class="fill"><table><thead><tr>${cols.map((c,i)=>`<th style="width:${widths[i]}%">${c}</th>`).join("")}</tr></thead><tbody>${rows(cols,n,h)}</tbody></table></div>`;
+const lines = (n) => `<div class="lines">${"<div></div>".repeat(n)}</div>`;
+const fields = (list) => list.map(f=>`<div class="field"><label>${f}</label><span></span></div>`).join("");
+
+// 1. Cover
+pages.push({cls:"cover", html:`
+  <div class="kicker">For the people who care</div>
+  <h1>The Caregiver<br>Organizer</h1>
+  <p>One place for the medications, appointments, helpers and paperwork, so you can focus on the person you love.</p>
+  <div class="rule"></div>
+  <div class="field"><label>Caring for</label><span></span></div>
+  <div class="field"><label>Caregiver</label><span></span></div>
+  <div class="contents">
+    How to use this organizer<br>About the person I care for<br>Care team &amp; contacts<br>Medication schedule<br>Daily care log<br>
+    Appointments &amp; rides<br>Questions for the care team<br>Weekly help schedule<br>The "yes" list<br>Calls &amp; paperwork log<br>
+    Important documents<br>Monthly calendar<br>Caregiver check-in<br>Notes
+  </div>
+  <div class="brand">Kind Keeping With Love</div>`});
+
+// 2. How to use
+pages.push({html:`${header("How to use this", "Start here")}
+  <div class="intro">
+    <p>Caring for someone with a serious illness is a full-time job that no one trains you for. There are medications to give, appointments to drive to, calls to make, and people offering help who need to be told what to do. This organizer holds all of it, so you don't have to carry it all in your head.</p>
+    <ol>
+      <li><b>Fill in "About the person I care for" first.</b> If anyone else steps in, even for one afternoon, they'll have what they need.</li>
+      <li><b>Use the daily care log for handoffs.</b> When another family member takes a shift, they can see what's been given, eaten, and noticed.</li>
+      <li><b>Say yes to help, and be specific.</b> When people ask "what can I do?", point them to the weekly help schedule and the "yes" list.</li>
+      <li><b>Write down every call.</b> Insurance, pharmacy, hospital billing. Note who you spoke to and what they promised.</li>
+      <li><b>Check in with yourself weekly.</b> You can't pour from an empty cup. The caregiver check-in page is there for you.</li>
+    </ol>
+    <p>Print extra copies of the pages you use most. Use as much or as little as helps.</p>
+  </div>
+  <p class="note">This organizer is for personal record-keeping only and is not medical, legal or financial advice. Always follow the guidance of the care team. For printing: US Letter, "fit to page." Personal use only. Please don't resell or redistribute.</p>`});
+
+// 3. About the person
+pages.push({html:`${header("About the person I care for", "Emergency info", "Keep this page at the front. Anyone stepping in should read it first.")}
+  <div class="grid2" style="margin-bottom:14px">
+    <div class="box"><h3>Basics</h3>${fields(["Full name","Date of birth","Address","Diagnosis","Allergies","Preferred hospital"])}</div>
+    <div class="box"><h3>Emergency contacts</h3>${fields(["Name","Phone","Name","Phone","After-hours line","Pharmacy"])}</div>
+  </div>
+  <div class="grid2" style="margin-bottom:14px">
+    <div class="box"><h3>Daily routine</h3>${fields(["Wakes up","Meals","Naps","Bedtime"])}${lines(2)}</div>
+    <div class="box"><h3>What helps them feel better</h3>${lines(7)}</div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>Mobility &amp; special needs</h3>${lines(4)}</div>
+    <div class="box"><h3>Call the doctor right away if…</h3>${lines(4)}</div>
+  </div>`});
+
+// 4. Care team
+pages.push({html: tablePage("Care team & contacts", "Contacts", "Doctors, nurses, pharmacy, home health, social worker, insurance, and family.",
+  ["Role","Name","Phone","Notes (best time, portal, address)"], [20,24,20,36], 14, 0.55)});
+
+// 5. Medication schedule
+pages.push({html: tablePage("Medication schedule", "Medications", "The master list. Update it whenever anything changes.",
+  ["Medication","Dose","Times","With food?","Purpose","Refill / pharmacy"], [20,11,15,11,21,22], 16, 0.48)});
+
+// 6. Daily care log
+pages.push({html: tablePage("Daily care log", "Date ____________", "For shift handoffs: anyone can see what happened today at a glance.",
+  ["Time","Meds given","Food / fluids","Symptoms / mood","Initials"], [10,26,20,34,10], 14, 0.55)});
+
+// 7. Appointments & rides
+pages.push({html: tablePage("Appointments & rides", "Appointments", "Who's driving, what to bring, and what was said.",
+  ["Date & time","Where / with whom","Driver","Bring","Notes & next steps"], [13,22,13,17,35], 10, 0.78)});
+
+// 8. Questions
+{
+  const q = Array.from({length:6}, (_, i) => `<div style="margin-bottom:10px"><div class="field" style="margin-bottom:4px"><label>Q${i+1}</label><span></span></div><div class="lines" style="padding-left:30px"><div style="height:0.3in"></div><div style="height:0.3in"></div></div></div>`).join("");
+  pages.push({html:`${header("Questions for the care team", "Appointment ____________", "Write questions as they come up. Fill in answers during the visit.")}
+    ${q}
+    <div class="box" style="margin-top:auto"><h3>Questions caregivers often forget to ask</h3>
+      <div style="font-size:9pt;line-height:1.7;color:var(--muted)">What warning signs mean we should call or go to the ER? · Who do we call after hours? · Can we get home health, equipment or a hospital bed? · Is there a social worker or financial navigator? · Is palliative care available to help with comfort? · What support is there for caregivers?</div>
+    </div>`});
+}
+
+// 9. Weekly help schedule
+{
+  const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const slots = ["Morning","Afternoon","Evening","Overnight"];
+  const r = days.map(d => `<tr style="height:1.05in"><td style="font-weight:600">${d}</td>${slots.map(()=>`<td><div style="font-size:7.5pt;color:var(--muted)">Who:</div><div style="border-bottom:1px solid var(--line);height:16px"></div><div style="font-size:7.5pt;color:var(--muted);margin-top:6px">Task:</div></td>`).join("")}</tr>`).join("");
+  pages.push({html:`${header("Weekly help schedule", "Week of ____________", "Fill in who is covering each part of the day. Share a photo of this page with your helpers.")}
+    <div class="fill"><table class="slots"><thead><tr><th style="width:10%">Day</th>${slots.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${r}</tbody></table></div>`});
+}
+
+// 10. Yes list
+{
+  const ideas = ["Bring a meal (note allergies)","Grocery run","Pharmacy pickup","Drive to an appointment","Sit with them so I can rest","School pickup / childcare","Laundry","Clean the kitchen or bathroom","Mow, shovel, yard work","Walk or feed the pet","Make phone calls for me","Visit and keep them company"];
+  pages.push({html:`${header('The "yes" list', "Support", 'When someone asks "how can I help?", hand them this list and let them choose.')}
+    <div class="fill"><table><thead><tr><th style="width:38%">Ways to help</th><th style="width:24%">Who said yes</th><th style="width:18%">When</th><th style="width:12%">Phone</th><th style="width:8%">Done</th></tr></thead>
+    <tbody>${ideas.concat(["","",""]).map(t=>`<tr style="height:0.52in"><td>${t}</td><td></td><td></td><td></td><td style="text-align:center"><span class="chk"></span></td></tr>`).join("")}</tbody></table></div>`});
+}
+
+// 11. Calls log
+pages.push({html: tablePage("Calls & paperwork log", "Paperwork", "Insurance, billing, pharmacy, benefits. Always write down who you spoke to and any reference number.",
+  ["Date","Who I called","Person / ref #","What was said","Follow up by"], [10,20,18,38,14], 13, 0.58)});
+
+// 12. Important documents
+{
+  const docs = ["Insurance cards (front & back)","Photo ID","Medication list (current)","Health care power of attorney","Financial power of attorney","Advance directive / living will","HIPAA release form","POLST / DNR (if any)","Will","Bank & bill account info","Social Security / disability papers","Life insurance policies","Passwords (kept safely)","Funeral or end-of-life wishes (if discussed)"];
+  pages.push({html:`${header("Important documents", "Checklist", "Know where everything is kept before you need it.")}
+    <div style="display:flex;gap:10px;font-size:8pt;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding-bottom:4px;border-bottom:2px solid var(--line)"><span style="width:14px"></span><span style="flex:1">Document</span><span style="width:45%">Where it's kept</span></div>
+    ${docs.map(d=>`<div class="tick"><span class="chk"></span><span class="w">${d}</span><span class="where"></span></div>`).join("")}
+    <p class="note">Ask the care team or a social worker about free legal help for powers of attorney and advance directives.</p>`});
+}
+
+// 13. Calendar
+{
+  const d = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const r = Array.from({length:6}, () => `<tr>${d.map(()=>"<td></td>").join("")}</tr>`).join("");
+  pages.push({html:`${header("Month: ____________", "Calendar", "Appointments, treatments, who's helping, and good days too.")}
+    <div class="fill"><table class="cal" style="height:100%"><thead><tr>${d.map(x=>`<th>${x.slice(0,3)}</th>`).join("")}</tr></thead><tbody>${r}</tbody></table></div>`});
+}
+
+// 14. Caregiver check-in
+{
+  const items = ["I slept at least 6 hours most nights","I ate real meals","I got outside or moved my body","I talked to someone about how I'm doing","I asked for, or accepted, help","I did one small thing just for me"];
+  const days = ["M","T","W","T","F","S","S"];
+  pages.push({html:`${header("Caregiver check-in", "This one's for you", "Caring for yourself is part of caring for them. Check off what you managed. No guilt for the rest.")}
+    <table style="margin-bottom:16px"><thead><tr><th style="width:44%">This week…</th>${days.map(d=>`<th style="text-align:center">${d}</th>`).join("")}</tr></thead>
+    <tbody>${items.map(t=>`<tr style="height:0.48in"><td>${t}</td>${days.map(()=>`<td style="text-align:center"><span class="chk"></span></td>`).join("")}</tr>`).join("")}</tbody></table>
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="box"><h3>How I'm feeling (circle)</h3><div class="scale" style="gap:10px;margin:6px 0 10px">${[1,2,3,4,5].map(n=>`<i style="width:28px;height:28px;font-size:10pt">${n}</i>`).join("")}</div><div style="font-size:8.5pt;color:var(--muted)">1 = running on empty · 5 = doing okay</div></div>
+      <div class="box"><h3>One thing I need help with</h3>${lines(3)}</div>
+    </div>
+    <div class="box" style="margin-bottom:14px"><h3>What's weighing on me</h3>${lines(5)}</div>
+    <p class="note">If you're struggling, you're not alone, and you don't have to hold it all. Talk to the care team's social worker about caregiver support. In the US, call or text <b>988</b> any time if you're in crisis or need someone to talk to.</p>`});
+}
+
+// 15. Notes
+pages.push({html:`${header("Notes", "Notes")}${lines(25)}`});
+
+document.getElementById("book").innerHTML = pages.map((p, i) =>
+  `<section class="page ${p.cls||""}">${p.html}${i>0 ? foot(i+1) : ""}</section>`).join("");
+</script>
+</body>
+</html>
