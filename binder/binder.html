@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Important Info Binder</title>
+<link rel="stylesheet" href="../caregiver/style.css">
+<style>
+  .tick { display:flex; gap:10px; align-items:center; font-size:10pt; padding: 8.5px 0; border-bottom:1px solid var(--line); }
+  .tick .chk { width:13px; height:13px; }
+  .tick span.w { width: 42%; } .tick span.where { flex:1; border-bottom: 1px dotted var(--line); height: 14px; }
+  .sec { font-size: 9pt; text-transform: uppercase; letter-spacing:.1em; color: var(--accent); font-weight: 700; margin: 14px 0 6px; }
+  .grid3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .fillgrid { flex:1; grid-template-rows: 1fr 1fr; min-height:0; }
+  .fillgrid .box, .stretch .box { display:flex; flex-direction:column; justify-content:space-evenly; }
+  .stretch { flex:1; min-height:0; }
+  .brand { position:absolute; bottom: 0.7in; left: 1in; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight:600; }
+  .callout { background: var(--soft); border-radius: 8px; padding: 10px 14px; font-size: 9pt; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div id="book"></div>
+<script>
+const TITLE = "The Important Info Binder";
+const pages = [];
+const foot = (n) => `<div class="foot"><span>${TITLE} · Kind Keeping With Love</span><span>${n}</span></div>`;
+const header = (title, tag, sub) => `<div class="ph"><h2>${title}</h2><span class="tag">${tag}</span></div>${sub ? `<p class="sub">${sub}</p>` : ""}`;
+const lines = (n) => `<div class="lines">${"<div></div>".repeat(n)}</div>`;
+const fields = (list) => list.map(f=>`<div class="field"><label>${f}</label><span></span></div>`).join("");
+const table = (cols, widths, n, h, fill) => `<${fill ? 'div class="fill"' : 'div'}><table><thead><tr>${cols.map((c,i)=>`<th style="width:${widths[i]}%">${c}</th>`).join("")}</tr></thead><tbody>${Array.from({length:n},()=>`<tr style="height:${h}in">${cols.map(()=>"<td></td>").join("")}</tr>`).join("")}</tbody></table></div>`;
+const tablePage = (title, tag, sub, cols, widths, n, h, extra="") => ({ html: header(title, tag, sub) + extra + table(cols, widths, n, h, true) });
+const checklist = (items, colA="Item", colB="Where it's kept") => `<div style="display:flex;gap:10px;font-size:8pt;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding-bottom:4px;border-bottom:2px solid var(--line)"><span style="width:13px"></span><span style="width:42%">${colA}</span><span>${colB}</span></div>` + items.map(d=>`<div class="tick"><span class="chk"></span><span class="w">${d}</span><span class="where"></span></div>`).join("");
+
+// 1 Cover
+pages.push({cls:"cover", html:`
+  <div class="kicker">Household &amp; emergency organizer</div>
+  <h1>The Important<br>Info Binder</h1>
+  <p>Everything your family would need to know, in one place, so no one is left searching when it matters most.</p>
+  <div class="rule"></div>
+  <div class="field"><label>Prepared by</label><span></span></div>
+  <div class="field"><label>Last updated</label><span></span></div>
+  <div class="contents">
+    Start here<br>Personal information<br>Key contacts<br>Family &amp; dependents<br>Medical information<br>Bank accounts<br>
+    Retirement &amp; investments<br>Insurance policies<br>Monthly bills<br>Debts &amp; loans<br>Home information<br>Vehicles<br>
+    Online accounts<br>Important documents<br>Pets<br>Care plan for my children<br>My wishes<br>People to notify<br>Notes
+  </div>
+  <div class="brand">Kind Keeping With Love</div>`});
+
+// 2 Start here
+pages.push({html:`${header("Start here", "How to use")}
+  <div class="intro">
+    <p>If something happened to you tomorrow (an accident, an illness, a hospital stay), would your family know which bills to pay, where the insurance papers are, or who to call? This binder makes sure they would.</p>
+    <ol>
+      <li><b>Go one page at a time.</b> You don't have to finish in a day. Even a few pages is a huge help.</li>
+      <li><b>Write where things are, not just what they are.</b> "Policy is in the gray file box, top shelf of the hall closet" is perfect.</li>
+      <li><b>Protect sensitive information.</b> Write only the last 4 digits of account and Social Security numbers. For passwords, write a hint or where they're stored, never the password itself.</li>
+      <li><b>Keep it somewhere safe,</b> like a fireproof box or locked drawer, and tell one or two trusted people where it is.</li>
+      <li><b>Review it once a year,</b> or whenever something big changes: a new job, a move, a new baby, a new account.</li>
+    </ol>
+  </div>
+  <div class="box" style="margin-top:10px"><h3>Who knows where this binder is</h3>${fields(["Name","Phone","Name","Phone"])}</div>
+  <p class="note">This organizer is for personal record-keeping only. It is not legal, financial or medical advice and does not replace a will, power of attorney or other legal documents. For printing: US Letter, "fit to page." Personal use only. Please don't resell or redistribute.</p>`});
+
+// 3 Personal info
+{
+  const p = ["Full legal name","Other names used","Date of birth","Place of birth","SSN (last 4 only)","Driver's license #","Cell phone","Email","Employer","Work phone","Blood type","Military service"];
+  pages.push({html:`${header("Personal information", "About us")}
+    <div class="grid2 stretch" style="margin-bottom:14px">
+      <div class="box"><h3>Me</h3>${fields(p)}</div>
+      <div class="box"><h3>Spouse / partner</h3>${fields(p)}</div>
+    </div>
+    <div class="box"><h3>Home</h3>${fields(["Address","Home phone","Lived here since"])}</div>`});
+}
+
+// 4 Key contacts
+pages.push(tablePage("Key contacts", "Contacts", "The people your family should call first.",
+  ["Role","Name","Phone","Email / notes"], [24,24,18,34], 0, 0,
+  `<div><table><thead><tr><th style="width:24%">Role</th><th style="width:24%">Name</th><th style="width:18%">Phone</th><th style="width:34%">Email / notes</th></tr></thead><tbody>${
+    ["Emergency contact","Emergency contact","Primary doctor","Lawyer","Accountant / tax preparer","Financial advisor","Insurance agent","Employer / HR","Executor of my will","Faith leader","Neighbor","Babysitter / childcare","",""].map(r=>`<tr style="height:0.52in"><td>${r}</td><td></td><td></td><td></td></tr>`).join("")
+  }</tbody></table></div>`));
+pages[pages.length-1].html = pages[pages.length-1].html.replace(/<div class="fill">[\s\S]*$/, "");
+
+// 5 Family & dependents
+{
+  const kid = `<div class="box"><h3>Child / dependent</h3>${fields(["Name","Date of birth","School & teacher","Doctor","Allergies / meds","Best friend's parent"])}</div>`;
+  pages.push({html:`${header("Family & dependents", "Family", "Children, or anyone else who depends on you.")}
+    <div class="grid2 fillgrid" style="gap:14px">${kid}${kid}${kid}${kid}</div>`});
+}
+
+// 6 Medical
+pages.push(tablePage("Medical information", "Health", "For each person in the household.",
+  ["Name","Conditions","Medications & doses","Allergies","Doctor & phone"], [16,22,24,16,22], 9, 0.9));
+
+// 7 Banks
+pages.push(tablePage("Bank accounts", "Finances", "Checking, savings, CDs. Write the last 4 digits only.",
+  ["Bank","Account type","Last 4","Owner(s) / beneficiary","Online login stored at","Phone"], [17,13,8,22,24,16], 12, 0.62));
+
+// 8 Retirement & investments
+pages.push(tablePage("Retirement & investments", "Finances", "401(k), IRA, pension, brokerage, HSA, college savings, crypto.",
+  ["Institution","Account type","Last 4","Beneficiary","Contact / notes"], [22,18,9,22,29], 12, 0.62));
+
+// 9 Insurance
+pages.push(tablePage("Insurance policies", "Insurance", "Life (including through work), health, disability, home, auto, long-term care.",
+  ["Type","Company","Policy #","Beneficiary","Agent / phone","Where policy is kept"], [12,17,14,17,19,21], 12, 0.62));
+
+// 10 Bills
+pages.push(tablePage("Monthly bills", "Bills", "So the lights stay on and nothing gets missed.",
+  ["Bill","Company","Amount","Due date","Autopay?","Paid from (account)"], [18,22,11,11,11,27], 16, 0.47));
+
+// 11 Debts
+pages.push(tablePage("Debts & loans", "Finances", "Mortgage, car loans, credit cards, student loans, medical payment plans.",
+  ["Lender","Type","Last 4","Balance (approx.)","Monthly payment","Contact"], [20,15,9,16,16,24], 13, 0.56));
+
+// 12 Home
+pages.push({html:`${header("Home information", "Home", "What someone would need to look after your home.")}
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="box"><h3>Mortgage or lease</h3>${fields(["Lender / landlord","Phone","Payment & due date","Papers kept at"])}</div>
+    <div class="box"><h3>Where to find</h3>${fields(["Water shut-off","Breaker panel","Gas shut-off","Spare keys"])}</div>
+  </div>
+  <div class="sec">Utilities &amp; services</div>
+  ${table(["Service","Company","Account # (last 4)","Phone"], [24,30,22,24], 6, 0.42)}
+  <div class="sec">People who help with the house</div>
+  ${table(["Plumber, electrician, HVAC, lawn, cleaner…","Name","Phone"], [44,30,26], 4, 0.42)}
+  <div class="grid2" style="margin-top:12px">${fields(["Alarm code hint","Wi-Fi network & password hint"])}</div>`});
+
+// 13 Vehicles
+pages.push({html:`${header("Vehicles", "Vehicles", "Cars, trucks, motorcycles, boats, RVs.")}
+  <div class="grid2 fillgrid" style="gap:14px">${Array.from({length:4},()=>`<div class="box"><h3>Vehicle</h3>${fields(["Year / make / model","License plate","Title kept at","Loan with","Insurance","Spare key"])}</div>`).join("")}</div>`});
+
+// 14 Online accounts
+pages.push(tablePage("Online accounts", "Digital", "Email, phone, banking apps, social media, subscriptions, photo storage.",
+  ["Account / website","Username or email","Password hint or where stored","What should happen to it"], [24,24,28,24], 14, 0.53,
+  `<div class="callout"><b>Keep this safe:</b> never write full passwords here. Use a hint, or note your password manager and how a trusted person can access it. Most sites (Google, Apple, Facebook) also offer a "legacy contact" setting. Consider setting one up.</div>`));
+
+// 15 Documents
+pages.push({html:`${header("Important documents", "Checklist", "Know where every original is kept.")}
+  ${checklist(["Birth certificates","Marriage / divorce papers","Social Security cards","Passports","Will","Trust documents","Financial power of attorney","Health care power of attorney","Advance directive / living will","Property deeds","Vehicle titles","Recent tax returns (3 years)","Insurance policies","Military records","Adoption / custody papers","Pension & retirement statements","Loan & mortgage documents","Business documents","Medical records","Burial plot or pre-paid arrangements","Safe deposit box & key","Spare house & car keys"], "Document")}`});
+
+// 16 Pets
+pages.push({html:`${header("Pets", "Pets", "Who they are, and who will look after them.")}
+  <div class="grid2 fillgrid" style="gap:14px">${Array.from({length:4},()=>`<div class="box"><h3>Pet</h3>${fields(["Name & type","Age / microchip #","Vet & phone","Food & amount","Medications","Who will care for them"])}</div>`).join("")}</div>`});
+
+// 17 Children care plan
+pages.push({html:`${header("Care plan for my children", "Family", "If I couldn't be there, this is what I'd want them to know.")}
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="box"><h3>Who should care for them</h3>${fields(["First choice","Phone","Second choice","Phone"])}</div>
+    <div class="box"><h3>Is this in my will?</h3><div style="font-size:9.5pt;line-height:2"><span class="chk"></span> Yes, guardians are named in my will<br><span class="chk"></span> Not yet. I need to do this</div></div>
+  </div>
+  <div class="box" style="margin-bottom:12px"><h3>Daily routines (mornings, bedtime, school)</h3>${lines(5)}</div>
+  <div class="box" style="margin-bottom:12px"><h3>What comforts them</h3>${lines(4)}</div>
+  <div class="box"><h3>Things that are important to me in how they're raised</h3>${lines(5)}</div>`});
+
+// 18 Wishes
+pages.push({html:`${header("My wishes", "Wishes", "It's a gift to your family to write these down. Fill in only what feels right.")}
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="box"><h3>Medical wishes</h3>${fields(["Advance directive kept at","Health care agent","Phone"])}<div style="font-size:9.5pt;line-height:2;margin-top:4px"><span class="chk"></span> Organ donor &nbsp;&nbsp; <span class="chk"></span> Not an organ donor</div></div>
+    <div class="box"><h3>Faith or traditions to honor</h3>${lines(5)}</div>
+  </div>
+  <div class="box" style="margin-bottom:12px"><h3>Service &amp; arrangements</h3>
+    <div style="font-size:9.5pt;line-height:2"><span class="chk"></span> Burial &nbsp;&nbsp; <span class="chk"></span> Cremation &nbsp;&nbsp; <span class="chk"></span> Other ________________ &nbsp;&nbsp; <span class="chk"></span> Pre-arranged with: ________________</div>
+    ${fields(["Where","Music or readings","Charity for donations"])}${lines(2)}
+  </div>
+  <div class="box"><h3>Anything else I want my family to know</h3>${lines(9)}</div>`});
+
+// 19 People to notify
+pages.push(tablePage("People to notify", "Contacts", "Friends, relatives, coworkers, groups. Anyone who would want to know.",
+  ["Name","Relationship","Phone / email","Notified ✓"], [30,22,34,14], 18, 0.45));
+
+// 20 Notes
+pages.push({html:`${header("Notes & instructions", "Notes")}${lines(25)}`});
+
+document.getElementById("book").innerHTML = pages.map((p, i) =>
+  `<section class="page ${p.cls||""}">${p.html}${i>0 ? foot(i+1) : ""}</section>`).join("");
+</script>
+</body>
+</html>
