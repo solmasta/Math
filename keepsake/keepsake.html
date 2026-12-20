@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Things I Want You to Know</title>
+<link rel="stylesheet" href="../caregiver/style.css">
+<style>
+  .prompts { flex:1; display:flex; flex-direction:column; gap: 12px; min-height:0; }
+  .prompt { display:flex; flex-direction:column; min-height:0; }
+  .autolines { flex:1; overflow:hidden; min-height:0; } .autolines div { border-bottom:1px solid var(--line); height:0.33in; }
+  .growbox { flex:1; display:flex; flex-direction:column; min-height:0; }
+  .prompt .q { font-family: Caladea, Georgia, serif; font-size: 12.5pt; font-weight: 700; margin-bottom: 2px; }
+  .lines div { height: 0.33in; }
+  .letter { flex:1; min-height:0; display:flex; flex-direction:column; border: 1px solid var(--line); border-radius: 10px; padding: 26px 30px; background: #fffdfa; }
+  .letter .open { text-align:center; font-size: 9pt; letter-spacing:.16em; text-transform:uppercase; color: var(--accent); font-weight:600; margin-bottom: 6px; }
+  .letter .openline { text-align:center; font-family: Caladea, Georgia, serif; font-size: 18pt; font-weight:700; margin-bottom: 18px; }
+  .letter .dear { font-family: Caladea, Georgia, serif; font-size: 14pt; margin-bottom: 4px; }
+  .letter .autolines { flex:1; } .letter .sign { margin-top: 10px; font-family: Caladea, Georgia, serif; font-size: 12pt; }
+  .heart { color: var(--accent); font-size: 16pt; text-align:center; }
+  .photo { border: 1.5px dashed #cdbfb1; border-radius: 8px; display:flex; align-items:flex-end; justify-content:center; padding: 8px; color: var(--muted); font-size: 8.5pt; }
+  .tree { display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align:center; }
+  .tree .n { border-bottom: 1px solid var(--line); height: 34px; } .tree .l { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 4px; }
+  .favs { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .brand { position:absolute; bottom: 0.7in; left: 1in; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight:600; }
+</style>
+</head>
+<body>
+<div id="book"></div>
+<script>
+const TITLE = "Things I Want You to Know";
+const pages = [];
+const foot = (n) => `<div class="foot"><span>${TITLE} · Kind Keeping With Love</span><span>${n}</span></div>`;
+const header = (title, tag, sub) => `<div class="ph"><h2>${title}</h2><span class="tag">${tag}</span></div>${sub ? `<p class="sub">${sub}</p>` : ""}`;
+const lines = (n) => `<div class="lines">${"<div></div>".repeat(n)}</div>`;
+const auto = () => `<div class="autolines">${"<div></div>".repeat(40)}</div>`;
+const prompts = (list) => `<div class="prompts">` + list.map(([q, n]) => `<div class="prompt" style="flex:${n}"><div class="q">${q}</div>${auto()}</div>`).join("") + `</div>`;
+const promptPage = (title, tag, sub, list) => ({ html: header(title, tag, sub) + prompts(list) });
+const letter = (openWhen) => ({ html: `<div class="letter">
+  <div class="open">Open when</div><div class="openline">${openWhen || "<span style='display:inline-block;width:60%;border-bottom:1px solid var(--line)'>&nbsp;</span>"}</div>
+  <div class="dear">Dear ______________________,</div>${auto()}
+  <div class="sign">With all my love, ______________________</div></div>` });
+
+// 1 Cover
+pages.push({cls:"cover", html:`
+  <div class="kicker">A keepsake journal of letters &amp; memories</div>
+  <h1>Things I Want<br>You to Know</h1>
+  <p>The stories, the lessons, and the love, written down, so they can be held onto forever.</p>
+  <div class="rule"></div>
+  <div class="field"><label>Written for</label><span></span></div>
+  <div class="field"><label>With love from</label><span></span></div>
+  <div class="brand">Kind Keeping With Love</div>`});
+
+// 2 How to use
+pages.push({html:`${header("Before you begin", "Start here")}
+  <div class="intro">
+    <p>This journal is a place to write down the things that matter most: where you come from, what you've learned, the memories you treasure, and how deeply you love the people you're writing for.</p>
+    <ol>
+      <li><b>There's no right order.</b> Start with whatever page calls to you.</li>
+      <li><b>Write the way you talk.</b> Your voice is what they'll treasure, not perfect spelling or grammar.</li>
+      <li><b>Small things count.</b> A favorite song, a silly family joke, how you take your coffee. These become precious.</li>
+      <li><b>Skip anything you like.</b> A blank page is fine. So is one sentence.</li>
+      <li><b>Print a copy for each person</b> you want to write to, and print extra letter pages as you need them.</li>
+      <li><b>Add photos</b> by taping or gluing them onto the photo pages.</li>
+    </ol>
+    <p>If writing feels hard on a given day, try speaking your answers into a phone recording instead. Your voice is a gift too.</p>
+  </div>
+  <p class="note">For printing: US Letter, "fit to page." Personal use only. Please don't resell or redistribute.</p>`});
+
+// 3 Dedication
+pages.push({html:`<div style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 0.4in">
+  <div class="heart">♥</div>
+  <h2 style="font-size:30pt;margin:14px 0 30px">This book is for you</h2>
+  <div class="field" style="width:4.5in;margin:0 auto 18px"><label>To</label><span></span></div>
+  <div class="field" style="width:4.5in;margin:0 auto 40px"><label>From</label><span></span></div>
+  <div style="text-align:left">${lines(8)}</div>
+  <div class="field" style="width:3in;margin:26px auto 0"><label>Date</label><span></span></div>
+</div>`});
+
+// 4 About me growing up
+pages.push(promptPage("When I was little", "About me", "The parts of my story you might not know.", [
+  ["Where and when I was born, and what my home was like", 3],
+  ["My favorite thing to do as a kid", 3],
+  ["The best friend I had growing up, and what we got up to", 3],
+  ["Something I got in trouble for", 3],
+  ["What I wanted to be when I grew up", 3]]));
+
+// 5 Family roots
+pages.push({html:`${header("Where we come from", "Our family", "The people who came before you.")}
+  <div class="box" style="margin-bottom:16px"><h3>Family tree</h3>
+    <div class="tree" style="margin-bottom:14px">${["Great-grandparent","Great-grandparent","Great-grandparent","Great-grandparent"].map(l=>`<div><div class="n"></div><div class="l">${l}</div></div>`).join("")}</div>
+    <div class="tree" style="grid-template-columns:repeat(2,1fr);margin-bottom:14px">${["Grandparent & grandparent","Grandparent & grandparent"].map(l=>`<div><div class="n"></div><div class="l">${l}</div></div>`).join("")}</div>
+    <div class="tree" style="grid-template-columns:1fr;max-width:3.6in;margin:0 auto">${`<div><div class="n"></div><div class="l">Parents</div></div>`}</div>
+  </div>
+  ${prompts([["A family story that's been passed down", 4],["Traditions, recipes or sayings our family is known for", 4],["Someone in our family I wish you could have met, and why", 4]])}`});
+
+// 6 Day you were born
+pages.push(promptPage("The day you came into my life", "You", "Whether you were born, adopted, or simply arrived in my heart.", [
+  ["What I remember most about that day", 4],
+  ["The first time I held you or saw you, I felt…", 3],
+  ["What you were like as a baby or little one", 3],
+  ["Why we chose your name", 3]]));
+
+// 7 What I love about you
+pages.push(promptPage("What I love about you", "You", "Some of the many reasons.", [
+  ["The things that make you, you", 4],
+  ["A moment I was so proud of you", 4],
+  ["Something you do that always makes me smile", 3],
+  ["What I see in you that you might not see yet", 4]]));
+
+// 8 Favorite memories
+pages.push(promptPage("Our favorite memories", "Memories", "The moments I hold onto.", [
+  ["Memory #1", 4], ["Memory #2", 4], ["Memory #3", 4], ["A time we laughed until we cried", 4]]));
+
+// 9 Lessons
+pages.push(promptPage("Things I learned the hard way", "Life lessons", "So maybe you won't have to.", [
+  ["The best advice anyone ever gave me", 3],
+  ["A mistake I made, and what it taught me", 4],
+  ["What really matters in life, and what doesn't", 4],
+  ["How to get through a hard day", 4]]));
+
+// 10 Love, work, money
+pages.push(promptPage("On love, work & money", "Life lessons", "What I know now.", [
+  ["On love and finding the right people", 4],
+  ["On friendship", 3],
+  ["On work and finding what you're good at", 3],
+  ["On money", 3]]));
+
+// 11 Favorites
+{
+  const favs = ["Song","Movie","Book","Food","Place on earth","Season","Holiday","Smell","Way to spend a Sunday","Thing to cook","Joke","Quote or saying"];
+  pages.push({html:`${header("A few of my favorite things", "About me", "The little things that make up a person.")}
+    <div class="favs">${favs.map(f=>`<div class="field" style="margin-bottom:16px"><label>${f}</label><span></span></div>`).join("")}</div>
+    <div class="box growbox" style="margin-top:10px"><h3>Things that always make me happy</h3>${auto()}</div>`});
+}
+
+// 12 Family recipe
+pages.push({html:`${header("A recipe to keep", "Our kitchen", "A family favorite, so you can make it too.")}
+  <div class="field"><label>Recipe</label><span></span></div>
+  <div class="grid2" style="margin:8px 0 14px">
+    <div class="field"><label>Serves</label><span></span></div><div class="field"><label>Time</label><span></span></div>
+  </div>
+  <div class="grid2" style="flex:1">
+    <div class="box"><h3>Ingredients</h3>${lines(14)}</div>
+    <div class="box"><h3>Steps</h3>${lines(14)}</div>
+  </div>
+  <div class="box" style="margin-top:14px"><h3>The story behind it</h3>${lines(3)}</div>`});
+
+// 13 Hopes
+pages.push(promptPage("Everything I hope for you", "Hopes", "My wishes for your life.", [
+  ["I hope you always remember…", 4],
+  ["I hope you never stop…", 3],
+  ["I hope you find…", 3],
+  ["When things get hard, I hope you…", 4]]));
+
+// 14-18 Letters
+["on your graduation day","on your wedding day","you become a parent","you're feeling sad or alone",""].forEach(o => pages.push(letter(o)));
+
+// 19 Photos
+pages.push({html:`${header("Photos & keepsakes", "Memories", "Tape or glue in photos, tickets, notes, or drawings.")}
+  <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px">
+    ${Array.from({length:4},()=>`<div class="photo">Caption: ______________________</div>`).join("")}
+  </div>`});
+
+// 20 Final words
+pages.push({html:`<div style="flex:1;min-height:0;display:flex;flex-direction:column">
+  <div style="text-align:center;margin:20px 0 26px"><div class="heart">♥</div><h2 style="font-size:28pt;margin-top:10px">If you remember only one thing</h2></div>
+  ${auto()}
+  <p style="text-align:center;font-family:Caladea,Georgia,serif;font-size:14pt;margin-top:auto;color:var(--muted)">I love you. Always.</p>
+</div>`});
+
+document.getElementById("book").innerHTML = pages.map((p, i) =>
+  `<section class="page ${p.cls||""}">${p.html}${i>0 ? foot(i+1) : ""}</section>`).join("");
+</script>
+</body>
+</html>
