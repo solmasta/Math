@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Our Family</title>
+<meta name="description" content="Help our family through stage 4 cancer.">
+<style>
+  :root {
+    --bg: #faf7f2; --card: #ffffff; --ink: #2b2724; --muted: #6f6760;
+    --accent: #b5562f; --accent-dark: #8f3f1f; --soft: #f3e9df; --line: #e7ddd2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 64px 0 32px; text-align: center; }
+  header .kicker { font-family: system-ui, sans-serif; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.15; margin: 12px 0 16px; }
+  header p { font-size: 19px; color: var(--muted); margin: 0 auto; max-width: 560px; }
+  .photo { width: 100%; max-height: 420px; object-fit: cover; border-radius: 14px; margin: 8px 0 32px; display: none; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; margin-bottom: 24px; }
+  h2 { font-size: 24px; margin: 0 0 12px; }
+  .story p { font-size: 18px; margin: 0 0 16px; }
+  .goal { font-family: system-ui, sans-serif; }
+  .goal .nums { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+  .goal .nums strong { color: var(--ink); font-size: 22px; }
+  .bar { height: 12px; background: var(--soft); border-radius: 99px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  .give { display: grid; gap: 12px; font-family: system-ui, sans-serif; }
+  .btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 17px; border: 1px solid var(--line); color: var(--ink); background: #fff; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-size: 19px; padding: 20px; }
+  .btn.primary:hover { background: var(--accent-dark); }
+  .btn small { font-weight: 400; color: var(--muted); }
+  .btn.primary small { color: #fbe6da; }
+  .share { display: flex; flex-wrap: wrap; gap: 10px; font-family: system-ui, sans-serif; }
+  .share a, .share button { flex: 1 1 140px; text-align: center; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font: 600 15px system-ui, sans-serif; cursor: pointer; }
+  .share a:hover, .share button:hover { border-color: var(--accent); }
+  ul.help { padding-left: 20px; margin: 0; font-size: 17px; }
+  ul.help li { margin-bottom: 8px; }
+  .update { border-left: 3px solid var(--accent); padding-left: 16px; margin-bottom: 18px; }
+  .update .date { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font: 14px system-ui, sans-serif; padding: 24px 0 56px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!--
+  =====================================================================
+  HOW TO EDIT THIS PAGE
+  Only change the text inside the quotes in the SETTINGS section below
+  (scroll down to the <script> near the bottom). Leave a link as ""
+  to hide that button. Nothing else needs to change.
+  =====================================================================
+-->
+
+<header class="wrap">
+  <div class="kicker">Please help if you can</div>
+  <h1 id="headline"></h1>
+  <p id="subhead"></p>
+</header>
+
+<main class="wrap">
+  <img id="photo" class="photo" alt="">
+
+  <section class="card goal" id="goalCard">
+    <div class="nums"><span><strong id="raised"></strong> raised</span><span>goal <span id="goal"></span></span></div>
+    <div class="bar"><span id="bar"></span></div>
+  </section>
+
+  <section class="card">
+    <h2>Give directly</h2>
+    <div class="give" id="give"></div>
+  </section>
+
+  <section class="card story">
+    <h2>Our story</h2>
+    <div id="story"></div>
+  </section>
+
+  <section class="card" id="updatesCard">
+    <h2>Updates</h2>
+    <div id="updates"></div>
+  </section>
+
+  <section class="card">
+    <h2>No money? You can still help</h2>
+    <ul class="help" id="otherHelp"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Share this page</h2>
+    <p style="margin-top:0;color:var(--muted)">Sharing helps as much as giving. Most donations come from friends of friends.</p>
+    <div class="share">
+      <a id="shareFb" target="_blank" rel="noopener">Facebook</a>
+      <a id="shareText">Text message</a>
+      <a id="shareEmail">Email</a>
+      <button id="copyLink" type="button">Copy link</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap" id="footer"></footer>
+
+<script>
+/* =====================================================================
+   SETTINGS: edit the text inside the quotes
+   ===================================================================== */
+const SETTINGS = {
+  name: "[Your first name]",
+  headline: "Help [Your first name]'s family through stage 4 cancer",
+  subhead: "[One sentence: who you are and what the money will do, e.g. 'Keeping a roof over our kids' heads while I fight.']",
+
+  // Optional photo: put a file named photo.jpg next to this page and write "photo.jpg"
+  photo: "",
+
+  // Progress bar: update these numbers by hand. Set goal to 0 to hide the bar.
+  goal: 25000,
+  raised: 0,
+
+  // Payment links: leave "" to hide a button.
+  gofundme: "",          // e.g. "https://gofund.me/xxxxxxx"
+  paypal: "",            // e.g. "https://paypal.me/yourname"
+  venmo: "",             // just the username, e.g. "yourname"
+  cashapp: "",           // just the $cashtag without $, e.g. "yourname"
+  zelle: "",             // the phone or email linked to Zelle
+
+  // Your story: each item is one paragraph.
+  story: [
+    "[Who you are: your family, your kids, what you did for work, what you love.]",
+    "[What happened: when you were diagnosed and what treatment looks like now.]",
+    "[What the money is for: rent or mortgage, medical bills, travel to treatment, the kids' future. Specific needs get more donations.]",
+    "[Thank you: a short, personal thank-you.]"
+  ],
+
+  // Updates: newest first. Delete the example or add more.
+  updates: [
+    { date: "December 2026", text: "We started this page. Thank you for being here." }
+  ],
+
+  // Ways to help without money
+  otherHelp: [
+    "Share this page on Facebook or in a group chat.",
+    "Bring a meal or send a food-delivery gift card.",
+    "Drive me to treatment or help with school pickups.",
+    "Help around the house or yard.",
+    "Send a card. It means more than you know."
+  ]
+};
+/* ===================================================================== */
+
+const $ = (id) => document.getElementById(id);
+const money = (n) => "$" + Number(n).toLocaleString("en-US");
+
+document.title = SETTINGS.headline;
+$("headline").textContent = SETTINGS.headline;
+$("subhead").textContent = SETTINGS.subhead;
+
+if (SETTINGS.photo) { $("photo").src = SETTINGS.photo; $("photo").alt = SETTINGS.name; $("photo").style.display = "block"; }
+
+if (SETTINGS.goal > 0) {
+  $("raised").textContent = money(SETTINGS.raised);
+  $("goal").textContent = money(SETTINGS.goal);
+  $("bar").style.width = Math.min(100, (SETTINGS.raised / SETTINGS.goal) * 100) + "%";
+} else { $("goalCard").classList.add("hidden"); }
+
+const give = [];
+if (SETTINGS.gofundme) give.push({ href: SETTINGS.gofundme, label: "Donate on GoFundMe", note: "card, Apple Pay, Google Pay", primary: true });
+if (SETTINGS.paypal)   give.push({ href: SETTINGS.paypal, label: "PayPal", note: "or any card" });
+if (SETTINGS.venmo)    give.push({ href: "https://venmo.com/u/" + SETTINGS.venmo, label: "Venmo", note: "@" + SETTINGS.venmo });
+if (SETTINGS.cashapp)  give.push({ href: "https://cash.app/$" + SETTINGS.cashapp, label: "Cash App", note: "$" + SETTINGS.cashapp });
+if (SETTINGS.zelle)    give.push({ href: null, label: "Zelle", note: SETTINGS.zelle });
+if (give.length && !give.some(g => g.primary)) give[0].primary = true;
+
+$("give").innerHTML = "";
+if (!give.length) {
+  $("give").innerHTML = '<p style="margin:0;color:var(--muted)">Payment links coming soon. Add them in SETTINGS.</p>';
+}
+give.forEach(g => {
+  const el = document.createElement(g.href ? "a" : "div");
+  el.className = "btn" + (g.primary ? " primary" : "");
+  if (g.href) { el.href = g.href; el.target = "_blank"; el.rel = "noopener"; }
+  el.innerHTML = "<span></span><small></small>";
+  el.children[0].textContent = g.label;
+  el.children[1].textContent = g.note;
+  $("give").appendChild(el);
+});
+
+SETTINGS.story.forEach(t => { const p = document.createElement("p"); p.textContent = t; $("story").appendChild(p); });
+
+if (SETTINGS.updates.length) {
+  SETTINGS.updates.forEach(u => {
+    const d = document.createElement("div"); d.className = "update";
+    d.innerHTML = '<div class="date"></div><div></div>';
+    d.children[0].textContent = u.date; d.children[1].textContent = u.text;
+    $("updates").appendChild(d);
+  });
+} else { $("updatesCard").classList.add("hidden"); }
+
+SETTINGS.otherHelp.forEach(t => { const li = document.createElement("li"); li.textContent = t; $("otherHelp").appendChild(li); });
+
+const url = location.href.split("#")[0];
+const msg = SETTINGS.headline + " " + url;
+$("shareFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+$("shareText").href = "sms:?&body=" + encodeURIComponent(msg);
+$("shareEmail").href = "mailto:?subject=" + encodeURIComponent(SETTINGS.headline) + "&body=" + encodeURIComponent(msg);
+$("copyLink").onclick = () => navigator.clipboard.writeText(url).then(() => { $("copyLink").textContent = "Copied ✓"; });
+
+$("footer").textContent = "With love and gratitude, " + SETTINGS.name + " and family";
+</script>
+</body>
+</html>
