@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Medical Bills & Insurance Organizer</title>
+<link rel="stylesheet" href="../caregiver/style.css">
+<style>
+  .brand { position:absolute; bottom: 0.7in; left: 1in; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight:600; }
+  .rules { display:grid; gap: 10px; flex:1; grid-auto-rows: 1fr; margin-bottom: 12px; } .rule-item { align-items:center !important; }
+  .rule-item { display:flex; gap: 14px; align-items:flex-start; border:1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .rule-item b.n { font-family: Caladea, Georgia, serif; font-size: 20pt; color: var(--accent); line-height: 1; min-width: 22px; }
+  .rule-item div { font-size: 10pt; line-height: 1.5; } .rule-item div strong { display:block; font-size: 11pt; }
+  .callout { background: var(--soft); border-radius: 8px; padding: 10px 14px; font-size: 9pt; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .fillgrid { flex:1; grid-template-rows: 1fr 1fr; min-height:0; } .fillgrid .box { display:flex; flex-direction:column; justify-content:space-evenly; }
+  .ck td { text-align:center; } .ck td:first-child { text-align:left; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+<div id="book"></div>
+<script>
+const TITLE = "Medical Bills & Insurance Organizer";
+const pages = [];
+const foot = (n) => `<div class="foot"><span>${TITLE} · Kind Keeping With Love</span><span>${n}</span></div>`;
+const header = (title, tag, sub) => `<div class="ph"><h2>${title}</h2><span class="tag">${tag}</span></div>${sub ? `<p class="sub">${sub}</p>` : ""}`;
+const lines = (n) => `<div class="lines">${"<div></div>".repeat(n)}</div>`;
+const fields = (list) => list.map(f=>`<div class="field"><label>${f}</label><span></span></div>`).join("");
+const table = (cols, widths, n, h, fill) => `<div${fill ? ' class="fill"' : ''}><table><thead><tr>${cols.map((c,i)=>`<th style="width:${widths[i]}%">${c}</th>`).join("")}</tr></thead><tbody>${Array.from({length:n},()=>`<tr style="height:${h}in">${cols.map(()=>"<td></td>").join("")}</tr>`).join("")}</tbody></table></div>`;
+const tablePage = (title, tag, sub, cols, widths, n, h, extra="") => ({ html: header(title, tag, sub) + extra + table(cols, widths, n, h, true) });
+
+// 1 Cover
+pages.push({cls:"cover", html:`
+  <div class="kicker">Track it · Check it · Save money</div>
+  <h1>Medical Bills<br>&amp; Insurance<br>Organizer</h1>
+  <p>Keep every bill, claim, call and payment in one place, and catch the errors that cost you money.</p>
+  <div class="rule"></div>
+  <div class="field"><label>Name</label><span></span></div>
+  <div class="field"><label>Plan year</label><span></span></div>
+  <div class="contents">
+    7 rules for medical bills<br>My insurance at a glance<br>Deductible &amp; out-of-pocket tracker<br>Bill tracker<br>EOB checker<br>Bill review checklist<br>
+    Call log<br>Denials &amp; appeals<br>Payment plans<br>Financial assistance<br>Prescription costs<br>Medical mileage log<br>HSA / FSA tracker<br>Yearly summary<br>Notes
+  </div>
+  <div class="brand">Kind Keeping With Love</div>`});
+
+// 2 Rules
+const rules = [
+  ["Don't pay the first bill right away.", "Wait until your insurance has processed the claim and you've received the Explanation of Benefits (EOB). Then compare the two."],
+  ["Always ask for an itemized bill.", "A summary bill hides the details. An itemized bill lists every charge, so you can spot mistakes."],
+  ["Look for errors.", "Duplicate charges, services you didn't receive, wrong dates, or the wrong insurance on file are common. Question anything that looks off."],
+  ["Ask about financial assistance.", "Nonprofit hospitals are required to have a financial assistance (charity care) policy, and many help people with insurance too. Ask for the application."],
+  ["Ask for a payment plan.", "Most providers offer them, and many are interest-free. Be careful about putting medical bills on a credit card."],
+  ["Write down every call.", "Note the date, the person's name and a reference number. It's your proof if something goes wrong."],
+  ["Know your appeal deadlines.", "If a claim is denied, you can appeal. Many plans allow 180 days, but check yours. And if you get a surprise out-of-network bill for emergency care, the federal No Surprises Act may protect you."]];
+pages.push({html:`${header("7 rules for medical bills", "Start here", "Keep these in mind every time a bill arrives.")}
+  <div class="rules">${rules.map((r,i)=>`<div class="rule-item"><b class="n">${i+1}</b><div><strong>${r[0]}</strong>${r[1]}</div></div>`).join("")}</div>
+  <p class="note">This organizer is for personal record-keeping only and is not legal, medical, tax or financial advice. Rules vary by plan and state; check with your insurer or a patient advocate. For printing: US Letter, "fit to page." Personal use only. Please don't resell or redistribute.</p>`});
+
+// 3 Insurance at a glance
+{
+  const plan = ["Insurance company","Plan name","Member ID","Group #","Policyholder","Customer service phone","Plan year starts","Deductible (individual / family)","Out-of-pocket max","Copays (doctor / specialist / ER)","Coinsurance %","Prescription plan & phone"];
+  pages.push({html:`${header("My insurance at a glance", "Insurance", "Copy these from your insurance card and plan summary.")}
+    <div class="grid2 fillgrid" style="grid-template-rows:1fr;gap:14px;margin-bottom:12px">
+      <div class="box"><h3>Primary insurance</h3>${fields(plan)}</div>
+      <div class="box"><h3>Secondary insurance</h3>${fields(plan)}</div>
+    </div>
+    <div class="box"><h3>Online portal</h3>${fields(["Website","Username / where password is stored"])}</div>`});
+}
+
+// 4 Deductible tracker
+pages.push(tablePage("Deductible & out-of-pocket tracker", "Plan year ____________", "Add each amount you pay. When you hit your out-of-pocket max, covered care is usually paid in full for the rest of the plan year.",
+  ["Date","Provider","Amount I paid","Running total: deductible","Running total: out-of-pocket"], [12,30,16,21,21], 15, 0.48,
+  `<div class="grid2" style="margin-bottom:10px">${fields(["My deductible: $","My out-of-pocket max: $"])}</div>`));
+
+// 5 Bill tracker
+pages.push(tablePage("Bill tracker", "Bills", "One line per bill. Check the EOB box once you've compared it to the bill.",
+  ["Date of service","Provider","Billed","Insurance paid","I owe","EOB ✓","Paid on"], [13,25,12,14,12,10,14], 16, 0.48));
+
+// 6 EOB checker
+pages.push(tablePage("EOB checker", "Claims", "Your insurer's Explanation of Benefits says what you really owe. It should match the bill.",
+  ["EOB date","Claim #","Provider","Billed","Plan paid","My share","Matches bill?"], [11,14,22,12,13,13,15], 16, 0.48));
+
+// 7 Bill review checklist
+{
+  const checks = ["Itemized bill requested","Dates of service are correct","I received every service listed","No duplicate charges","Correct insurance on file","Provider was in-network (or emergency)","Matches the EOB","Asked about financial assistance","Asked about a discount for paying in full","Asked about a payment plan"];
+  pages.push({html:`${header("Bill review checklist", "Check it", "Before you pay, run each bill through this list. Write the provider at the top of a column.")}
+    <div class="fill"><table class="ck"><thead><tr><th style="width:40%">Check</th>${["Bill 1","Bill 2","Bill 3","Bill 4","Bill 5"].map(b=>`<th style="text-align:center">${b}</th>`).join("")}</tr></thead>
+    <tbody><tr style="height:0.5in"><td style="color:var(--muted)">Provider →</td>${"<td></td>".repeat(5)}</tr>
+    ${checks.map(c=>`<tr style="height:0.55in"><td>${c}</td>${'<td><span class="chk"></span></td>'.repeat(5)}</tr>`).join("")}
+    <tr style="height:0.6in"><td style="color:var(--muted)">Amount saved</td>${"<td></td>".repeat(5)}</tr></tbody></table></div>`});
+}
+
+// 8 Call log
+pages.push(tablePage("Call log", "Calls", "Insurance, billing offices, pharmacy. Always get a name and reference number.",
+  ["Date","Who I called","Spoke with / ref #","What they said","Follow up by"], [10,19,19,38,14], 13, 0.58));
+
+// 9 Denials & appeals
+pages.push(tablePage("Denials & appeals", "Appeals", "If a claim is denied, ask why in writing, and appeal. Many appeals succeed.",
+  ["Claim / service","Date denied","Reason given","Appeal deadline","Appeal sent","Outcome"], [20,12,24,14,12,18], 12, 0.62));
+
+// 10 Payment plans
+pages.push(tablePage("Payment plans", "Payments", "Keep track of every agreement so nothing slips.",
+  ["Provider","Total owed","Monthly payment","Due day","Start date","Interest?","Remaining"], [24,12,14,10,12,12,16], 14, 0.53));
+
+// 11 Financial assistance
+pages.push(tablePage("Financial assistance applications", "Help", "Hospitals, drug companies, and nonprofit foundations all offer help. Track each application.",
+  ["Organization","Date applied","Documents sent","Status","Amount approved","Contact"], [22,12,22,14,14,16], 13, 0.56));
+
+// 12 Prescriptions
+pages.push(tablePage("Prescription costs", "Pharmacy", "Compare prices, and ask about manufacturer savings programs and generics.",
+  ["Medication","Pharmacy","My cost","Savings program / coupon","Refill date"], [24,20,12,28,16], 16, 0.48));
+
+// 13 Mileage
+pages.push(tablePage("Medical mileage & travel log", "Travel", "Trips to medical care may be tax-deductible or reimbursable. Ask a tax preparer.",
+  ["Date","From → to","Purpose","Miles","Parking / tolls"], [12,32,28,12,16], 18, 0.42));
+
+// 14 HSA/FSA
+pages.push(tablePage("HSA / FSA & reimbursements", "Accounts", "Keep receipts for every expense you pay from, or claim to, your account.",
+  ["Date","Expense","Amount","Receipt ✓","Submitted","Reimbursed"], [12,34,13,13,14,14], 16, 0.48));
+
+// 15 Yearly summary
+{
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  pages.push({html:`${header("Yearly summary", "Year ____________", "Add up each month. Handy for budgeting and at tax time.")}
+    <div class="fill"><table><thead><tr><th style="width:20%">Month</th><th>Total billed</th><th>Insurance paid</th><th>I paid</th><th>Still owe</th></tr></thead>
+    <tbody>${months.map(m=>`<tr style="height:0.55in"><td>${m}</td><td></td><td></td><td></td><td></td></tr>`).join("")}
+    <tr style="height:0.6in;background:var(--soft)"><td><b>Total</b></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>`});
+}
+
+// 16 Notes
+pages.push({html:`${header("Notes", "Notes")}${lines(25)}`});
+
+document.getElementById("book").innerHTML = pages.map((p, i) =>
+  `<section class="page ${p.cls||""}">${p.html}${i>0 ? foot(i+1) : ""}</section>`).join("");
+</script>
+</body>
+</html>
