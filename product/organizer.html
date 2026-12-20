@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Treatment Organizer</title>
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  :root { --ink:#2b2724; --muted:#7a716a; --accent:#b5562f; --soft:#f5ece3; --line:#d9cfc5; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family: Inter, "Liberation Sans", sans-serif; color: var(--ink); font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 8.5in; height: 11in; padding: 0.6in 0.65in 0.55in; position: relative; overflow: hidden; page-break-after: always; display:flex; flex-direction:column; }
+  .page:last-child { page-break-after: auto; }
+  h1, h2 { font-family: Caladea, "Bitstream Charter", Georgia, serif; font-weight: 700; margin: 0; }
+  .ph { display:flex; align-items:baseline; justify-content:space-between; border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-bottom: 16px; }
+  .ph h2 { font-size: 24pt; }
+  .ph .tag { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight:600; }
+  .sub { color: var(--muted); margin: -6px 0 14px; font-size: 10pt; }
+  table { width:100%; border-collapse: collapse; table-layout: fixed; }
+  th { text-align:left; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; padding: 6px 6px; background: var(--soft); border: 1px solid var(--line); }
+  td { border: 1px solid var(--line); padding: 0 6px; }
+  .fill { flex:1; display:flex; flex-direction:column; }
+  .fill table { flex:1; }
+  .foot { position:absolute; bottom: 0.3in; left:0.65in; right:0.65in; display:flex; justify-content:space-between; font-size:7.5pt; color: var(--muted); }
+  .lines div { border-bottom: 1px solid var(--line); height: 0.36in; }
+  .field { display:flex; gap:8px; align-items:flex-end; margin-bottom: 12px; }
+  .field label { font-size: 8.5pt; text-transform: uppercase; letter-spacing:.08em; color: var(--muted); font-weight:600; white-space:nowrap; }
+  .field span { flex:1; border-bottom:1px solid var(--line); height: 18px; }
+  .box { border:1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .box h3 { margin:0 0 8px; font-size: 9pt; text-transform: uppercase; letter-spacing:.1em; color: var(--accent); }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .chk { display:inline-block; width:11px; height:11px; border:1.2px solid var(--muted); border-radius:2px; }
+  .scale { display:flex; gap:4px; } .scale i { font-style:normal; width:16px; height:16px; border:1px solid var(--line); border-radius:50%; font-size:7pt; display:flex; align-items:center; justify-content:center; color: var(--muted); }
+  /* cover */
+  .cover { background: var(--soft); justify-content:center; padding: 1in; }
+  .cover .kicker { font-size: 10pt; letter-spacing:.2em; text-transform:uppercase; color: var(--accent); font-weight:600; }
+  .cover h1 { font-size: 54pt; line-height: 1.02; margin: 18px 0 20px; }
+  .cover p { font-size: 14pt; color: var(--muted); max-width: 5in; line-height:1.5; margin:0; }
+  .cover .rule { width: 80px; height: 4px; background: var(--accent); margin: 34px 0; border-radius: 2px; }
+  .cover .field label { font-size: 10pt; } .cover .field span { border-color: #c9bcae; height: 24px; }
+  .cover .contents { margin-top: auto; font-size: 9.5pt; color: var(--muted); columns: 2; line-height: 1.8; }
+  .intro p { font-size: 11pt; line-height: 1.6; margin: 0 0 12px; }
+  .intro ol { font-size: 11pt; line-height:1.6; padding-left: 20px; margin: 0 0 12px; }
+  .note { font-size: 8.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; margin-top:auto; }
+  .cal th { text-align:center; }
+  .cal td { vertical-align: top; font-size: 8pt; color: var(--muted); padding: 4px; }
+</style>
+</head>
+<body>
+<div id="book"></div>
+<script>
+const TITLE = "My Treatment Organizer";
+const pages = [];
+const foot = (n) => `<div class="foot"><span>${TITLE}</span><span>${n}</span></div>`;
+const header = (title, tag, sub) => `<div class="ph"><h2>${title}</h2><span class="tag">${tag}</span></div>${sub ? `<p class="sub">${sub}</p>` : ""}`;
+const rows = (cols, n, h) => Array.from({length:n}, () => `<tr style="height:${h}in">${cols.map(()=>"<td></td>").join("")}</tr>`).join("");
+const tablePage = (title, tag, sub, cols, widths, n, h) =>
+  `${header(title, tag, sub)}<div class="fill"><table><thead><tr>${cols.map((c,i)=>`<th style="width:${widths[i]}%">${c}</th>`).join("")}</tr></thead><tbody>${rows(cols,n,h)}</tbody></table></div>`;
+const lines = (n) => `<div class="lines">${"<div></div>".repeat(n)}</div>`;
+
+// 1. Cover
+pages.push({cls:"cover", html:`
+  <div class="kicker">Cancer treatment organizer</div>
+  <h1>My Treatment<br>Organizer</h1>
+  <p>Everything in one place, so you can spend less energy keeping track and more on what matters.</p>
+  <div class="rule"></div>
+  <div class="field"><label>Name</label><span></span></div>
+  <div class="field"><label>Started</label><span></span></div>
+  <div class="contents">
+    How to use this organizer<br>About me &amp; emergency info<br>My care team<br>Medication list<br>Weekly medication checklist<br>
+    Appointment log<br>Symptom &amp; side-effect tracker<br>Questions for my doctor<br>Monthly calendar<br>Test &amp; scan results<br>
+    Bills &amp; insurance tracker<br>Helpers schedule<br>Notes
+  </div>`});
+
+// 2. How to use
+pages.push({html:`${header("How to use this", "Start here")}
+  <div class="intro">
+    <p>Cancer treatment comes with a lot to keep track of: appointments, medications, side effects, bills, and the people helping you. This organizer gives each of those its own page, so nothing gets lost and you don't have to remember it all.</p>
+    <ol>
+      <li><b>Print what you need.</b> Print extra copies of the pages you'll use most, like the medication checklist, symptom tracker and calendar.</li>
+      <li><b>Keep it in a binder</b> and bring it to every appointment.</li>
+      <li><b>Fill in "About me" and "My care team" first.</b> In an emergency, anyone can grab this binder and know what to do.</li>
+      <li><b>Track symptoms daily,</b> even briefly. Patterns help your care team adjust your treatment.</li>
+      <li><b>Write questions down as you think of them.</b> It's easy to forget them in the exam room.</li>
+      <li><b>Let someone help.</b> A caregiver or friend can keep the bills and helpers pages for you.</li>
+    </ol>
+    <p>Use as much or as little of this as helps. There's no wrong way to use it.</p>
+  </div>
+  <p class="note">This organizer is for personal record-keeping only and is not medical advice. Always follow the guidance of your care team. For printing: US Letter, "fit to page." Personal use only. Please don't resell or redistribute.</p>`});
+
+// 3. About me
+pages.push({html:`${header("About me", "Emergency info", "Keep this page at the front of your binder.")}
+  <div class="grid2" style="margin-bottom:14px">
+    <div class="box"><h3>Me</h3>
+      ${["Full name","Date of birth","Phone","Address","Blood type","Preferred hospital"].map(f=>`<div class="field"><label>${f}</label><span></span></div>`).join("")}
+    </div>
+    <div class="box"><h3>Emergency contacts</h3>
+      ${["Name","Relationship","Phone","Name","Relationship","Phone"].map(f=>`<div class="field"><label>${f}</label><span></span></div>`).join("")}
+    </div>
+  </div>
+  <div class="grid2" style="margin-bottom:14px">
+    <div class="box"><h3>My diagnosis</h3>
+      ${["Type","Stage","Diagnosed","Treatment plan"].map(f=>`<div class="field"><label>${f}</label><span></span></div>`).join("")}${lines(2)}
+    </div>
+    <div class="box"><h3>Allergies &amp; conditions</h3>${lines(6)}</div>
+  </div>
+  <div class="box"><h3>Insurance</h3>
+    <div class="grid2">${["Insurance company","Member ID","Group #","Phone","Secondary insurance","Member ID"].map(f=>`<div class="field"><label>${f}</label><span></span></div>`).join("")}</div>
+  </div>`});
+
+// 4. Care team
+pages.push({html: tablePage("My care team", "Contacts", "Oncologist, nurses, pharmacy, social worker, financial navigator, and anyone else.",
+  ["Role","Name","Phone","Location / portal / notes"], [20,24,20,36], 14, 0.55)});
+
+// 5. Medication list
+pages.push({html: tablePage("Medication list", "Medications", "Every medication and supplement, including over-the-counter.",
+  ["Medication","Dose","When / how often","What it's for","Prescribed by","Refill date"], [20,11,17,20,16,16], 16, 0.48)});
+
+// 6. Weekly med checklist
+{
+  const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const r = Array.from({length:14}, () => `<tr style="height:0.48in"><td></td><td></td>${days.map(()=>`<td style="text-align:center"><span class="chk"></span></td>`).join("")}</tr>`).join("");
+  pages.push({html:`${header("Weekly medication checklist", "Week of ____________", "Check off each dose as you take it. Print one per week.")}
+    <div class="fill"><table><thead><tr><th style="width:26%">Medication &amp; dose</th><th style="width:11%">Time</th>${days.map(d=>`<th style="text-align:center">${d}</th>`).join("")}</tr></thead><tbody>${r}</tbody></table></div>`});
+}
+
+// 7. Appointment log
+pages.push({html: tablePage("Appointment log", "Appointments", "Write down what was said. It's easy to forget later.",
+  ["Date & time","Doctor / place","Reason","What I learned / next steps"], [14,20,18,48], 9, 0.88)});
+
+// 8. Symptom tracker
+{
+  const scale = (n) => `<div class="scale">${Array.from({length:n},(_, i)=>`<i>${i+1}</i>`).join("")}</div>`;
+  const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const r = days.map(d => `<tr style="height:1.02in"><td style="font-weight:600">${d}</td><td>${scale(5)}</td><td>${scale(5)}</td><td>${scale(5)}</td><td><div style="font-size:7.5pt;color:var(--muted);line-height:1.9"><span class="chk"></span> Nausea &nbsp;<span class="chk"></span> Fatigue<br><span class="chk"></span> Pain &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="chk"></span> Appetite<br><span class="chk"></span> Sleep &nbsp;&nbsp;&nbsp;<span class="chk"></span> Other</div></td><td></td></tr>`).join("");
+  pages.push({html:`${header("Symptom & side-effect tracker", "Week of ____________", "Circle 1 (low) to 5 (high). Bring this to appointments.")}
+    <div class="fill"><table><thead><tr><th style="width:8%">Day</th><th style="width:16%">Energy</th><th style="width:16%">Pain</th><th style="width:16%">Mood</th><th style="width:20%">Problems today</th><th>Notes / temperature</th></tr></thead><tbody>${r}</tbody></table></div>`});
+}
+
+// 9. Questions
+{
+  const q = Array.from({length:6}, (_, i) => `<div style="margin-bottom:10px"><div class="field" style="margin-bottom:4px"><label>Q${i+1}</label><span></span></div><div class="lines" style="padding-left:30px"><div style="height:0.3in"></div><div style="height:0.3in"></div></div></div>`).join("");
+  pages.push({html:`${header("Questions for my doctor", "Appointment ____________", "Write questions as you think of them. Write the answers during the visit.")}
+    ${q}
+    <div class="box" style="margin-top:auto"><h3>Questions people often forget to ask</h3>
+      <div style="font-size:9pt;line-height:1.7;color:var(--muted)">What side effects should make me call right away? · Who do I call after hours? · How will we know if treatment is working? · Can I see a social worker or financial navigator? · Is there a clinical trial I might qualify for?</div>
+    </div>`});
+}
+
+// 10. Monthly calendar
+{
+  const d = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const r = Array.from({length:6}, () => `<tr>${d.map(()=>"<td></td>").join("")}</tr>`).join("");
+  pages.push({html:`${header("Month: ____________", "Calendar", "Treatments, appointments, scans, and good days too.")}
+    <div class="fill"><table class="cal" style="height:100%"><thead><tr>${d.map(x=>`<th>${x.slice(0,3)}</th>`).join("")}</tr></thead><tbody>${r}</tbody></table></div>`});
+}
+
+// 11. Test results
+pages.push({html: tablePage("Test & scan results", "Results", "Bloodwork, scans, biopsies, and what they mean.",
+  ["Date","Test / scan","Result","What the doctor said"], [13,22,20,45], 12, 0.62)});
+
+// 12. Bills
+pages.push({html: tablePage("Bills & insurance tracker", "Finances", "Never pay a large bill until you've checked it against what insurance paid. Ask for an itemized bill and a financial assistance application.",
+  ["Date","Provider","Billed","Insurance paid","I owe","Status / call notes"], [11,22,12,14,11,30], 15, 0.5)});
+
+// 13. Helpers
+pages.push({html: tablePage("Helpers schedule", "Support", "When people ask \"How can I help?\", point them here.",
+  ["Date","Help needed (meals, ride, kids, chores)","Who","Phone","Done"], [12,38,20,18,12], 15, 0.5)});
+
+// 14. Notes
+pages.push({html:`${header("Notes", "Notes")}${lines(25)}`});
+
+document.getElementById("book").innerHTML = pages.map((p, i) =>
+  `<section class="page ${p.cls||""}">${p.html}${i>0 ? foot(i+1) : ""}</section>`).join("");
+</script>
+</body>
+</html>
