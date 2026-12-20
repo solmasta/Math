@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Homeschool Planner</title>
+<link rel="stylesheet" href="../caregiver/style.css">
+<style>
+  .brand { position:absolute; bottom: 0.7in; left: 1in; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight:600; }
+  .days180 { flex:1; min-height:0; display:grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(15, 1fr); gap: 6px; }
+  .days180 div { border: 1px solid var(--line); border-radius: 8px; display:flex; align-items:center; justify-content:center; font-size: 8pt; color: var(--muted); }
+  .att th, .att td { text-align:center; padding: 0; font-size: 7pt; }
+  .att td:first-child, .att th:first-child { font-weight:600; color: var(--muted); }
+  .wk td { vertical-align: top; } .wk td.subj { font-weight: 600; font-size: 9pt; background: #fcf8f4; }
+  .fillgrid { flex:1; grid-template-rows: 1fr 1fr; min-height:0; } .stretchbox { flex:1; display:flex; flex-direction:column; min-height:0; }
+  .autolines { flex:1; overflow:hidden; min-height:0; } .autolines div { border-bottom:1px solid var(--line); height:0.33in; }
+  .stars { letter-spacing: 3px; color: #d9cfc5; font-size: 11pt; text-align:center; }
+</style>
+</head>
+<body>
+<div id="book"></div>
+<script>
+const TITLE = "The Homeschool Planner";
+const pages = [];
+const foot = (n) => `<div class="foot"><span>${TITLE} · Kind Keeping With Love</span><span>${n}</span></div>`;
+const header = (title, tag, sub) => `<div class="ph"><h2>${title}</h2><span class="tag">${tag}</span></div>${sub ? `<p class="sub">${sub}</p>` : ""}`;
+const lines = (n) => `<div class="lines">${"<div></div>".repeat(n)}</div>`;
+const auto = () => `<div class="autolines">${"<div></div>".repeat(40)}</div>`;
+const fields = (list) => list.map(f=>`<div class="field"><label>${f}</label><span></span></div>`).join("");
+const table = (cols, widths, n, h, fill, cls="") => `<div${fill ? ' class="fill"' : ''}><table class="${cls}"><thead><tr>${cols.map((c,i)=>`<th style="width:${widths[i]}%">${c}</th>`).join("")}</tr></thead><tbody>${Array.from({length:n},()=>`<tr style="height:${h}in">${cols.map(()=>"<td></td>").join("")}</tr>`).join("")}</tbody></table></div>`;
+const tablePage = (title, tag, sub, cols, widths, n, h, extra="") => ({ html: header(title, tag, sub) + extra + table(cols, widths, n, h, true) });
+
+// 1 Cover
+pages.push({cls:"cover", html:`
+  <div class="kicker">Lesson plans · Records · Memories</div>
+  <h1>The Homeschool<br>Planner</h1>
+  <p>Plan your weeks, keep the records you need, and remember the moments that make learning at home so special.</p>
+  <div class="rule"></div>
+  <div class="field"><label>Our school</label><span></span></div>
+  <div class="field"><label>School year</label><span></span></div>
+  <div class="contents">
+    How to use this planner<br>Our homeschool at a glance<br>Student profile<br>Curriculum &amp; resources<br>Goals for the year<br>180-day tracker<br>
+    Attendance record<br>Monthly calendar<br>Weekly lesson planner<br>Daily rhythm<br>Reading log<br>Grade tracker<br>
+    Field trips &amp; activities<br>Portfolio log<br>Progress report<br>Weekly reflection<br>Notes
+  </div>
+  <div class="brand">Kind Keeping With Love</div>`});
+
+// 2 How to use
+pages.push({html:`${header("How to use this planner", "Start here")}
+  <div class="intro">
+    <p>Homeschooling gives you freedom, and a lot to keep track of. This planner keeps your plans, records and memories in one place, so you can spend less time organizing and more time learning together.</p>
+    <ol>
+      <li><b>Start with the big picture.</b> Fill in "Our homeschool at a glance," a student profile for each child, and your curriculum list.</li>
+      <li><b>Set a few goals per subject.</b> Simple, specific goals make the year easier to plan and easier to celebrate.</li>
+      <li><b>Plan one week at a time.</b> Print a weekly lesson planner for each week (or each child) and fill it in on the weekend.</li>
+      <li><b>Keep records as you go.</b> Mark the attendance record and 180-day tracker, and jot down grades, books and field trips. It only takes a minute a day.</li>
+      <li><b>Save your best work.</b> Use the portfolio log to note work samples worth keeping.</li>
+      <li><b>Reflect weekly.</b> A few notes each Friday helps you adjust before small problems become big ones.</li>
+    </ol>
+    <p>Print as many copies of each page as you need. Every family homeschools differently. Use what works and skip the rest.</p>
+  </div>
+  <p class="note">Homeschool laws and record-keeping requirements vary by state. Check your own state's rules. For printing: US Letter, "fit to page." Personal use only. Please don't resell or redistribute.</p>`});
+
+// 3 At a glance
+pages.push({html:`${header("Our homeschool at a glance", "Overview")}
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="box"><h3>Our school</h3>${fields(["School name","School year","First day","Last day","Days per week","Hours per day"])}</div>
+    <div class="box"><h3>Our students</h3>${fields(["Name & grade","Name & grade","Name & grade","Name & grade","Name & grade","Name & grade"])}</div>
+  </div>
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="box"><h3>My state's requirements</h3>${lines(5)}</div>
+    <div class="box"><h3>Breaks &amp; holidays</h3>${lines(5)}</div>
+  </div>
+  <div class="box stretchbox"><h3>Why we homeschool / our family's vision for this year</h3>${auto()}</div>`});
+
+// 4 Student profile
+pages.push({html:`${header("Student profile", "Student", "One page per child.")}
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="box"><h3>About me</h3>${fields(["Name","Grade","Age","Birthday","Favorite subject","Favorite book"])}</div>
+    <div class="box"><h3>How I learn best</h3><div style="font-size:9.5pt;line-height:2.1">${["By seeing (pictures, charts)","By hearing (reading aloud, audio)","By doing (hands-on, building)","By moving (games, outdoors)","By reading & writing"].map(t=>`<span class="chk"></span> ${t}`).join("<br>")}</div></div>
+  </div>
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="box"><h3>Strengths</h3>${lines(4)}</div>
+    <div class="box"><h3>Areas to grow</h3>${lines(4)}</div>
+  </div>
+  <div class="box" style="margin-bottom:12px"><h3>Interests &amp; passions</h3>${lines(3)}</div>
+  <div class="box stretchbox"><h3>My big goals this year</h3>${auto()}</div>`});
+
+// 5 Curriculum
+pages.push(tablePage("Curriculum & resources", "Curriculum", "Everything you're using this year, and what it cost.",
+  ["Subject","Curriculum / resource","Student(s)","Where from","Cost","Notes"], [14,26,13,15,10,22], 16, 0.48));
+
+// 6 Goals
+{
+  const subj = ["Reading / Language Arts","Math","Science","History / Social Studies","Writing","Art / Music","Physical Education","Life skills","Other"];
+  pages.push({html:`${header("Goals for the year", "Goals", "Two or three simple goals per subject is plenty.")}
+    <div class="fill"><table><thead><tr><th style="width:22%">Subject</th><th style="width:48%">Goals</th><th style="width:30%">How we'll know we got there</th></tr></thead>
+    <tbody>${subj.map(s=>`<tr style="height:0.9in"><td style="font-weight:600;font-size:9.5pt">${s}</td><td></td><td></td></tr>`).join("")}</tbody></table></div>`});
+}
+
+// 7 180-day tracker
+pages.push({html:`${header("180-day tracker", "Student ____________", "Color in a box for each school day completed.")}
+  <div class="days180">${Array.from({length:180},(_,i)=>`<div>${i+1}</div>`).join("")}</div>`});
+
+// 8 Attendance
+{
+  const months = ["Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul"];
+  pages.push({html:`${header("Attendance record", "Student ____________", "Mark ✓ for a school day, H for holiday, S for sick. Total each month at the bottom.")}
+    <div class="fill"><table class="att" style="height:100%"><thead><tr><th style="width:7%">Day</th>${months.map(m=>`<th>${m}</th>`).join("")}</tr></thead>
+    <tbody>${Array.from({length:31},(_,d)=>`<tr><td>${d+1}</td>${"<td></td>".repeat(12)}</tr>`).join("")}
+    <tr style="background:var(--soft)"><td>Total</td>${"<td></td>".repeat(12)}</tr></tbody></table></div>`});
+}
+
+// 9 Monthly calendar
+{
+  const d = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  pages.push({html:`${header("Month: ____________", "Calendar", "Lessons, co-ops, field trips, and days off.")}
+    <div class="fill"><table class="cal" style="height:100%"><thead><tr>${d.map(x=>`<th>${x.slice(0,3)}</th>`).join("")}</tr></thead><tbody>${Array.from({length:6},()=>`<tr>${"<td></td>".repeat(7)}</tr>`).join("")}</tbody></table></div>`});
+}
+
+// 10 Weekly lesson planner
+{
+  const days = ["Monday","Tuesday","Wednesday","Thursday","Friday"];
+  const subjects = ["Reading","Math","Writing","Science","History","Extra",""];
+  pages.push({html:`${header("Weekly lesson planner", "Week of ____________", "Student: ______________________ &nbsp;·&nbsp; Fill in subjects down the side and lessons for each day.")}
+    <div class="fill"><table class="wk" style="height:100%"><thead><tr><th style="width:13%">Subject</th>${days.map(d=>`<th>${d}</th>`).join("")}</tr></thead>
+    <tbody>${subjects.map(s=>`<tr><td class="subj">${s}</td>${"<td></td>".repeat(5)}</tr>`).join("")}
+    <tr style="height:0.9in"><td class="subj">Notes</td><td colspan="5"></td></tr></tbody></table></div>`});
+}
+
+// 11 Daily rhythm
+pages.push({html:`${header("Our daily rhythm", "Routine", "A gentle flow for the day. Post it on the fridge.")}
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:14px;flex:1;min-height:0">
+    <div style="display:flex;flex-direction:column;min-height:0">${table(["Time","Activity"], [26,74], 16, 0.1, true)}</div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+      <div class="box"><h3>Morning basket</h3>${lines(5)}</div>
+      <div class="box"><h3>Chores</h3>${lines(5)}</div>
+      <div class="box stretchbox"><h3>After-school / free time ideas</h3>${auto()}</div>
+    </div>
+  </div>`});
+
+// 12 Reading log
+{
+  const r = Array.from({length:18},()=>`<tr style="height:0.44in"><td></td><td></td><td></td><td></td><td><div class="stars">★★★★★</div></td></tr>`).join("");
+  pages.push({html:`${header("Reading log", "Student ____________", "Every book counts: read-alouds, audiobooks, and chapter books.")}
+    <div class="fill"><table><thead><tr><th style="width:13%">Date</th><th style="width:33%">Title</th><th style="width:22%">Author</th><th style="width:12%">Pages / mins</th><th style="width:20%;text-align:center">Rating</th></tr></thead><tbody>${r}</tbody></table></div>`});
+}
+
+// 13 Grade tracker
+pages.push(tablePage("Grade tracker", "Student ____________", "Tests, quizzes, projects and assignments.",
+  ["Date","Subject","Assignment","Score","Notes"], [12,16,36,12,24], 18, 0.43));
+
+// 14 Field trips
+pages.push(tablePage("Field trips & activities", "Adventures", "Museums, nature walks, co-op classes, sports, and volunteering. Learning happens everywhere.",
+  ["Date","Where / what","Subject(s)","What we learned","Hours"], [11,25,16,38,10], 12, 0.62));
+
+// 15 Portfolio
+pages.push(tablePage("Portfolio log", "Student ____________", "Note the work samples worth keeping: tests, writing, art, projects.",
+  ["Date","Subject","Work sample","Why it's special / notes","Saved ✓"], [11,15,28,34,12], 15, 0.5));
+
+// 16 Progress report
+{
+  const subj = ["Reading / Language Arts","Math","Science","History / Social Studies","Writing","Art / Music","Physical Education","Other"];
+  pages.push({html:`${header("Progress report", "Student ____________", "Grades or notes for each term.")}
+    <table style="margin-bottom:14px"><thead><tr><th style="width:28%">Subject</th><th>Term 1</th><th>Term 2</th><th>Term 3</th><th>Term 4</th><th>Final</th></tr></thead>
+    <tbody>${subj.map(s=>`<tr style="height:0.5in"><td style="font-weight:600;font-size:9.5pt">${s}</td>${"<td></td>".repeat(5)}</tr>`).join("")}</tbody></table>
+    <div class="grid2" style="margin-bottom:12px">${fields(["Days attended","Hours of instruction"])}</div>
+    <div class="box stretchbox"><h3>Comments, highlights &amp; growth this year</h3>${auto()}</div>`});
+}
+
+// 17 Weekly reflection
+pages.push({html:`${header("Weekly reflection", "Week of ____________", "Five minutes on Friday. Celebrate the wins, adjust the rest.")}
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="box"><h3>What went well</h3>${lines(6)}</div>
+    <div class="box"><h3>What was hard</h3>${lines(6)}</div>
+  </div>
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="box"><h3>Wins &amp; proud moments</h3>${lines(5)}</div>
+    <div class="box"><h3>Change next week</h3>${lines(5)}</div>
+  </div>
+  <div class="box stretchbox"><h3>Funny things they said &amp; memories to keep</h3>${auto()}</div>`});
+
+// 18 Notes
+pages.push({html:`${header("Notes", "Notes")}${lines(25)}`});
+
+document.getElementById("book").innerHTML = pages.map((p, i) =>
+  `<section class="page ${p.cls||""}">${p.html}${i>0 ? foot(i+1) : ""}</section>`).join("");
+</script>
+</body>
+</html>
