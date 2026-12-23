@@ -54,7 +54,7 @@ math worksheets
 ```
 Grade 8 Math practice that builds real confidence, one skill at a time.
 
-This printable workbook gives clear, focused practice with the core skills of grade 8 math: exponents, linear equations and the pythagorean theorem. Each page works on a single skill, with room to show the work, so it's easy to see what's mastered and what needs more time. Every answer key is included, and every answer has been double-checked.
+This printable workbook gives clear, focused practice with the core skills of grade 8 math: exponents, linear equations and the Pythagorean theorem. Each page works on a single skill, with room to show the work, so it's easy to see what's mastered and what needs more time. Every answer key is included, and every answer has been double-checked.
 
 WHAT'S INSIDE (25 pages)
 • Exponent rules (2 pages)
