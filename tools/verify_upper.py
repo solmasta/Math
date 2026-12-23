@@ -320,23 +320,27 @@ def check_wp(v, a):
     kv = float(parse_expr(s_, transformations=TR, local_dict=LD).evalf())
     return abs(kv - val) <= 1e-6 * max(1, abs(val))
 
-d = json.load(open(sys.argv[1]))
-checked = errors = 0
-if d['errors']: print('PAGE ERRORS', d['errors']); errors += 1
-for sec in d['secs']:
-    key = d['keys'].get(sec['t'])
-    if key is None: print('MISSING KEY', sec['t']); errors += 1; continue
-    if len(key) != len(sec['items']): print('COUNT MISMATCH', sec['t']); errors += 1
-    for i, it in enumerate(sec['items']):
-        checked += 1
-        try: ok = check(it['v'], it['t'], key[i])
-        except Exception as e: ok = False; print('  ERR', e)
-        if not ok: errors += 1; print('WRONG:', sec['t'], '#%d' % (i + 1), '|', it['t'], '| key:', key[i])
-for meta in d['meta']:
-    if meta['wp']:
-        for i, v in enumerate(meta['wp']):
-            checked += 1; a = d['keys'][meta['label']][i]
-            try: ok = check_wp(v, a)
+def main():
+    d = json.load(open(sys.argv[1]))
+    checked = errors = 0
+    if d['errors']: print('PAGE ERRORS', d['errors']); errors += 1
+    for sec in d['secs']:
+        key = d['keys'].get(sec['t'])
+        if key is None: print('MISSING KEY', sec['t']); errors += 1; continue
+        if len(key) != len(sec['items']): print('COUNT MISMATCH', sec['t']); errors += 1
+        for i, it in enumerate(sec['items']):
+            checked += 1
+            try: ok = check(it['v'], it['t'], key[i])
             except Exception as e: ok = False; print('  ERR', e)
-            if not ok: errors += 1; print('WRONG WP:', meta['label'], i + 1, a, v)
-print(f'{sys.argv[1]}: checked {checked} problems, {errors} errors')
+            if not ok: errors += 1; print('WRONG:', sec['t'], '#%d' % (i + 1), '|', it['t'], '| key:', key[i])
+    for meta in d['meta']:
+        if meta['wp']:
+            for i, v in enumerate(meta['wp']):
+                checked += 1; a = d['keys'][meta['label']][i]
+                try: ok = check_wp(v, a)
+                except Exception as e: ok = False; print('  ERR', e)
+                if not ok: errors += 1; print('WRONG WP:', meta['label'], i + 1, a, v)
+    print(f'{sys.argv[1]}: checked {checked} problems, {errors} errors')
+
+if __name__ == '__main__':
+    main()

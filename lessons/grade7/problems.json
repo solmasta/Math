@@ -1,0 +1,3148 @@
+[
+{
+"kind": "v",
+"q": "−8 + (−5)",
+"a": "−13",
+"chk": null,
+"where": "L1 example",
+"steps": [
+"Same signs, so add the absolute values: 8 + 5 = 13.",
+"Both numbers are negative, so the sum is negative."
+]
+},
+{
+"kind": "v",
+"q": "−9 + 14",
+"a": "5",
+"chk": null,
+"where": "L1 example",
+"steps": [
+"Different signs, so subtract: 14 − 9 = 5.",
+"14 has the larger absolute value and it is positive."
+]
+},
+{
+"kind": "v",
+"q": "−17 + 9 + (−6) + 14",
+"a": "0",
+"chk": null,
+"where": "L1 challenge"
+},
+{
+"kind": "v",
+"q": "−|−16|",
+"a": "−16",
+"chk": null,
+"where": "L1 set0"
+},
+{
+"kind": "v",
+"q": "|−16|",
+"a": "16",
+"chk": null,
+"where": "L1 set0"
+},
+{
+"kind": "v",
+"q": "−|−6|",
+"a": "−6",
+"chk": null,
+"where": "L1 set0"
+},
+{
+"kind": "v",
+"q": "−|−19|",
+"a": "−19",
+"chk": null,
+"where": "L1 set0"
+},
+{
+"kind": "v",
+"q": "−18 + (−16)",
+"a": "−34",
+"chk": null,
+"where": "L1 set1"
+},
+{
+"kind": "v",
+"q": "−13 + (−7)",
+"a": "−20",
+"chk": null,
+"where": "L1 set1"
+},
+{
+"kind": "v",
+"q": "15 + (−4)",
+"a": "11",
+"chk": null,
+"where": "L1 set1"
+},
+{
+"kind": "v",
+"q": "−18 + 9",
+"a": "−9",
+"chk": null,
+"where": "L1 set1"
+},
+{
+"kind": "v",
+"q": "−13 + 8",
+"a": "−5",
+"chk": null,
+"where": "L1 set2"
+},
+{
+"kind": "v",
+"q": "−3 + (−4)",
+"a": "−7",
+"chk": null,
+"where": "L1 set2"
+},
+{
+"kind": "v",
+"q": "−15 + 4",
+"a": "−11",
+"chk": null,
+"where": "L1 set2"
+},
+{
+"kind": "v",
+"q": "−13 + (−17)",
+"a": "−30",
+"chk": null,
+"where": "L1 set2"
+},
+{
+"kind": "v",
+"q": "6 + (−4)",
+"a": "2",
+"chk": null,
+"where": "L1 set2"
+},
+{
+"kind": "v",
+"q": "16 + (−15)",
+"a": "1",
+"chk": null,
+"where": "L1 set2"
+},
+{
+"kind": "v",
+"q": "−15 + 1",
+"a": "−14",
+"chk": null,
+"where": "L1 set2"
+},
+{
+"kind": "v",
+"q": "−19 + (−7)",
+"a": "−26",
+"chk": null,
+"where": "L1 set2"
+},
+{
+"kind": "v",
+"q": "8 + (−6)",
+"a": "2",
+"chk": null,
+"where": "L1 set3"
+},
+{
+"kind": "v",
+"q": "6 + (−17)",
+"a": "−11",
+"chk": null,
+"where": "L1 set3"
+},
+{
+"kind": "v",
+"q": "−3 + (−19)",
+"a": "−22",
+"chk": null,
+"where": "L1 set3"
+},
+{
+"kind": "v",
+"q": "6 − 11",
+"a": "−5",
+"chk": null,
+"where": "L2 example",
+"steps": [
+"Add the opposite: 6 + (−11).",
+"Different signs: 11 − 6 = 5. The larger absolute value is negative."
+]
+},
+{
+"kind": "v",
+"q": "−4 − (−10)",
+"a": "6",
+"chk": null,
+"where": "L2 example",
+"steps": [
+"Add the opposite: −4 + 10.",
+"Different signs: 10 − 4 = 6. The larger absolute value is positive."
+]
+},
+{
+"kind": "w",
+"q": "How far apart are −13 and 8 on a number line?",
+"a": "21",
+"chk": "abs(-13-8)",
+"where": "L2 challenge"
+},
+{
+"kind": "v",
+"q": "−1 + (−5)",
+"a": "−6",
+"chk": null,
+"where": "L2 set0"
+},
+{
+"kind": "v",
+"q": "−1 + (−10)",
+"a": "−11",
+"chk": null,
+"where": "L2 set0"
+},
+{
+"kind": "v",
+"q": "3 + (−16)",
+"a": "−13",
+"chk": null,
+"where": "L2 set0"
+},
+{
+"kind": "v",
+"q": "−14 + (−16)",
+"a": "−30",
+"chk": null,
+"where": "L2 set0"
+},
+{
+"kind": "v",
+"q": "2 − (−5)",
+"a": "7",
+"chk": null,
+"where": "L2 set1"
+},
+{
+"kind": "v",
+"q": "6 − (−10)",
+"a": "16",
+"chk": null,
+"where": "L2 set1"
+},
+{
+"kind": "v",
+"q": "−13 − (−11)",
+"a": "−2",
+"chk": null,
+"where": "L2 set1"
+},
+{
+"kind": "v",
+"q": "12 − 1",
+"a": "11",
+"chk": null,
+"where": "L2 set1"
+},
+{
+"kind": "v",
+"q": "−20 − 11",
+"a": "−31",
+"chk": null,
+"where": "L2 set2"
+},
+{
+"kind": "v",
+"q": "−18 − 17",
+"a": "−35",
+"chk": null,
+"where": "L2 set2"
+},
+{
+"kind": "v",
+"q": "−1 − (−12)",
+"a": "11",
+"chk": null,
+"where": "L2 set2"
+},
+{
+"kind": "v",
+"q": "−3 − (−12)",
+"a": "9",
+"chk": null,
+"where": "L2 set2"
+},
+{
+"kind": "v",
+"q": "11 − (−2)",
+"a": "13",
+"chk": null,
+"where": "L2 set2"
+},
+{
+"kind": "v",
+"q": "11 − 12",
+"a": "−1",
+"chk": null,
+"where": "L2 set2"
+},
+{
+"kind": "v",
+"q": "−10 − (−19)",
+"a": "9",
+"chk": null,
+"where": "L2 set2"
+},
+{
+"kind": "v",
+"q": "−20 − 6",
+"a": "−26",
+"chk": null,
+"where": "L2 set2"
+},
+{
+"kind": "v",
+"q": "6 − 5",
+"a": "1",
+"chk": null,
+"where": "L2 set3"
+},
+{
+"kind": "v",
+"q": "8 − 9",
+"a": "−1",
+"chk": null,
+"where": "L2 set3"
+},
+{
+"kind": "v",
+"q": "−17 − 6",
+"a": "−23",
+"chk": null,
+"where": "L2 set3"
+},
+{
+"kind": "v",
+"q": "(−7) × (−6)",
+"a": "42",
+"chk": null,
+"where": "L3 example",
+"steps": [
+"7 × 6 = 42.",
+"Same signs, so the product is positive."
+]
+},
+{
+"kind": "v",
+"q": "(−2) × 5 × (−3) × (−1)",
+"a": "−30",
+"chk": null,
+"where": "L3 example",
+"steps": [
+"2 × 5 × 3 × 1 = 30.",
+"Three negative factors (odd), so the product is negative."
+]
+},
+{
+"kind": "v",
+"q": "(−1)⁵ × (−2)³",
+"a": "8",
+"chk": null,
+"where": "L3 challenge"
+},
+{
+"kind": "v",
+"q": "−8 − (−9)",
+"a": "1",
+"chk": null,
+"where": "L3 set0"
+},
+{
+"kind": "v",
+"q": "10 − (−18)",
+"a": "28",
+"chk": null,
+"where": "L3 set0"
+},
+{
+"kind": "v",
+"q": "9 − 19",
+"a": "−10",
+"chk": null,
+"where": "L3 set0"
+},
+{
+"kind": "v",
+"q": "−20 − 7",
+"a": "−27",
+"chk": null,
+"where": "L3 set0"
+},
+{
+"kind": "v",
+"q": "4 × (−2)",
+"a": "−8",
+"chk": null,
+"where": "L3 set1"
+},
+{
+"kind": "v",
+"q": "(−8) × 8",
+"a": "−64",
+"chk": null,
+"where": "L3 set1"
+},
+{
+"kind": "v",
+"q": "(−1) × (−3) × 3",
+"a": "9",
+"chk": null,
+"where": "L3 set1"
+},
+{
+"kind": "v",
+"q": "(−12) × (−2)",
+"a": "24",
+"chk": null,
+"where": "L3 set1"
+},
+{
+"kind": "v",
+"q": "1 × (−12)",
+"a": "−12",
+"chk": null,
+"where": "L3 set2"
+},
+{
+"kind": "v",
+"q": "(−5) × 11",
+"a": "−55",
+"chk": null,
+"where": "L3 set2"
+},
+{
+"kind": "v",
+"q": "(−11) × 9",
+"a": "−99",
+"chk": null,
+"where": "L3 set2"
+},
+{
+"kind": "v",
+"q": "(−8) × (−12)",
+"a": "96",
+"chk": null,
+"where": "L3 set2"
+},
+{
+"kind": "v",
+"q": "(−3) × 10",
+"a": "−30",
+"chk": null,
+"where": "L3 set2"
+},
+{
+"kind": "v",
+"q": "(−8) × (−3)",
+"a": "24",
+"chk": null,
+"where": "L3 set2"
+},
+{
+"kind": "v",
+"q": "(−5) × 4 × (−2)",
+"a": "40",
+"chk": null,
+"where": "L3 set2"
+},
+{
+"kind": "v",
+"q": "1 × 3 × (−4)",
+"a": "−12",
+"chk": null,
+"where": "L3 set2"
+},
+{
+"kind": "v",
+"q": "(−3) × (−3)",
+"a": "9",
+"chk": null,
+"where": "L3 set3"
+},
+{
+"kind": "v",
+"q": "(−7) × 5",
+"a": "−35",
+"chk": null,
+"where": "L3 set3"
+},
+{
+"kind": "v",
+"q": "6 × (−3) × (−2)",
+"a": "36",
+"chk": null,
+"where": "L3 set3"
+},
+{
+"kind": "v",
+"q": "−72 ÷ 9",
+"a": "−8",
+"chk": null,
+"where": "L4 example",
+"steps": [
+"72 ÷ 9 = 8.",
+"Different signs, so the quotient is negative. Check: −8 × 9 = −72."
+]
+},
+{
+"kind": "v",
+"q": "[−45/−5]",
+"a": "9",
+"chk": null,
+"where": "L4 example",
+"steps": [
+"A fraction bar means divide: 45 ÷ 5 = 9.",
+"Same signs, so the quotient is positive."
+]
+},
+{
+"kind": "w",
+"q": "Find the mean of −6, 4, −11, −3 and 1.",
+"a": "−3",
+"chk": "(-6+4-11-3+1)/5",
+"where": "L4 challenge"
+},
+{
+"kind": "v",
+"q": "6 × (−7)",
+"a": "−42",
+"chk": null,
+"where": "L4 set0"
+},
+{
+"kind": "v",
+"q": "10 × (−5)",
+"a": "−50",
+"chk": null,
+"where": "L4 set0"
+},
+{
+"kind": "v",
+"q": "(−4) × (−3)",
+"a": "12",
+"chk": null,
+"where": "L4 set0"
+},
+{
+"kind": "v",
+"q": "5 × (−2) × (−4)",
+"a": "40",
+"chk": null,
+"where": "L4 set0"
+},
+{
+"kind": "v",
+"q": "42 ÷ (−6)",
+"a": "−7",
+"chk": null,
+"where": "L4 set1"
+},
+{
+"kind": "v",
+"q": "−110 ÷ 11",
+"a": "−10",
+"chk": null,
+"where": "L4 set1"
+},
+{
+"kind": "v",
+"q": "−84 ÷ (−7)",
+"a": "12",
+"chk": null,
+"where": "L4 set1"
+},
+{
+"kind": "v",
+"q": "−55 ÷ 11",
+"a": "−5",
+"chk": null,
+"where": "L4 set1"
+},
+{
+"kind": "v",
+"q": "−16 ÷ (−8)",
+"a": "2",
+"chk": null,
+"where": "L4 set2"
+},
+{
+"kind": "v",
+"q": "48 ÷ (−8)",
+"a": "−6",
+"chk": null,
+"where": "L4 set2"
+},
+{
+"kind": "v",
+"q": "44 ÷ (−11)",
+"a": "−4",
+"chk": null,
+"where": "L4 set2"
+},
+{
+"kind": "v",
+"q": "28 ÷ (−4)",
+"a": "−7",
+"chk": null,
+"where": "L4 set2"
+},
+{
+"kind": "v",
+"q": "21 ÷ (−7)",
+"a": "−3",
+"chk": null,
+"where": "L4 set2"
+},
+{
+"kind": "v",
+"q": "−108 ÷ (−12)",
+"a": "9",
+"chk": null,
+"where": "L4 set2"
+},
+{
+"kind": "v",
+"q": "−42 ÷ 7",
+"a": "−6",
+"chk": null,
+"where": "L4 set2"
+},
+{
+"kind": "v",
+"q": "63 ÷ (−7)",
+"a": "−9",
+"chk": null,
+"where": "L4 set2"
+},
+{
+"kind": "v",
+"q": "−40 ÷ 10",
+"a": "−4",
+"chk": null,
+"where": "L4 set3"
+},
+{
+"kind": "v",
+"q": "−14 ÷ 2",
+"a": "−7",
+"chk": null,
+"where": "L4 set3"
+},
+{
+"kind": "v",
+"q": "−24 ÷ (−6)",
+"a": "4",
+"chk": null,
+"where": "L4 set3"
+},
+{
+"kind": "v",
+"q": "−4 + 6 × (−3)",
+"a": "−22",
+"chk": null,
+"where": "L5 example",
+"steps": [
+"Multiply first: 6 × (−3) = −18.",
+"Then add: −4 + (−18) = −22."
+]
+},
+{
+"kind": "v",
+"q": "(−8 + 2)² ÷ (−4)",
+"a": "−9",
+"chk": null,
+"where": "L5 example",
+"steps": [
+"Parentheses: −8 + 2 = −6.",
+"Exponent: (−6)² = 36.",
+"Divide: 36 ÷ (−4) = −9."
+]
+},
+{
+"kind": "v",
+"q": "−2 × (5 − 9)² + 3 × (−7)",
+"a": "−53",
+"chk": null,
+"where": "L5 challenge"
+},
+{
+"kind": "v",
+"q": "24 ÷ (−6)",
+"a": "−4",
+"chk": null,
+"where": "L5 set0"
+},
+{
+"kind": "v",
+"q": "−60 ÷ (−6)",
+"a": "10",
+"chk": null,
+"where": "L5 set0"
+},
+{
+"kind": "v",
+"q": "−132 ÷ 12",
+"a": "−11",
+"chk": null,
+"where": "L5 set0"
+},
+{
+"kind": "v",
+"q": "−72 ÷ (−12)",
+"a": "6",
+"chk": null,
+"where": "L5 set0"
+},
+{
+"kind": "v",
+"q": "8 + (−7) × 9",
+"a": "−55",
+"chk": null,
+"where": "L5 set1"
+},
+{
+"kind": "v",
+"q": "(−31 − (−11)) ÷ 5",
+"a": "−4",
+"chk": null,
+"where": "L5 set1"
+},
+{
+"kind": "v",
+"q": "(1 + (−5)) × (−5)",
+"a": "20",
+"chk": null,
+"where": "L5 set1"
+},
+{
+"kind": "v",
+"q": "8 × (−9) − (−8) × 8",
+"a": "−8",
+"chk": null,
+"where": "L5 set1"
+},
+{
+"kind": "v",
+"q": "(−9) × 3 − (−8) × (−5)",
+"a": "−67",
+"chk": null,
+"where": "L5 set2"
+},
+{
+"kind": "v",
+"q": "−1 + (−8) × 2",
+"a": "−17",
+"chk": null,
+"where": "L5 set2"
+},
+{
+"kind": "v",
+"q": "6 + 3 × (−8)",
+"a": "−18",
+"chk": null,
+"where": "L5 set2"
+},
+{
+"kind": "v",
+"q": "(−8 + 5) × (−6)",
+"a": "18",
+"chk": null,
+"where": "L5 set2"
+},
+{
+"kind": "v",
+"q": "(9 + (−1)) × 4",
+"a": "32",
+"chk": null,
+"where": "L5 set2"
+},
+{
+"kind": "v",
+"q": "2 + 7 × 2",
+"a": "16",
+"chk": null,
+"where": "L5 set2"
+},
+{
+"kind": "v",
+"q": "(−3) × 4 − (−2) × 5",
+"a": "−2",
+"chk": null,
+"where": "L5 set2"
+},
+{
+"kind": "v",
+"q": "(−20 − 10) ÷ 6",
+"a": "−5",
+"chk": null,
+"where": "L5 set2"
+},
+{
+"kind": "v",
+"q": "(20 − 2) ÷ (−3)",
+"a": "−6",
+"chk": null,
+"where": "L5 set3"
+},
+{
+"kind": "v",
+"q": "(−6) × (−8) − (−9) × (−9)",
+"a": "−33",
+"chk": null,
+"where": "L5 set3"
+},
+{
+"kind": "v",
+"q": "(−2) × 9 − 8 × (−1)",
+"a": "−10",
+"chk": null,
+"where": "L5 set3"
+},
+{
+"kind": "v",
+"q": "−[2/3] + [1/4]",
+"a": "−[5/12]",
+"chk": null,
+"where": "L6 example",
+"steps": [
+"Common denominator 12: −[8/12] + [3/12].",
+"−8 + 3 = −5, so the answer is −[5/12]."
+]
+},
+{
+"kind": "v",
+"q": "[3/4] − (−[5/6])",
+"a": "1[7/12]",
+"chk": null,
+"where": "L6 example",
+"steps": [
+"Add the opposite: [3/4] + [5/6].",
+"[9/12] + [10/12] = [19/12] = 1[7/12]."
+]
+},
+{
+"kind": "v",
+"q": "−2[1/2] + 3[2/3] − [5/6]",
+"a": "[1/3]",
+"chk": null,
+"where": "L6 challenge"
+},
+{
+"kind": "v",
+"q": "6 × (−1) − 7 × (−8)",
+"a": "50",
+"chk": null,
+"where": "L6 set0"
+},
+{
+"kind": "v",
+"q": "(13 − (−7)) ÷ (−5)",
+"a": "−4",
+"chk": null,
+"where": "L6 set0"
+},
+{
+"kind": "v",
+"q": "−2 + (−8) × (−6)",
+"a": "46",
+"chk": null,
+"where": "L6 set0"
+},
+{
+"kind": "v",
+"q": "10 + 1 × 1",
+"a": "11",
+"chk": null,
+"where": "L6 set0"
+},
+{
+"kind": "v",
+"q": "[2/3] + [7/12]",
+"a": "1[1/4]",
+"chk": null,
+"where": "L6 set1"
+},
+{
+"kind": "v",
+"q": "[3/4] + [7/8]",
+"a": "1[5/8]",
+"chk": null,
+"where": "L6 set1"
+},
+{
+"kind": "v",
+"q": "−[7/10] − [5/8]",
+"a": "−1[13/40]",
+"chk": null,
+"where": "L6 set1"
+},
+{
+"kind": "v",
+"q": "[7/8] − [1/2]",
+"a": "[3/8]",
+"chk": null,
+"where": "L6 set1"
+},
+{
+"kind": "v",
+"q": "−[5/12] + (−[1/6])",
+"a": "−[7/12]",
+"chk": null,
+"where": "L6 set2"
+},
+{
+"kind": "v",
+"q": "−[3/4] − (−[1/2])",
+"a": "−[1/4]",
+"chk": null,
+"where": "L6 set2"
+},
+{
+"kind": "v",
+"q": "−[7/10] − [5/8]",
+"a": "−1[13/40]",
+"chk": null,
+"where": "L6 set2"
+},
+{
+"kind": "v",
+"q": "[1/2] + [5/8]",
+"a": "1[1/8]",
+"chk": null,
+"where": "L6 set2"
+},
+{
+"kind": "v",
+"q": "−[2/5] − [5/12]",
+"a": "−[49/60]",
+"chk": null,
+"where": "L6 set2"
+},
+{
+"kind": "v",
+"q": "−[3/5] + (−[2/3])",
+"a": "−1[4/15]",
+"chk": null,
+"where": "L6 set2"
+},
+{
+"kind": "v",
+"q": "[1/2] + [7/12]",
+"a": "1[1/12]",
+"chk": null,
+"where": "L6 set2"
+},
+{
+"kind": "v",
+"q": "−[1/2] − (−[2/3])",
+"a": "[1/6]",
+"chk": null,
+"where": "L6 set2"
+},
+{
+"kind": "v",
+"q": "[1/6] − (−[1/2])",
+"a": "[2/3]",
+"chk": null,
+"where": "L6 set3"
+},
+{
+"kind": "v",
+"q": "[5/8] + [1/2]",
+"a": "1[1/8]",
+"chk": null,
+"where": "L6 set3"
+},
+{
+"kind": "v",
+"q": "−[2/3] − (−[5/6])",
+"a": "[1/6]",
+"chk": null,
+"where": "L6 set3"
+},
+{
+"kind": "v",
+"q": "−3.75 + 1.2",
+"a": "−2.55",
+"chk": null,
+"where": "L7 example",
+"steps": [
+"Different signs: 3.75 − 1.20 = 2.55.",
+"−3.75 has the larger absolute value, so the answer is negative."
+]
+},
+{
+"kind": "v",
+"q": "−4.8 ÷ (−0.6)",
+"a": "8",
+"chk": null,
+"where": "L7 example",
+"steps": [
+"Move both decimal points one place: −48 ÷ (−6).",
+"Same signs, so the answer is positive: 8."
+]
+},
+{
+"kind": "v",
+"q": "−0.5 × (2.4 − 6.8)",
+"a": "2.2",
+"chk": null,
+"where": "L7 challenge"
+},
+{
+"kind": "v",
+"q": "−[2/5] − (−[1/2])",
+"a": "[1/10]",
+"chk": null,
+"where": "L7 set0"
+},
+{
+"kind": "v",
+"q": "−[3/10] + (−[1/4])",
+"a": "−[11/20]",
+"chk": null,
+"where": "L7 set0"
+},
+{
+"kind": "v",
+"q": "[9/10] + [1/2]",
+"a": "1[2/5]",
+"chk": null,
+"where": "L7 set0"
+},
+{
+"kind": "v",
+"q": "[1/2] − [3/4]",
+"a": "−[1/4]",
+"chk": null,
+"where": "L7 set0"
+},
+{
+"kind": "v",
+"q": "−0.28 + (−4.9)",
+"a": "−5.18",
+"chk": null,
+"where": "L7 set1"
+},
+{
+"kind": "v",
+"q": "2.1 + 0.03",
+"a": "2.13",
+"chk": null,
+"where": "L7 set1"
+},
+{
+"kind": "v",
+"q": "−3.5 + 0.7",
+"a": "−2.8",
+"chk": null,
+"where": "L7 set1"
+},
+{
+"kind": "v",
+"q": "3.3 + (−0.46)",
+"a": "2.84",
+"chk": null,
+"where": "L7 set1"
+},
+{
+"kind": "v",
+"q": "−4 × 0.3",
+"a": "−1.2",
+"chk": null,
+"where": "L7 set2"
+},
+{
+"kind": "v",
+"q": "18 − 9",
+"a": "9",
+"chk": null,
+"where": "L7 set2"
+},
+{
+"kind": "v",
+"q": "−20.7 − (−0.96)",
+"a": "−19.74",
+"chk": null,
+"where": "L7 set2"
+},
+{
+"kind": "v",
+"q": "29.4 − 2",
+"a": "27.4",
+"chk": null,
+"where": "L7 set2"
+},
+{
+"kind": "v",
+"q": "−0.8 × 0.3",
+"a": "−0.24",
+"chk": null,
+"where": "L7 set2"
+},
+{
+"kind": "v",
+"q": "1.41 − (−6.9)",
+"a": "8.31",
+"chk": null,
+"where": "L7 set2"
+},
+{
+"kind": "v",
+"q": "1.92 ÷ (−0.8)",
+"a": "−2.4",
+"chk": null,
+"where": "L7 set2"
+},
+{
+"kind": "v",
+"q": "−0.39 − (−0.35)",
+"a": "−0.04",
+"chk": null,
+"where": "L7 set2"
+},
+{
+"kind": "v",
+"q": "−0.49 + 7.5",
+"a": "7.01",
+"chk": null,
+"where": "L7 set3"
+},
+{
+"kind": "v",
+"q": "0.62 − (−6.3)",
+"a": "6.92",
+"chk": null,
+"where": "L7 set3"
+},
+{
+"kind": "v",
+"q": "−1.3 − (−6.8)",
+"a": "5.5",
+"chk": null,
+"where": "L7 set3"
+},
+{
+"kind": "s",
+"q": "4(x − 3) + 2x",
+"a": "6x − 12",
+"chk": null,
+"where": "L8 example",
+"steps": [
+"Distribute: 4x − 12 + 2x.",
+"Combine like terms: 4x + 2x = 6x, giving 6x − 12."
+]
+},
+{
+"kind": "s",
+"q": "−3(2x − 5) + 7x − 4",
+"a": "x + 11",
+"chk": null,
+"where": "L8 example",
+"steps": [
+"Distribute −3: −6x + 15 + 7x − 4.",
+"x-terms: −6x + 7x = x. Constants: 15 − 4 = 11."
+]
+},
+{
+"kind": "s",
+"q": "[1/2](8x − 6) − 3(x − 2)",
+"a": "x + 3",
+"chk": null,
+"where": "L8 challenge"
+},
+{
+"kind": "v",
+"q": "3.6 × (−0.8)",
+"a": "−2.88",
+"chk": null,
+"where": "L8 set0"
+},
+{
+"kind": "v",
+"q": "1.8 ÷ (−9)",
+"a": "−0.2",
+"chk": null,
+"where": "L8 set0"
+},
+{
+"kind": "v",
+"q": "−2.5 × 0.5",
+"a": "−1.25",
+"chk": null,
+"where": "L8 set0"
+},
+{
+"kind": "v",
+"q": "0.19 − 0.84",
+"a": "−0.65",
+"chk": null,
+"where": "L8 set0"
+},
+{
+"kind": "s",
+"q": "−2(x − 7) − 8x",
+"a": "−10x + 14",
+"chk": null,
+"where": "L8 set1"
+},
+{
+"kind": "s",
+"q": "7x − 6(x + 7) + 7",
+"a": "x − 35",
+"chk": null,
+"where": "L8 set1"
+},
+{
+"kind": "s",
+"q": "2(5x − 3) − 9x",
+"a": "x − 6",
+"chk": null,
+"where": "L8 set1"
+},
+{
+"kind": "s",
+"q": "2(−6x + 1) + x",
+"a": "−11x + 2",
+"chk": null,
+"where": "L8 set1"
+},
+{
+"kind": "s",
+"q": "5(x − 6) + 5x",
+"a": "10x − 30",
+"chk": null,
+"where": "L8 set2"
+},
+{
+"kind": "s",
+"q": "4(x − 8) − 2x",
+"a": "2x − 32",
+"chk": null,
+"where": "L8 set2"
+},
+{
+"kind": "s",
+"q": "3(3x − 4) + 5x",
+"a": "14x − 12",
+"chk": null,
+"where": "L8 set2"
+},
+{
+"kind": "s",
+"q": "−3x − 6(x + 1) − 6",
+"a": "−9x − 12",
+"chk": null,
+"where": "L8 set2"
+},
+{
+"kind": "s",
+"q": "−4x + 2(x − 6) − 12",
+"a": "−2x − 24",
+"chk": null,
+"where": "L8 set2"
+},
+{
+"kind": "s",
+"q": "−2(−3x + 3) + 2x",
+"a": "8x − 6",
+"chk": null,
+"where": "L8 set2"
+},
+{
+"kind": "s",
+"q": "−2x − 5(x + 7) − 1",
+"a": "−7x − 36",
+"chk": null,
+"where": "L8 set2"
+},
+{
+"kind": "s",
+"q": "−3(x + 1) + 2x",
+"a": "−x − 3",
+"chk": null,
+"where": "L8 set2"
+},
+{
+"kind": "s",
+"q": "6x − 5(x + 1) − 6",
+"a": "x − 11",
+"chk": null,
+"where": "L8 set3"
+},
+{
+"kind": "s",
+"q": "−6x − 4(x − 5) − 5",
+"a": "−10x + 15",
+"chk": null,
+"where": "L8 set3"
+},
+{
+"kind": "s",
+"q": "x + 3(x + 1) + 2",
+"a": "4x + 5",
+"chk": null,
+"where": "L8 set3"
+},
+{
+"kind": "eq",
+"q": "3x + 7 = 25",
+"a": "x = 6",
+"chk": null,
+"where": "L9 example",
+"steps": [
+"Subtract 7 from both sides: 3x = 18.",
+"Divide both sides by 3: x = 6.",
+"Check: 3(6) + 7 = 25 ✓"
+]
+},
+{
+"kind": "eq",
+"q": "5x − 4 = 31",
+"a": "x = 7",
+"chk": null,
+"where": "L9 example",
+"steps": [
+"Add 4 to both sides: 5x = 35.",
+"Divide both sides by 5: x = 7.",
+"Check: 5(7) − 4 = 31 ✓"
+]
+},
+{
+"kind": "w",
+"q": "Four more than twice a number is 30. Write and solve an equation to find the number.",
+"a": "13",
+"chk": "(30-4)/2",
+"where": "L9 challenge"
+},
+{
+"kind": "s",
+"q": "−2(x − 5) + 3x",
+"a": "x + 10",
+"chk": null,
+"where": "L9 set0"
+},
+{
+"kind": "s",
+"q": "7x − 3(x − 7) + 10",
+"a": "4x + 31",
+"chk": null,
+"where": "L9 set0"
+},
+{
+"kind": "s",
+"q": "−5x + 2(x − 6) − 10",
+"a": "−3x − 22",
+"chk": null,
+"where": "L9 set0"
+},
+{
+"kind": "s",
+"q": "6x − 4(x − 6) + 10",
+"a": "2x + 34",
+"chk": null,
+"where": "L9 set0"
+},
+{
+"kind": "eq",
+"q": "3x + 1 = 4",
+"a": "x = 1",
+"chk": null,
+"where": "L9 set1"
+},
+{
+"kind": "eq",
+"q": "7x + 5 = 40",
+"a": "x = 5",
+"chk": null,
+"where": "L9 set1"
+},
+{
+"kind": "eq",
+"q": "3x + 14 = 50",
+"a": "x = 12",
+"chk": null,
+"where": "L9 set1"
+},
+{
+"kind": "eq",
+"q": "4x − 8 = 4",
+"a": "x = 3",
+"chk": null,
+"where": "L9 set1"
+},
+{
+"kind": "eq",
+"q": "7x + 6 = 62",
+"a": "x = 8",
+"chk": null,
+"where": "L9 set2"
+},
+{
+"kind": "eq",
+"q": "8x − 19 = 29",
+"a": "x = 6",
+"chk": null,
+"where": "L9 set2"
+},
+{
+"kind": "eq",
+"q": "3x + 3 = 18",
+"a": "x = 5",
+"chk": null,
+"where": "L9 set2"
+},
+{
+"kind": "eq",
+"q": "7x + 18 = 32",
+"a": "x = 2",
+"chk": null,
+"where": "L9 set2"
+},
+{
+"kind": "eq",
+"q": "6x + 12 = 24",
+"a": "x = 2",
+"chk": null,
+"where": "L9 set2"
+},
+{
+"kind": "eq",
+"q": "8x + 5 = 45",
+"a": "x = 5",
+"chk": null,
+"where": "L9 set2"
+},
+{
+"kind": "eq",
+"q": "9x + 17 = 26",
+"a": "x = 1",
+"chk": null,
+"where": "L9 set2"
+},
+{
+"kind": "eq",
+"q": "4x + 8 = 48",
+"a": "x = 10",
+"chk": null,
+"where": "L9 set2"
+},
+{
+"kind": "eq",
+"q": "4x − 4 = 44",
+"a": "x = 12",
+"chk": null,
+"where": "L9 set3"
+},
+{
+"kind": "eq",
+"q": "3x − 4 = 20",
+"a": "x = 8",
+"chk": null,
+"where": "L9 set3"
+},
+{
+"kind": "eq",
+"q": "7x + 9 = 51",
+"a": "x = 6",
+"chk": null,
+"where": "L9 set3"
+},
+{
+"kind": "eq",
+"q": "−4x + 9 = −15",
+"a": "x = 6",
+"chk": null,
+"where": "L10 example",
+"steps": [
+"Subtract 9 from both sides: −4x = −24.",
+"Divide both sides by −4: x = 6."
+]
+},
+{
+"kind": "eq",
+"q": "[x/3] − 5 = −9",
+"a": "x = −12",
+"chk": null,
+"where": "L10 example",
+"steps": [
+"Add 5 to both sides: [x/3] = −4.",
+"Multiply both sides by 3: x = −12."
+]
+},
+{
+"kind": "eq",
+"q": "[2x/5] + 3 = −7",
+"a": "x = −25",
+"chk": null,
+"where": "L10 challenge"
+},
+{
+"kind": "eq",
+"q": "8x + 8 = 40",
+"a": "x = 4",
+"chk": null,
+"where": "L10 set0"
+},
+{
+"kind": "eq",
+"q": "5x − 18 = 27",
+"a": "x = 9",
+"chk": null,
+"where": "L10 set0"
+},
+{
+"kind": "eq",
+"q": "4x − 19 = 21",
+"a": "x = 10",
+"chk": null,
+"where": "L10 set0"
+},
+{
+"kind": "eq",
+"q": "4x + 12 = 44",
+"a": "x = 8",
+"chk": null,
+"where": "L10 set0"
+},
+{
+"kind": "eq",
+"q": "[x/3] + 12 = 6",
+"a": "x = −18",
+"chk": null,
+"where": "L10 set1"
+},
+{
+"kind": "eq",
+"q": "[x/4] − 5 = 2",
+"a": "x = 28",
+"chk": null,
+"where": "L10 set1"
+},
+{
+"kind": "eq",
+"q": "[x/6] + 9 = 5",
+"a": "x = −24",
+"chk": null,
+"where": "L10 set1"
+},
+{
+"kind": "eq",
+"q": "6x + 10 = −56",
+"a": "x = −11",
+"chk": null,
+"where": "L10 set1"
+},
+{
+"kind": "eq",
+"q": "[x/4] + 9 = 18",
+"a": "x = 36",
+"chk": null,
+"where": "L10 set2"
+},
+{
+"kind": "eq",
+"q": "[x/5] − 7 = −1",
+"a": "x = 30",
+"chk": null,
+"where": "L10 set2"
+},
+{
+"kind": "eq",
+"q": "[x/4] − 8 = −9",
+"a": "x = −4",
+"chk": null,
+"where": "L10 set2"
+},
+{
+"kind": "eq",
+"q": "−4x + 20 = 16",
+"a": "x = 1",
+"chk": null,
+"where": "L10 set2"
+},
+{
+"kind": "eq",
+"q": "−9x − 3 = −111",
+"a": "x = 12",
+"chk": null,
+"where": "L10 set2"
+},
+{
+"kind": "eq",
+"q": "−4x + 2 = −30",
+"a": "x = 8",
+"chk": null,
+"where": "L10 set2"
+},
+{
+"kind": "eq",
+"q": "−6x − 13 = 29",
+"a": "x = −7",
+"chk": null,
+"where": "L10 set2"
+},
+{
+"kind": "eq",
+"q": "9x − 16 = −70",
+"a": "x = −6",
+"chk": null,
+"where": "L10 set2"
+},
+{
+"kind": "eq",
+"q": "[x/6] + 9 = 0",
+"a": "x = −54",
+"chk": null,
+"where": "L10 set3"
+},
+{
+"kind": "eq",
+"q": "−6x − 19 = −73",
+"a": "x = 9",
+"chk": null,
+"where": "L10 set3"
+},
+{
+"kind": "eq",
+"q": "7x + 12 = −30",
+"a": "x = −6",
+"chk": null,
+"where": "L10 set3"
+},
+{
+"kind": "eq",
+"q": "3(x − 4) = 18",
+"a": "x = 10",
+"chk": null,
+"where": "L11 example",
+"steps": [
+"Divide both sides by 3: x − 4 = 6.",
+"Add 4 to both sides: x = 10."
+]
+},
+{
+"kind": "eq",
+"q": "−2(x + 5) + 4 = 12",
+"a": "x = −9",
+"chk": null,
+"where": "L11 example",
+"steps": [
+"Subtract 4: −2(x + 5) = 8.",
+"Divide by −2: x + 5 = −4.",
+"Subtract 5: x = −9."
+]
+},
+{
+"kind": "w",
+"q": "A rectangle's length is 3 cm more than its width. Its perimeter is 46 cm. Find the width.",
+"a": "10 cm",
+"chk": "(46/2-3)/2",
+"where": "L11 challenge"
+},
+{
+"kind": "eq",
+"q": "[x/5] − 10 = −2",
+"a": "x = 40",
+"chk": null,
+"where": "L11 set0"
+},
+{
+"kind": "eq",
+"q": "[x/6] + 10 = 11",
+"a": "x = 6",
+"chk": null,
+"where": "L11 set0"
+},
+{
+"kind": "eq",
+"q": "−4x + 4 = 12",
+"a": "x = −2",
+"chk": null,
+"where": "L11 set0"
+},
+{
+"kind": "eq",
+"q": "[x/5] + 10 = 3",
+"a": "x = −35",
+"chk": null,
+"where": "L11 set0"
+},
+{
+"kind": "eq",
+"q": "6(x − 5) = 24",
+"a": "x = 9",
+"chk": null,
+"where": "L11 set1"
+},
+{
+"kind": "eq",
+"q": "−3(x − 5) = 9",
+"a": "x = 2",
+"chk": null,
+"where": "L11 set1"
+},
+{
+"kind": "eq",
+"q": "4(x − 5) + 3 = −33",
+"a": "x = −4",
+"chk": null,
+"where": "L11 set1"
+},
+{
+"kind": "eq",
+"q": "2(x − 3) + 12 = 14",
+"a": "x = 4",
+"chk": null,
+"where": "L11 set1"
+},
+{
+"kind": "eq",
+"q": "−4(x − 4) = 12",
+"a": "x = 1",
+"chk": null,
+"where": "L11 set2"
+},
+{
+"kind": "eq",
+"q": "6(x − 1) = −30",
+"a": "x = −4",
+"chk": null,
+"where": "L11 set2"
+},
+{
+"kind": "eq",
+"q": "6(x − 3) + 4 = 34",
+"a": "x = 8",
+"chk": null,
+"where": "L11 set2"
+},
+{
+"kind": "eq",
+"q": "2(x − 6) = −26",
+"a": "x = −7",
+"chk": null,
+"where": "L11 set2"
+},
+{
+"kind": "eq",
+"q": "−4(x − 2) = 0",
+"a": "x = 2",
+"chk": null,
+"where": "L11 set2"
+},
+{
+"kind": "eq",
+"q": "5(x − 1) + 2 = 27",
+"a": "x = 6",
+"chk": null,
+"where": "L11 set2"
+},
+{
+"kind": "eq",
+"q": "−4(x + 9) = −32",
+"a": "x = −1",
+"chk": null,
+"where": "L11 set2"
+},
+{
+"kind": "eq",
+"q": "−6(x − 5) = −24",
+"a": "x = 9",
+"chk": null,
+"where": "L11 set2"
+},
+{
+"kind": "eq",
+"q": "4(x − 7) = −52",
+"a": "x = −6",
+"chk": null,
+"where": "L11 set3"
+},
+{
+"kind": "eq",
+"q": "5(x − 4) + 6 = −49",
+"a": "x = −7",
+"chk": null,
+"where": "L11 set3"
+},
+{
+"kind": "eq",
+"q": "−6(x − 2) + 9 = −9",
+"a": "x = 5",
+"chk": null,
+"where": "L11 set3"
+},
+{
+"kind": "in",
+"q": "2x − 5 < 9",
+"a": "x < 7",
+"chk": null,
+"where": "L12 example",
+"steps": [
+"Add 5 to both sides: 2x < 14.",
+"Divide by 2: x < 7. Open circle at 7, shade left."
+]
+},
+{
+"kind": "in",
+"q": "−3x + 4 ≥ 19",
+"a": "x ≤ −5",
+"chk": null,
+"where": "L12 example",
+"steps": [
+"Subtract 4: −3x ≥ 15.",
+"Divide by −3 and flip the sign: x ≤ −5. Closed circle at −5, shade left."
+]
+},
+{
+"kind": "w",
+"q": "You have $60. Movie tickets cost $9 each plus a $6 booking fee. At most how many tickets can you buy?",
+"a": "6 tickets",
+"chk": "floor((60-6)/9)",
+"where": "L12 challenge"
+},
+{
+"kind": "eq",
+"q": "5(x − 6) + 9 = −66",
+"a": "x = −9",
+"chk": null,
+"where": "L12 set0"
+},
+{
+"kind": "eq",
+"q": "−2(x + 8) = −4",
+"a": "x = −6",
+"chk": null,
+"where": "L12 set0"
+},
+{
+"kind": "eq",
+"q": "4(x − 3) = 20",
+"a": "x = 8",
+"chk": null,
+"where": "L12 set0"
+},
+{
+"kind": "eq",
+"q": "4(x − 6) = −56",
+"a": "x = −8",
+"chk": null,
+"where": "L12 set0"
+},
+{
+"kind": "in",
+"q": "6x − 6 > 54",
+"a": "x > 10",
+"chk": null,
+"where": "L12 set1"
+},
+{
+"kind": "in",
+"q": "7x − 13 > −6",
+"a": "x > 1",
+"chk": null,
+"where": "L12 set1"
+},
+{
+"kind": "in",
+"q": "−6x − 10 ≤ −22",
+"a": "x ≥ 2",
+"chk": null,
+"where": "L12 set1"
+},
+{
+"kind": "in",
+"q": "−6x + 11 ≥ 35",
+"a": "x ≤ −4",
+"chk": null,
+"where": "L12 set1"
+},
+{
+"kind": "in",
+"q": "6x − 3 ≥ 9",
+"a": "x ≥ 2",
+"chk": null,
+"where": "L12 set2"
+},
+{
+"kind": "in",
+"q": "−7x − 2 > 26",
+"a": "x < −4",
+"chk": null,
+"where": "L12 set2"
+},
+{
+"kind": "in",
+"q": "−6x − 10 ≥ 50",
+"a": "x ≤ −10",
+"chk": null,
+"where": "L12 set2"
+},
+{
+"kind": "in",
+"q": "−5x + 12 > −23",
+"a": "x < 7",
+"chk": null,
+"where": "L12 set2"
+},
+{
+"kind": "in",
+"q": "−3x − 14 ≤ 7",
+"a": "x ≥ −7",
+"chk": null,
+"where": "L12 set2"
+},
+{
+"kind": "in",
+"q": "−6x − 10 > −52",
+"a": "x < 7",
+"chk": null,
+"where": "L12 set2"
+},
+{
+"kind": "in",
+"q": "−8x − 2 < −58",
+"a": "x > 7",
+"chk": null,
+"where": "L12 set2"
+},
+{
+"kind": "in",
+"q": "5x + 3 ≤ 33",
+"a": "x ≤ 6",
+"chk": null,
+"where": "L12 set2"
+},
+{
+"kind": "in",
+"q": "4x − 12 < −52",
+"a": "x < −10",
+"chk": null,
+"where": "L12 set3"
+},
+{
+"kind": "in",
+"q": "−5x − 12 > −47",
+"a": "x < 7",
+"chk": null,
+"where": "L12 set3"
+},
+{
+"kind": "in",
+"q": "−8x + 5 > −51",
+"a": "x < 7",
+"chk": null,
+"where": "L12 set3"
+},
+{
+"kind": "eq",
+"q": "[x/15] = [4/6]",
+"a": "x = 10",
+"chk": null,
+"where": "L13 example",
+"steps": [
+"Cross multiply: 6x = 4 × 15 = 60.",
+"Divide by 6: x = 10."
+]
+},
+{
+"kind": "eq",
+"q": "[3/8] = [12/x]",
+"a": "x = 32",
+"chk": null,
+"where": "L13 example",
+"steps": [
+"Cross multiply: 3x = 8 × 12 = 96.",
+"Divide by 3: x = 32. (Scale factor: 3 × 4 = 12, so 8 × 4 = 32.)"
+]
+},
+{
+"kind": "w",
+"q": "A car uses 3 gallons of gas to go 87 miles. How many gallons does it need to go 203 miles?",
+"a": "7 gallons",
+"chk": "3*203/87",
+"where": "L13 challenge"
+},
+{
+"kind": "in",
+"q": "7x − 6 ≥ −41",
+"a": "x ≥ −5",
+"chk": null,
+"where": "L13 set0"
+},
+{
+"kind": "in",
+"q": "5x + 9 ≥ −36",
+"a": "x ≥ −9",
+"chk": null,
+"where": "L13 set0"
+},
+{
+"kind": "in",
+"q": "−7x + 5 ≥ 40",
+"a": "x ≤ −5",
+"chk": null,
+"where": "L13 set0"
+},
+{
+"kind": "in",
+"q": "3x − 3 ≥ −6",
+"a": "x ≥ −1",
+"chk": null,
+"where": "L13 set0"
+},
+{
+"kind": "eq",
+"q": "[7/8] = [35/x]",
+"a": "x = 40",
+"chk": null,
+"where": "L13 set1"
+},
+{
+"kind": "eq",
+"q": "[x/14] = [3/7]",
+"a": "x = 6",
+"chk": null,
+"where": "L13 set1"
+},
+{
+"kind": "eq",
+"q": "[x/20] = [9/5]",
+"a": "x = 36",
+"chk": null,
+"where": "L13 set1"
+},
+{
+"kind": "eq",
+"q": "[3/5] = [6/x]",
+"a": "x = 10",
+"chk": null,
+"where": "L13 set1"
+},
+{
+"kind": "eq",
+"q": "[3/8] = [15/x]",
+"a": "x = 40",
+"chk": null,
+"where": "L13 set2"
+},
+{
+"kind": "eq",
+"q": "[x/42] = [9/7]",
+"a": "x = 54",
+"chk": null,
+"where": "L13 set2"
+},
+{
+"kind": "eq",
+"q": "[3/4] = [12/x]",
+"a": "x = 16",
+"chk": null,
+"where": "L13 set2"
+},
+{
+"kind": "eq",
+"q": "[x/18] = [8/9]",
+"a": "x = 16",
+"chk": null,
+"where": "L13 set2"
+},
+{
+"kind": "eq",
+"q": "[x/28] = [11/7]",
+"a": "x = 44",
+"chk": null,
+"where": "L13 set2"
+},
+{
+"kind": "eq",
+"q": "[7/3] = [28/x]",
+"a": "x = 12",
+"chk": null,
+"where": "L13 set2"
+},
+{
+"kind": "eq",
+"q": "[9/8] = [36/x]",
+"a": "x = 32",
+"chk": null,
+"where": "L13 set2"
+},
+{
+"kind": "eq",
+"q": "[5/12] = [30/x]",
+"a": "x = 72",
+"chk": null,
+"where": "L13 set2"
+},
+{
+"kind": "eq",
+"q": "[8/5] = [32/x]",
+"a": "x = 20",
+"chk": null,
+"where": "L13 set3"
+},
+{
+"kind": "eq",
+"q": "[9/11] = [27/x]",
+"a": "x = 33",
+"chk": null,
+"where": "L13 set3"
+},
+{
+"kind": "eq",
+"q": "[x/20] = [4/5]",
+"a": "x = 16",
+"chk": null,
+"where": "L13 set3"
+},
+{
+"kind": "w",
+"q": "What is 35% of 60?",
+"a": "21",
+"chk": "0.35*60",
+"where": "L14 example",
+"steps": [
+"Change 35% to 0.35.",
+"0.35 × 60 = 21."
+]
+},
+{
+"kind": "w",
+"q": "27 is what percent of 36?",
+"a": "75%",
+"chk": "27/36*100",
+"where": "L14 example",
+"steps": [
+"Divide part by whole: 27 ÷ 36 = 0.75.",
+"0.75 × 100 = 75%."
+]
+},
+{
+"kind": "w",
+"q": "A $100 price goes up 20%, then down 20%. What is the final price?",
+"a": "$96.00",
+"chk": "100*1.2*0.8",
+"where": "L14 challenge"
+},
+{
+"kind": "eq",
+"q": "[4/3] = [20/x]",
+"a": "x = 15",
+"chk": null,
+"where": "L14 set0"
+},
+{
+"kind": "eq",
+"q": "[x/18] = [2/9]",
+"a": "x = 4",
+"chk": null,
+"where": "L14 set0"
+},
+{
+"kind": "eq",
+"q": "[5/9] = [15/x]",
+"a": "x = 27",
+"chk": null,
+"where": "L14 set0"
+},
+{
+"kind": "w",
+"q": "28 is 50% of what number?",
+"a": "56",
+"chk": "28/(50/100)",
+"where": "L14 set1"
+},
+{
+"kind": "w",
+"q": "Percent change from 20 to 16?",
+"a": "20% decrease",
+"chk": "-(16-20)/20*100",
+"where": "L14 set1"
+},
+{
+"kind": "w",
+"q": "36 is what percent of 120?",
+"a": "30%",
+"chk": "36/120*100",
+"where": "L14 set1"
+},
+{
+"kind": "w",
+"q": "What is 40% of 28?",
+"a": "11.2",
+"chk": "40/100*28",
+"where": "L14 set2"
+},
+{
+"kind": "w",
+"q": "Percent change from 50 to 25?",
+"a": "50% decrease",
+"chk": "-(25-50)/50*100",
+"where": "L14 set2"
+},
+{
+"kind": "w",
+"q": "What is 20% of 172?",
+"a": "34.4",
+"chk": "20/100*172",
+"where": "L14 set2"
+},
+{
+"kind": "w",
+"q": "Percent change from 50 to 70?",
+"a": "40% increase",
+"chk": "(70-50)/50*100",
+"where": "L14 set2"
+},
+{
+"kind": "w",
+"q": "What is 60% of 400?",
+"a": "240",
+"chk": "60/100*400",
+"where": "L14 set2"
+},
+{
+"kind": "w",
+"q": "What is 10% of 348?",
+"a": "34.8",
+"chk": "10/100*348",
+"where": "L14 set2"
+},
+{
+"kind": "w",
+"q": "12 is what percent of 40?",
+"a": "30%",
+"chk": "12/40*100",
+"where": "L14 set2"
+},
+{
+"kind": "w",
+"q": "Percent change from 120 to 90?",
+"a": "25% decrease",
+"chk": "-(90-120)/120*100",
+"where": "L14 set2"
+},
+{
+"kind": "w",
+"q": "Percent change from 25 to 20?",
+"a": "20% decrease",
+"chk": "-(20-25)/25*100",
+"where": "L14 set3"
+},
+{
+"kind": "w",
+"q": "Percent change from 80 to 48?",
+"a": "40% decrease",
+"chk": "-(48-80)/80*100",
+"where": "L14 set3"
+},
+{
+"kind": "w",
+"q": "Percent change from 40 to 34?",
+"a": "15% decrease",
+"chk": "-(34-40)/40*100",
+"where": "L14 set3"
+},
+{
+"kind": "w",
+"q": "A $48 shirt is 25% off. What is the sale price?",
+"a": "$36.00",
+"chk": "48*0.75",
+"where": "L15 example",
+"steps": [
+"Discount: 0.25 × 48 = $12.",
+"Sale price: 48 − 12 = $36. (Or 0.75 × 48.)"
+]
+},
+{
+"kind": "w",
+"q": "$500 earns 3% simple interest per year. How much interest after 4 years?",
+"a": "$60.00",
+"chk": "500*0.03*4",
+"where": "L15 example",
+"steps": [
+"I = P × r × t = 500 × 0.03 × 4.",
+"I = $60."
+]
+},
+{
+"kind": "w",
+"q": "An $80 jacket is 30% off, then 6% sales tax is added. What is the total?",
+"a": "$59.36",
+"chk": "80*0.7*1.06",
+"where": "L15 challenge"
+},
+{
+"kind": "w",
+"q": "Percent change from 120 to 168?",
+"a": "40% increase",
+"chk": "(168-120)/120*100",
+"where": "L15 set0"
+},
+{
+"kind": "w",
+"q": "24 is 75% of what number?",
+"a": "32",
+"chk": "24/(75/100)",
+"where": "L15 set0"
+},
+{
+"kind": "w",
+"q": "A meal costs $40. You leave a 20% tip. How much is the tip?",
+"a": "$8.00",
+"chk": "40*20/100",
+"where": "L15 set1"
+},
+{
+"kind": "w",
+"q": "A meal costs $104. You leave a 18% tip. How much is the tip?",
+"a": "$18.72",
+"chk": "104*18/100",
+"where": "L15 set1"
+},
+{
+"kind": "w",
+"q": "$1,000 earns 2% simple interest per year. How much interest after 6 years?",
+"a": "$120.00",
+"chk": "1000*2/100*6",
+"where": "L15 set2"
+},
+{
+"kind": "w",
+"q": "A store buys a lamp for $130 and marks it up 60%. What is the selling price?",
+"a": "$208.00",
+"chk": "130*(1+60/100)",
+"where": "L15 set2"
+},
+{
+"kind": "w",
+"q": "A $108 item is 20% off. What is the sale price?",
+"a": "$86.40",
+"chk": "108*(1-20/100)",
+"where": "L15 set2"
+},
+{
+"kind": "w",
+"q": "A meal costs $30. You leave a 15% tip. How much is the tip?",
+"a": "$4.50",
+"chk": "30*15/100",
+"where": "L15 set2"
+},
+{
+"kind": "w",
+"q": "Sales tax is 8%. What is the total cost of a $62.00 item?",
+"a": "$66.96",
+"chk": "62*(1+8/100)",
+"where": "L15 set3"
+},
+{
+"kind": "w",
+"q": "$800 earns 2% simple interest per year. How much interest after 3 years?",
+"a": "$48.00",
+"chk": "800*2/100*3",
+"where": "L15 set3"
+},
+{
+"kind": "w",
+"q": "Radius 5 in. Find the circumference.",
+"a": "31.4 in",
+"chk": "2*3.14*5",
+"where": "L16 example",
+"steps": [
+"C = 2 × 3.14 × 5.",
+"C = 31.4 in."
+]
+},
+{
+"kind": "w",
+"q": "Diameter 12 cm. Find the circumference.",
+"a": "37.68 cm",
+"chk": "3.14*12",
+"where": "L16 example",
+"steps": [
+"C = 3.14 × 12.",
+"C = 37.68 cm."
+]
+},
+{
+"kind": "w",
+"q": "A circle's circumference is 43.96 m. Find its radius.",
+"a": "7 m",
+"chk": "43.96/(2*3.14)",
+"where": "L16 challenge"
+},
+{
+"kind": "w",
+"q": "Sales tax is 6%. What is the total cost of a $43.50 item?",
+"a": "$46.11",
+"chk": "43.5*(1+6/100)",
+"where": "L16 set0"
+},
+{
+"kind": "w",
+"q": "Sales tax is 6%. What is the total cost of a $75.50 item?",
+"a": "$80.03",
+"chk": "75.5*(1+6/100)",
+"where": "L16 set0"
+},
+{
+"kind": "w",
+"q": "Radius 20 cm. Find the circumference.",
+"a": "125.6 cm",
+"chk": "2*3.14*20",
+"where": "L16 set1"
+},
+{
+"kind": "w",
+"q": "Diameter 6 in. Find the circumference.",
+"a": "18.84 in",
+"chk": "3.14*6",
+"where": "L16 set1"
+},
+{
+"kind": "w",
+"q": "Diameter 10 m. Find the circumference.",
+"a": "31.4 m",
+"chk": "3.14*10",
+"where": "L16 set1"
+},
+{
+"kind": "w",
+"q": "Radius 5 cm. Find the circumference.",
+"a": "31.4 cm",
+"chk": "2*3.14*5",
+"where": "L16 set2"
+},
+{
+"kind": "w",
+"q": "Radius 9 m. Find the circumference.",
+"a": "56.52 m",
+"chk": "2*3.14*9",
+"where": "L16 set2"
+},
+{
+"kind": "w",
+"q": "Diameter 8 cm. Find the circumference.",
+"a": "25.12 cm",
+"chk": "3.14*8",
+"where": "L16 set2"
+},
+{
+"kind": "w",
+"q": "Radius 11 cm. Find the circumference.",
+"a": "69.08 cm",
+"chk": "2*3.14*11",
+"where": "L16 set2"
+},
+{
+"kind": "w",
+"q": "Diameter 14 m. Find the circumference.",
+"a": "43.96 m",
+"chk": "3.14*14",
+"where": "L16 set2"
+},
+{
+"kind": "w",
+"q": "Diameter 17 ft. Find the circumference.",
+"a": "53.38 ft",
+"chk": "3.14*17",
+"where": "L16 set2"
+},
+{
+"kind": "w",
+"q": "Radius 6 in. Find the circumference.",
+"a": "37.68 in",
+"chk": "2*3.14*6",
+"where": "L16 set3"
+},
+{
+"kind": "w",
+"q": "Diameter 4 in. Find the circumference.",
+"a": "12.56 in",
+"chk": "3.14*4",
+"where": "L16 set3"
+},
+{
+"kind": "w",
+"q": "Radius 12 in. Find the circumference.",
+"a": "75.36 in",
+"chk": "2*3.14*12",
+"where": "L16 set3"
+},
+{
+"kind": "w",
+"q": "Radius 4 ft. Find the area.",
+"a": "50.24 ft²",
+"chk": "3.14*4**2",
+"where": "L17 example",
+"steps": [
+"r² = 4 × 4 = 16.",
+"A = 3.14 × 16 = 50.24 ft²."
+]
+},
+{
+"kind": "w",
+"q": "Diameter 10 m. Find the area.",
+"a": "78.5 m²",
+"chk": "3.14*5**2",
+"where": "L17 example",
+"steps": [
+"r = 10 ÷ 2 = 5, so r² = 25.",
+"A = 3.14 × 25 = 78.5 m²."
+]
+},
+{
+"kind": "w",
+"q": "A semicircle has a diameter of 8 cm. What is its area?",
+"a": "25.12 cm²",
+"chk": "3.14*4**2/2",
+"where": "L17 challenge"
+},
+{
+"kind": "w",
+"q": "Radius 20 m. Find the circumference.",
+"a": "125.6 m",
+"chk": "2*3.14*20",
+"where": "L17 set0"
+},
+{
+"kind": "w",
+"q": "Diameter 19 in. Find the circumference.",
+"a": "59.66 in",
+"chk": "3.14*19",
+"where": "L17 set0"
+},
+{
+"kind": "w",
+"q": "Radius 17 ft. Find the circumference.",
+"a": "106.76 ft",
+"chk": "2*3.14*17",
+"where": "L17 set0"
+},
+{
+"kind": "w",
+"q": "Circumference 56.52 ft. Find the radius.",
+"a": "9 ft",
+"chk": "56.52/(2*3.14)",
+"where": "L17 set1"
+},
+{
+"kind": "w",
+"q": "Circumference 56.52 in. Find the radius.",
+"a": "9 in",
+"chk": "56.52/(2*3.14)",
+"where": "L17 set1"
+},
+{
+"kind": "w",
+"q": "Circumference 43.96 cm. Find the radius.",
+"a": "7 cm",
+"chk": "43.96/(2*3.14)",
+"where": "L17 set1"
+},
+{
+"kind": "w",
+"q": "Diameter 20 ft. Find the area.",
+"a": "314 ft²",
+"chk": "3.14*(20/2)**2",
+"where": "L17 set2"
+},
+{
+"kind": "w",
+"q": "Radius 3 ft. Find the area.",
+"a": "28.26 ft²",
+"chk": "3.14*3**2",
+"where": "L17 set2"
+},
+{
+"kind": "w",
+"q": "Radius 7 m. Find the area.",
+"a": "153.86 m²",
+"chk": "3.14*7**2",
+"where": "L17 set2"
+},
+{
+"kind": "w",
+"q": "Circumference 94.2 m. Find the radius.",
+"a": "15 m",
+"chk": "94.2/(2*3.14)",
+"where": "L17 set2"
+},
+{
+"kind": "w",
+"q": "Circumference 18.84 ft. Find the radius.",
+"a": "3 ft",
+"chk": "18.84/(2*3.14)",
+"where": "L17 set2"
+},
+{
+"kind": "w",
+"q": "Circumference 37.68 m. Find the radius.",
+"a": "6 m",
+"chk": "37.68/(2*3.14)",
+"where": "L17 set2"
+},
+{
+"kind": "w",
+"q": "Radius 5 ft. Find the area.",
+"a": "78.5 ft²",
+"chk": "3.14*5**2",
+"where": "L17 set3"
+},
+{
+"kind": "w",
+"q": "Diameter 24 ft. Find the area.",
+"a": "452.16 ft²",
+"chk": "3.14*(24/2)**2",
+"where": "L17 set3"
+},
+{
+"kind": "w",
+"q": "Radius 10 in. Find the area.",
+"a": "314 in²",
+"chk": "3.14*10**2",
+"where": "L17 set3"
+},
+{
+"kind": "w",
+"q": "It is −7°F at 6 a.m. The temperature rises 3.5°F each hour for 4 hours. What is the temperature then?",
+"a": "7°F",
+"chk": "-7+3.5*4",
+"where": "L18 example",
+"steps": [
+"Total rise: 3.5 × 4 = 14.",
+"−7 + 14 = 7°F."
+]
+},
+{
+"kind": "w",
+"q": "A stock lost $2.25 each day for 6 days. What was the total change?",
+"a": "−$13.50",
+"chk": "-2.25*6",
+"where": "L18 example",
+"steps": [
+"A loss is negative: −2.25 × 6.",
+"Total change: −$13.50."
+]
+},
+{
+"kind": "w",
+"q": "Lena's balance is $35.50. She buys 3 books for $12.75 each. What is her new balance?",
+"a": "−$2.75",
+"chk": "35.50-3*12.75",
+"where": "L18 challenge"
+},
+{
+"kind": "w",
+"q": "Radius 12 m. Find the area.",
+"a": "452.16 m²",
+"chk": "3.14*12**2",
+"where": "L18 set0"
+},
+{
+"kind": "w",
+"q": "Radius 3 m. Find the area.",
+"a": "28.26 m²",
+"chk": "3.14*3**2",
+"where": "L18 set0"
+},
+{
+"kind": "w",
+"q": "It was −6°F at noon. By midnight the temperature had dropped 15 degrees. What was the temperature at midnight?",
+"a": "−21°F",
+"chk": "-6-15",
+"where": "L18 set1"
+},
+{
+"kind": "w",
+"q": "Lena's account has $43.00. She buys 3 tickets for $18.50 each. What is her new balance?",
+"a": "−$12.50",
+"chk": "43-3*18.5",
+"where": "L18 set1"
+},
+{
+"kind": "w",
+"q": "A stock lost $5.25 each day for 3 days. What was the total change in value?",
+"a": "−$15.75",
+"chk": "-5.25*3",
+"where": "L18 set2"
+},
+{
+"kind": "w",
+"q": "A diver is at −117 ft. She swims up 43 ft. What is her new depth?",
+"a": "−74 ft",
+"chk": "-117+43",
+"where": "L18 set2"
+},
+{
+"kind": "w",
+"q": "A diver is at −49 ft. She swims up 13 ft. What is her new depth?",
+"a": "−36 ft",
+"chk": "-49+13",
+"where": "L18 set2"
+},
+{
+"kind": "w",
+"q": "Lena's account has $65.00. She buys 5 tickets for $13.50 each. What is her new balance?",
+"a": "−$2.50",
+"chk": "65-5*13.5",
+"where": "L18 set2"
+},
+{
+"kind": "w",
+"q": "Sam ate [2/3] of a pizza and Kai ate [1/12] of it. What fraction of the pizza did they eat in all?",
+"a": "[3/4]",
+"chk": "2/3+1/12",
+"where": "L18 set3"
+},
+{
+"kind": "w",
+"q": "Lena's account has $78.00. She buys 3 tickets for $13.50 each. What is her new balance?",
+"a": "$37.50",
+"chk": "78-3*13.5",
+"where": "L18 set3"
+},
+{
+"kind": "w",
+"q": "A phone plan is $30 plus $15 per month. Kim has paid $165. How many months is that?",
+"a": "9 months",
+"chk": "(165-30)/15",
+"where": "L19 example",
+"steps": [
+"30 + 15m = 165.",
+"15m = 135, so m = 9 months."
+]
+},
+{
+"kind": "w",
+"q": "Ava has $40 and earns $12 per lawn. She wants at least $160. How many lawns?",
+"a": "10 lawns",
+"chk": "(160-40)/12",
+"where": "L19 example",
+"steps": [
+"40 + 12x ≥ 160.",
+"12x ≥ 120, so x ≥ 10: at least 10 lawns."
+]
+},
+{
+"kind": "w",
+"q": "The sum of three consecutive even integers is 84. What are they?",
+"a": "26, 28, 30",
+"chk": "(84-6)/3",
+"where": "L19 challenge"
+},
+{
+"kind": "w",
+"q": "Lena's account has $29.00. She buys 2 tickets for $22.50 each. What is her new balance?",
+"a": "−$16.00",
+"chk": "29-2*22.5",
+"where": "L19 set0"
+},
+{
+"kind": "w",
+"q": "Lena's account has $45.00. She buys 3 tickets for $14.50 each. What is her new balance?",
+"a": "$1.50",
+"chk": "45-3*14.5",
+"where": "L19 set0"
+},
+{
+"kind": "w",
+"q": "You have $75. Tickets cost $11 each plus a $5 fee for the order. At most how many tickets can you buy?",
+"a": "6 tickets",
+"chk": "floor((75-5)/11)",
+"where": "L19 set1"
+},
+{
+"kind": "w",
+"q": "You have $80. Tickets cost $11 each plus a $6 fee for the order. At most how many tickets can you buy?",
+"a": "6 tickets",
+"chk": "floor((80-6)/11)",
+"where": "L19 set1"
+},
+{
+"kind": "w",
+"q": "Noah has $60 and spends $10 each week. After how many weeks will he have $-30 left?",
+"a": "9 weeks",
+"chk": "(60--30)/10",
+"where": "L19 set2"
+},
+{
+"kind": "w",
+"q": "A gym charges $15 to join plus $5 per class. Mia paid $30 in all. How many classes did she take?",
+"a": "3 classes",
+"chk": "(30-15)/5",
+"where": "L19 set2"
+},
+{
+"kind": "w",
+"q": "Noah has $120 and spends $6 each week. After how many weeks will he have $60 left?",
+"a": "10 weeks",
+"chk": "(120-60)/6",
+"where": "L19 set2"
+},
+{
+"kind": "w",
+"q": "The sum of three consecutive integers is 21. What is the smallest one?",
+"a": "6",
+"chk": "(21-3)/3",
+"where": "L19 set2"
+},
+{
+"kind": "w",
+"q": "Noah has $150 and spends $4 each week. After how many weeks will he have $138 left?",
+"a": "3 weeks",
+"chk": "(150-138)/4",
+"where": "L19 set3"
+},
+{
+"kind": "w",
+"q": "A gym charges $20 to join plus $12 per class. Mia paid $128 in all. How many classes did she take?",
+"a": "9 classes",
+"chk": "(128-20)/12",
+"where": "L19 set3"
+},
+{
+"kind": "eq",
+"q": "−3(x − 2) = 21",
+"a": "x = −5",
+"chk": null,
+"where": "L20 example",
+"steps": [
+"Divide both sides by −3: x − 2 = −7.",
+"Add 2: x = −5."
+]
+},
+{
+"kind": "w",
+"q": "What is a 15% tip on $36?",
+"a": "$5.40",
+"chk": "36*0.15",
+"where": "L20 example",
+"steps": [
+"0.15 × 36 = 5.4.",
+"The tip is $5.40."
+]
+},
+{
+"kind": "v",
+"q": "−[3/4] × 8 + (−2)³",
+"a": "−14",
+"chk": null,
+"where": "L20 challenge"
+},
+{
+"kind": "s",
+"q": "−4(2x + 8) + 4x",
+"a": "−4x − 32",
+"chk": null,
+"where": "L20 set0"
+},
+{
+"kind": "eq",
+"q": "[x/8] = [3/4]",
+"a": "x = 6",
+"chk": null,
+"where": "L20 set0"
+},
+{
+"kind": "v",
+"q": "1 − (−12)",
+"a": "13",
+"chk": null,
+"where": "L20 set0"
+},
+{
+"kind": "s",
+"q": "−5(−2x + 4) − 5x",
+"a": "5x − 20",
+"chk": null,
+"where": "L20 set0"
+},
+{
+"kind": "in",
+"q": "−2x + 9 > −5",
+"a": "x < 7",
+"chk": null,
+"where": "L20 set1"
+},
+{
+"kind": "eq",
+"q": "7x + 6 = −22",
+"a": "x = −4",
+"chk": null,
+"where": "L20 set1"
+},
+{
+"kind": "s",
+"q": "5(−2x + 5) − 5x",
+"a": "−15x + 25",
+"chk": null,
+"where": "L20 set1"
+},
+{
+"kind": "eq",
+"q": "2(x − 7) = −10",
+"a": "x = 2",
+"chk": null,
+"where": "L20 set1"
+},
+{
+"kind": "v",
+"q": "−30 ÷ 10",
+"a": "−3",
+"chk": null,
+"where": "L20 set2"
+},
+{
+"kind": "v",
+"q": "−18 ÷ 6",
+"a": "−3",
+"chk": null,
+"where": "L20 set2"
+},
+{
+"kind": "eq",
+"q": "[9/5] = [54/x]",
+"a": "x = 30",
+"chk": null,
+"where": "L20 set2"
+},
+{
+"kind": "v",
+"q": "−6 + 5",
+"a": "−1",
+"chk": null,
+"where": "L20 set2"
+},
+{
+"kind": "v",
+"q": "−14 ÷ (−7)",
+"a": "2",
+"chk": null,
+"where": "L20 set2"
+},
+{
+"kind": "v",
+"q": "−4 − (−3)",
+"a": "−1",
+"chk": null,
+"where": "L20 set2"
+},
+{
+"kind": "v",
+"q": "19 + (−16)",
+"a": "3",
+"chk": null,
+"where": "L20 set2"
+},
+{
+"kind": "v",
+"q": "(−12) × (−11)",
+"a": "132",
+"chk": null,
+"where": "L20 set2"
+},
+{
+"kind": "v",
+"q": "−3 − 17",
+"a": "−20",
+"chk": null,
+"where": "L20 set3"
+},
+{
+"kind": "in",
+"q": "−8x − 9 ≥ −41",
+"a": "x ≤ 4",
+"chk": null,
+"where": "L20 set3"
+},
+{
+"kind": "v",
+"q": "−[3/4] − (−[1/2])",
+"a": "−[1/4]",
+"chk": null,
+"where": "L20 set3"
+},
+{
+"kind": "v",
+"q": "−20 + (−1)",
+"a": "−21",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "v",
+"q": "−14 − 17",
+"a": "−31",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "v",
+"q": "(−5) × (−5) × (−2)",
+"a": "−50",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "v",
+"q": "−72 ÷ 12",
+"a": "−6",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "v",
+"q": "(−5)² − 11",
+"a": "14",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "v",
+"q": "−3 + (−1) × (−5)",
+"a": "2",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "v",
+"q": "[5/6] − [1/4]",
+"a": "[7/12]",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "v",
+"q": "−[1/3] + [1/4]",
+"a": "−[1/12]",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "v",
+"q": "−1.28 ÷ 0.8",
+"a": "−1.6",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "v",
+"q": "0.36 ÷ (−0.1)",
+"a": "−3.6",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "s",
+"q": "5x − 2(x − 4) − 2",
+"a": "3x + 6",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "s",
+"q": "x + 4(x + 1) + 9",
+"a": "5x + 13",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "eq",
+"q": "4x − 10 = 10",
+"a": "x = 5",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "eq",
+"q": "[x/4] − 4 = −1",
+"a": "x = 12",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "eq",
+"q": "6(x − 2) − 2 = −44",
+"a": "x = −5",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "in",
+"q": "−6x + 7 < 61",
+"a": "x > −9",
+"chk": null,
+"where": "test"
+},
+{
+"kind": "w",
+"q": "12 is what percent of 120?",
+"a": "10%",
+"chk": "12/120*100",
+"where": "test"
+},
+{
+"kind": "w",
+"q": "90 is what percent of 120?",
+"a": "75%",
+"chk": "90/120*100",
+"where": "test"
+},
+{
+"kind": "w",
+"q": "$1,500 earns 2% simple interest per year. How much interest after 4 years?",
+"a": "$120.00",
+"chk": "1500*2/100*4",
+"where": "test"
+},
+{
+"kind": "w",
+"q": "A $108 item is 50% off. What is the sale price?",
+"a": "$54.00",
+"chk": "108*(1-50/100)",
+"where": "test"
+},
+{
+"kind": "w",
+"q": "Diameter 10 ft. Find the circumference.",
+"a": "31.4 ft",
+"chk": "3.14*10",
+"where": "test"
+},
+{
+"kind": "w",
+"q": "Radius 5 in. Find the area.",
+"a": "78.5 in²",
+"chk": "3.14*5**2",
+"where": "test"
+},
+{
+"kind": "w",
+"q": "Sam ate [1/2] of a pizza and Kai ate [1/12] of it. What fraction of the pizza did they eat in all?",
+"a": "[7/12]",
+"chk": "1/2+1/12",
+"where": "test"
+},
+{
+"kind": "w",
+"q": "A gym charges $15 to join plus $12 per class. Mia paid $135 in all. How many classes did she take?",
+"a": "10 classes",
+"chk": "(135-15)/12",
+"where": "test"
+}
+]
