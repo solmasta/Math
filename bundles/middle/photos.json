@@ -1,0 +1,32 @@
+{
+ "outDir": "bundles/middle",
+ "title": "Middle School Math Bundle",
+ "subtitle": "Grades 6 to 8 \u00b7 Three complete workbooks",
+ "price": 15,
+ "books": [
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g6/p1.png",
+   "label": "Grade 6",
+   "topic": "Fractions, ratios\n& percents",
+   "price": 7,
+   "short": "Ratios, percents",
+   "pages": 26
+  },
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g7/p1.png",
+   "label": "Grade 7",
+   "topic": "Integers &\nequations",
+   "price": 7,
+   "short": "Integers, equations",
+   "pages": 24
+  },
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g8/p1.png",
+   "label": "Grade 8",
+   "topic": "Exponents, lines\n& Pythagoras",
+   "price": 7,
+   "short": "Exponents, systems",
+   "pages": 25
+  }
+ ]
+}

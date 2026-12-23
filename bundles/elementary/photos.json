@@ -1,0 +1,48 @@
+{
+ "outDir": "bundles/elementary",
+ "title": "Elementary Math Bundle",
+ "subtitle": "Grades 1 to 5 \u00b7 Five complete workbooks",
+ "price": 25,
+ "books": [
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g1/p1.png",
+   "label": "Grade 1",
+   "topic": "Add & subtract\nwithin 20",
+   "price": 7,
+   "short": "Addition & subtraction",
+   "pages": 26
+  },
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g2/p1.png",
+   "label": "Grade 2",
+   "topic": "2- & 3-digit add\n& subtract",
+   "price": 7,
+   "short": "Regrouping, 3-digit",
+   "pages": 26
+  },
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g3/p1.png",
+   "label": "Grade 3",
+   "topic": "Multiplication\n& division",
+   "price": 7,
+   "short": "Times tables, division",
+   "pages": 31
+  },
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g4/p1.png",
+   "label": "Grade 4",
+   "topic": "Long division &\nmulti-digit",
+   "price": 7,
+   "short": "Long division",
+   "pages": 24
+  },
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g5/p1.png",
+   "label": "Grade 5",
+   "topic": "Decimals &\nfractions",
+   "price": 7,
+   "short": "Decimals, fractions",
+   "pages": 23
+  }
+ ]
+}

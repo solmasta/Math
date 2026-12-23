@@ -1,0 +1,40 @@
+{
+ "outDir": "bundles/high",
+ "title": "High School Math Bundle",
+ "subtitle": "Algebra 1, Geometry, Algebra 2 & Precalculus",
+ "price": 22,
+ "books": [
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g9/p1.png",
+   "label": "Algebra 1",
+   "topic": "Factoring &\nquadratics",
+   "price": 8,
+   "short": "Grade 9",
+   "pages": 24
+  },
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g10/p1.png",
+   "label": "Geometry",
+   "topic": "Trig, circles\n& volume",
+   "price": 8,
+   "short": "Grade 10",
+   "pages": 23
+  },
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g11/p1.png",
+   "label": "Algebra 2",
+   "topic": "Complex numbers\n& logs",
+   "price": 8,
+   "short": "Grade 11",
+   "pages": 22
+  },
+  {
+   "png": "/tmp/claude-0/s/690192721825/scratchpad/g12/p1.png",
+   "label": "Precalculus",
+   "topic": "Trig, series\n& limits",
+   "price": 8,
+   "short": "Grade 12",
+   "pages": 24
+  }
+ ]
+}
