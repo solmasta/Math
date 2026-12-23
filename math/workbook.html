@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Math Practice Workbook</title>
+<link rel="stylesheet" href="../caregiver/style.css">
+<style>
+  body { font-variant-numeric: tabular-nums; }
+  .brand { position:absolute; bottom: 0.7in; left: 1in; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight:600; }
+  .namebar { display:flex; gap: 18px; margin-bottom: 12px; } .namebar .field { flex:1; margin:0; }
+  .tip { margin: -4px 0 10px; font-size: 9.5pt; color: var(--muted); }
+  /* vertical problems */
+  .probs { flex:1; display:grid; gap: 4px 18px; min-height:0; }
+  .prob { display:flex; flex-direction:column; align-items:flex-end; justify-content:center; font-weight: 500; line-height: 1.25; padding-right: 18px; }
+  .prob .b { display:flex; gap: 10px; } .prob .b span.op { color: var(--accent); }
+  .prob .ans { border-top: 2.5px solid var(--ink); height: 1.7em; }
+  .prob .n { align-self:flex-start; font-size: 7.5pt; color: var(--muted); margin-bottom: -10px; font-weight:400; }
+  .probs.tall .prob { justify-content:flex-start; padding-top: 6px; } .probs.tall .prob .ans { flex:1; }
+  /* skip counting */
+  .skip { display:flex; align-items:center; gap: 8px; margin-bottom: 14px; font-size: 10pt; }
+  .skip .lab { font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: 8.5pt; margin-right: 4px; }
+  .skip i { font-style: normal; flex:1; height: 34px; border: 1.5px solid var(--line); border-radius: 8px; display:flex; align-items:center; justify-content:center; font-weight:600; font-size: 12pt; }
+  /* horizontal drills */
+  .drill { flex:1; display:grid; grid-auto-flow: column; gap: 0 26px; min-height:0; }
+  .drill > div { display:flex; align-items:center; border-bottom: 1px solid #efe7de; }
+  .drill .q { flex:1; white-space:nowrap; } .drill .blank { width: 58px; border-bottom: 1.5px solid var(--ink); height: 20px; }
+  .drill .k { width: 28px; font-size: 7.5pt; color: var(--muted); }
+  .mbox { display:inline-block; width: 44px; height: 26px; border: 1.5px solid var(--ink); border-radius: 5px; vertical-align: middle; margin: 0 4px; }
+  /* long division */
+  .lds { flex:1; display:grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 10px 18px; min-height:0; }
+  .ld { display:flex; flex-direction:column; border-bottom: 1px dashed #e6ddd3; }
+  .ld .n { font-size: 7.5pt; color: var(--muted); }
+  .ld .row { display:flex; align-items:flex-start; font-size: 17pt; font-weight: 500; margin-top: 30px; }
+  .ld .dvsr { padding: 4px 6px 0 0; }
+  .ld .dvnd { border-top: 2.5px solid var(--ink); border-left: 2.5px solid var(--ink); border-top-left-radius: 14px 30px; padding: 4px 10px 0 12px; letter-spacing: 2px; }
+  /* fractions */
+  .frs { flex:1; display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, 1fr); gap: 6px 30px; min-height:0; }
+  .frp { display:flex; align-items:center; gap: 12px; font-size: 16pt; border-bottom: 1px dashed #e6ddd3; }
+  .frp .n { font-size: 7.5pt; color: var(--muted); width: 20px; align-self:flex-start; margin-top: 10px; }
+  .frp .op { color: var(--accent); font-weight: 600; }
+  .fr { display:inline-flex; flex-direction:column; align-items:center; line-height: 1.15; font-weight: 500; }
+  .fr .nu { border-bottom: 2px solid var(--ink); padding: 0 4px; } .fr .de { padding: 0 4px; }
+  .frp .work { flex:1; height: 70%; border: 1.5px dashed #d9cfc5; border-radius: 8px; }
+  /* charts */
+  .chart { flex:1; border-collapse: collapse; width:100%; height:100%; }
+  .chart td, .chart th { border: 1px solid var(--line); text-align:center; font-size: 13pt; padding:0; }
+  .chart th { background: var(--accent); color: #fff; font-size: 13pt; letter-spacing:0; text-transform:none; }
+  .chart td.sq { background: var(--soft); font-weight: 700; }
+  /* word problems */
+  .wp { flex:1; display:grid; grid-template-rows: repeat(6, 1fr); gap: 10px; min-height:0; }
+  .wp .item { border:1px solid var(--line); border-radius: 10px; padding: 10px 14px; display:flex; gap: 14px; }
+  .wp .item .num { font-family: Caladea, Georgia, serif; font-size: 20pt; color: var(--accent); font-weight:700; line-height:1; }
+  .wp .item .txt { flex:1; font-size: 12pt; line-height: 1.45; display:flex; flex-direction:column; }
+  .wp .item .work { flex:1; } .wp .item .answer { align-self:flex-end; font-size: 10pt; color: var(--muted); }
+  .wp .item .answer span { display:inline-block; width: 120px; border-bottom: 1.5px solid var(--ink); }
+  /* keys */
+  .key { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content:start; }
+  .key .blk { border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; } .key .blk.full { grid-column: span 2; }
+  .key .blk h4 { margin: 0 0 5px; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  .key .blk .grid { display:grid; gap: 1px 6px; font-size: 8pt; line-height: 1.5; }
+  .key .blk .grid span b { color: var(--muted); font-weight: 400; margin-right: 3px; }
+  /* certificate & tracker */
+  .cert { flex:1; border: 10px double var(--accent); border-radius: 14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 40px; background: #fffdfa; }
+  .cert h1 { font-size: 42pt; margin: 10px 0; } .cert .big { font-family: Caladea, Georgia, serif; font-size: 18pt; color: var(--muted); }
+  .cert .line { width: 70%; border-bottom: 2px solid var(--ink); height: 56px; margin: 18px 0 6px; }
+  .track td { text-align:center; } .track td:first-child { text-align:left; font-weight: 600; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+<div id="book"></div>
+<script>
+/* ===================== helpers ===================== */
+const GRADE = +(new URLSearchParams(location.search).get("grade") || 3);
+let seed = 1000 + GRADE * 7919;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
+const shuffle = (arr) => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+const times = (n, f) => Array.from({length:n}, (_, i) => f(i));
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const dec = (v, dp) => (v / 10 ** dp).toFixed(dp);          // integer v scaled by 10^dp -> string
+const fracStr = (n, d) => { if (n === 0) return "0"; const g = gcd(n, d); n /= g; d /= g; const w = Math.floor(n / d), r = n % d; return r === 0 ? `${w}` : (w ? `${w} ${r}/${d}` : `${r}/${d}`); };
+const answer = (p) => {
+  switch (p.op) {
+    case "+": return p.dp ? dec(p.a + p.b, p.dp) : `${p.a + p.b}`;
+    case "−": return p.dp ? dec(p.a - p.b, p.dp) : `${p.a - p.b}`;
+    case "×": return p.dp ? dec(p.a * p.b, p.dp) : `${p.a * p.b}`;
+    case "÷": { const q = Math.floor(p.a / p.b), r = p.a % p.b; return r ? `${q} R${r}` : `${q}`; }
+    case "miss+": return `${p.c - p.a}`;
+    case "miss−": return `${p.a - p.c}`;
+    case "f+": return fracStr(p.n1 * p.d2 + p.n2 * p.d1, p.d1 * p.d2);
+    case "f−": return fracStr(p.n1 * p.d2 - p.n2 * p.d1, p.d1 * p.d2);
+  }
+};
+const show = (v, p) => p.dp ? dec(v, p.dp) : `${v}`;
+
+/* ===================== problem generators ===================== */
+const G = {
+  add10: () => { const a = ri(0, 10); return {op:"+", a, b: ri(0, 10 - a)}; },
+  sub10: () => { const a = ri(1, 10); return {op:"−", a, b: ri(0, a)}; },
+  add20: () => { const a = ri(2, 18); return {op:"+", a, b: ri(Math.max(1, 11 - a), 20 - a)}; },
+  sub20: () => { const a = ri(11, 20); return {op:"−", a, b: ri(2, a)}; },
+  mix20: () => pick([G.add20, G.sub20])(),
+  mix10: () => pick([G.add10, G.sub10])(),
+  missing: () => rnd() < 0.6 ? (() => { const a = ri(1, 15), c = ri(a + 1, 20); return {op:"miss+", a, c}; })() : (() => { const a = ri(8, 20), c = ri(0, a - 1); return {op:"miss−", a, c}; })(),
+  add2: () => { const a1 = ri(1, 8), b1 = ri(1, 9 - a1), a0 = ri(0, 9), b0 = ri(0, 9 - a0); return {op:"+", a: a1*10+a0, b: b1*10+b0}; },
+  add2r: () => { const a0 = ri(2, 9), b0 = ri(10 - a0, 9); return {op:"+", a: ri(1, 9)*10 + a0, b: ri(1, 9)*10 + b0}; },
+  sub2: () => { const a1 = ri(2, 9), b1 = ri(1, a1), a0 = ri(1, 9), b0 = ri(0, a0); const a = a1*10+a0, b = b1*10+b0; return a > b ? {op:"−", a, b} : G.sub2(); },
+  sub2r: () => { const a1 = ri(2, 9), b1 = ri(1, a1 - 1), a0 = ri(0, 8), b0 = ri(a0 + 1, 9); return {op:"−", a: a1*10+a0, b: b1*10+b0}; },
+  add3: () => { const a = ri(100, 899); return {op:"+", a, b: ri(100, 999 - a)}; },
+  sub3: () => { const a = ri(200, 999); return {op:"−", a, b: ri(100, a - 1)}; },
+  mix3: () => pick([G.add3, G.sub3])(),
+  table: (n) => { const o = ri(0, 12); return rnd() < 0.5 ? {op:"×", a: n, b: o} : {op:"×", a: o, b: n}; },
+  multfact: () => ({op:"×", a: ri(2, 12), b: ri(1, 12)}),
+  divfact: () => { const b = ri(2, 10), q = ri(1, 10); return {op:"÷", a: b*q, b}; },
+  mult10: () => rnd() < 0.5 ? {op:"×", a: ri(2, 9), b: ri(1, 9)*10} : {op:"×", a: ri(1, 9)*10, b: ri(2, 9)},
+  addBig: () => { const a = ri(1000, 89999); return {op:"+", a, b: ri(1000, Math.min(99999 - a, 49999))}; },
+  subBig: () => { const a = ri(2000, 99999); return {op:"−", a, b: ri(1000, a - 1)}; },
+  mult1: () => ({op:"×", a: pick([ri(12, 99), ri(100, 999), ri(1000, 9999)]), b: ri(2, 9)}),
+  mult22: () => ({op:"×", a: ri(12, 99), b: ri(11, 99)}),
+  div1: () => ({op:"÷", a: pick([ri(20, 99), ri(100, 999), ri(1000, 9999)]), b: ri(2, 9)}),
+  mixed4: () => pick([G.addBig, G.subBig, G.mult1])(),
+  mult32: () => ({op:"×", a: ri(102, 999), b: ri(12, 99)}),
+  div2: () => { const b = ri(11, 99), q = ri(10, 99), r = rnd() < 0.5 ? 0 : ri(1, b - 1); return {op:"÷", a: b*q + r, b}; },
+  decAdd: () => { const dp = pick([1, 2]); const a = ri(10 ** dp, 999 * 10 ** dp / 10); return {op:"+", dp, a, b: ri(10 ** dp, 500 * 10 ** dp / 10)}; },
+  decSub: () => { const dp = pick([1, 2]); const a = ri(5 * 10 ** dp, 999 * 10 ** dp / 10); return {op:"−", dp, a, b: ri(10 ** dp, a - 1)}; },
+  decMul: () => { const dp = pick([1, 2]); return {op:"×", dp, a: ri(11, 999), b: ri(2, 9), bw: true}; },
+  mixed5: () => pick([G.decAdd, G.decSub, G.decMul, G.mult32])(),
+  fAdd: () => { const d1 = ri(2, 12); let d2 = ri(2, 12); if (d2 === d1) return G.fAdd(); return {op:"f+", n1: ri(1, d1 - 1), d1, n2: ri(1, d2 - 1), d2}; },
+  fSub: () => { const p = G.fAdd(); if (p.n1 * p.d2 <= p.n2 * p.d1) return G.fSub(); p.op = "f−"; return p; },
+};
+const gen = (f, n, unique = true) => { const out = [], seen = new Set(); let guard = 0; while (out.length < n) { const p = f(); const k = JSON.stringify(p); if (!unique || !seen.has(k) || guard++ > 500) { seen.add(k); out.push(p); } } return out; };
+
+/* ===================== grade content ===================== */
+const W = (text, p) => ({text, p});   // word problem with the math it uses
+const GRADES = {
+  1: { title: "Grade 1 Math Practice", sub: "Addition & Subtraction", color: "",
+    skills: ["Adding within 10 and within 20", "Subtracting within 10 and within 20", "Finding the missing number", "Mixed review and timed drills", "Word problems"],
+    sections: [
+      ...times(3, i => ({t:`Adding within 10 · ${i+1}`, kind:"v", f:G.add10, n:20, cols:4, size:28})),
+      ...times(3, i => ({t:`Subtracting within 10 · ${i+1}`, kind:"v", f:G.sub10, n:20, cols:4, size:28})),
+      ...times(3, i => ({t:`Adding within 20 · ${i+1}`, kind:"v", f:G.add20, n:20, cols:4, size:28})),
+      ...times(3, i => ({t:`Subtracting within 20 · ${i+1}`, kind:"v", f:G.sub20, n:20, cols:4, size:28})),
+      ...times(2, i => ({t:`Missing numbers · ${i+1}`, kind:"h", f:G.missing, n:30, cols:2, size:16, tip:"Write the number that makes the number sentence true."})),
+      ...times(2, i => ({t:`Mixed review · ${i+1}`, kind:"v", f:G.mix20, n:30, cols:5, size:22, tip:"Watch the sign! Some problems add and some subtract."})),
+      ...times(2, i => ({t:`Timed drill · ${i+1}`, kind:"h", f:G.mix10, n:40, cols:2, size:15, timed:true})),
+    ],
+    words: [
+      W("Mia has 5 red balloons and 3 blue balloons. How many balloons does she have?", {op:"+", a:5, b:3}),
+      W("There are 9 birds in a tree. 4 fly away. How many birds are left?", {op:"−", a:9, b:4}),
+      W("Leo has 7 toy cars. He gets 6 more. How many toy cars does he have now?", {op:"+", a:7, b:6}),
+      W("There are 12 cookies on a plate. Dad eats 3. How many cookies are left?", {op:"−", a:12, b:3}),
+      W("Ava picks 8 flowers. Then she picks 8 more. How many flowers does she have?", {op:"+", a:8, b:8}),
+      W("A bus has 15 kids. 6 kids get off. How many kids are still on the bus?", {op:"−", a:15, b:6}),
+      W("Sam has 10 stickers. He gives 2 to his sister. How many stickers does he have left?", {op:"−", a:10, b:2}),
+      W("There are 4 ducks in the pond. 9 more ducks come. How many ducks are there now?", {op:"+", a:4, b:9}),
+      W("Nora read 6 books in May and 7 books in June. How many books did she read?", {op:"+", a:6, b:7}),
+      W("There are 18 grapes. Ben eats 9. How many grapes are left?", {op:"−", a:18, b:9}),
+      W("Jay has 11 blocks. He needs 20. How many more blocks does he need?", {op:"miss+", a:11, c:20}),
+      W("There are 14 fish in a tank. 7 are orange. The rest are blue. How many fish are blue?", {op:"−", a:14, b:7}),
+    ] },
+  2: { title: "Grade 2 Math Practice", sub: "2- & 3-Digit Addition & Subtraction",
+    skills: ["Fact fluency within 20", "2-digit addition, with and without regrouping", "2-digit subtraction, with and without regrouping", "3-digit addition and subtraction", "Word problems"],
+    sections: [
+      ...times(2, i => ({t:`Fact fluency within 20 · ${i+1}`, kind:"h", f:G.mix20, n:60, cols:3, size:13, timed:true})),
+      ...times(2, i => ({t:`2-digit addition · ${i+1}`, kind:"v", f:G.add2, n:30, cols:5, size:22, tip:"Add the ones first, then the tens."})),
+      ...times(3, i => ({t:`2-digit addition with regrouping · ${i+1}`, kind:"v", f:G.add2r, n:30, cols:5, size:22, tip:"If the ones add up to 10 or more, carry 1 ten to the tens column."})),
+      ...times(2, i => ({t:`2-digit subtraction · ${i+1}`, kind:"v", f:G.sub2, n:30, cols:5, size:22, tip:"Subtract the ones first, then the tens."})),
+      ...times(3, i => ({t:`2-digit subtraction with regrouping · ${i+1}`, kind:"v", f:G.sub2r, n:30, cols:5, size:22, tip:"If you can't take away the ones, borrow 1 ten to make 10 more ones."})),
+      ...times(2, i => ({t:`3-digit addition · ${i+1}`, kind:"v", f:G.add3, n:24, cols:4, size:22})),
+      ...times(2, i => ({t:`3-digit subtraction · ${i+1}`, kind:"v", f:G.sub3, n:24, cols:4, size:22})),
+      ...times(2, i => ({t:`Mixed review · ${i+1}`, kind:"v", f:() => pick([G.add2r, G.sub2r, G.add3, G.sub3])(), n:24, cols:4, size:22, tip:"Watch the sign!"})),
+    ],
+    words: [
+      W("There are 46 girls and 38 boys in second grade. How many second graders are there?", {op:"+", a:46, b:38}),
+      W("Lily had 72 beads. She used 27 to make a bracelet. How many beads are left?", {op:"−", a:72, b:27}),
+      W("A farmer picked 125 apples on Monday and 248 apples on Tuesday. How many apples did he pick?", {op:"+", a:125, b:248}),
+      W("A book has 90 pages. Omar has read 54 pages. How many pages are left?", {op:"−", a:90, b:54}),
+      W("Ella scored 35 points, then 47 more points. How many points did she score in all?", {op:"+", a:35, b:47}),
+      W("A store had 500 balloons. It sold 175. How many balloons are left?", {op:"−", a:500, b:175}),
+      W("There are 63 fish in a tank. 18 are orange. How many fish are not orange?", {op:"−", a:63, b:18}),
+      W("Max saved $28. His grandma gave him $15 more. How many dollars does he have now?", {op:"+", a:28, b:15}),
+      W("A train has 214 seats. 96 people are sitting. How many seats are empty?", {op:"−", a:214, b:96}),
+      W("Zoe has 37 red marbles and 26 blue marbles. How many marbles does she have in all?", {op:"+", a:37, b:26}),
+      W("A library had 342 books. It got 158 new books. How many books does it have now?", {op:"+", a:342, b:158}),
+      W("Ken is 52 inches tall. His brother is 39 inches tall. How many inches taller is Ken?", {op:"−", a:52, b:39}),
+    ] },
+  3: { title: "Grade 3 Math Practice", sub: "Multiplication & Division",
+    skills: ["Times tables from 2 to 12, with skip counting", "Division facts", "Multiplying by multiples of 10", "Adding and subtracting within 1,000", "Timed drills and word problems"],
+    charts: true,
+    sections: [
+      ...times(11, i => ({t:`The ×${i+2} table`, kind:"v", f:() => G.table(i+2), n:30, cols:5, size:21, skip:i+2})),
+      ...times(3, i => ({t:`Division facts · ${i+1}`, kind:"h", f:G.divfact, n:60, cols:3, size:13, tip:"Think: what times the divisor makes this number?"})),
+      ({t:"Multiplying by multiples of 10", kind:"v", f:G.mult10, n:30, cols:5, size:21, tip:"Multiply the basic fact, then add the zero. 4 × 60 is 4 × 6 = 24, so 240."}),
+      ({t:"Adding within 1,000", kind:"v", f:G.add3, n:24, cols:4, size:22}),
+      ({t:"Subtracting within 1,000", kind:"v", f:G.sub3, n:24, cols:4, size:22}),
+      ({t:"Mixed multiplication review", kind:"v", f:G.multfact, n:30, cols:5, size:21}),
+      ...times(2, i => ({t:`Timed drill · ${i+1}`, kind:"h", f:G.multfact, n:60, cols:3, size:13, timed:true})),
+    ],
+    words: [
+      W("Maya has 4 bags. Each bag has 6 apples. How many apples does she have in all?", {op:"×", a:4, b:6}),
+      W("A box holds 8 crayons. How many crayons are in 7 boxes?", {op:"×", a:8, b:7}),
+      W("There are 9 rows of chairs with 5 chairs in each row. How many chairs are there?", {op:"×", a:9, b:5}),
+      W("24 cupcakes are shared equally among 6 friends. How many cupcakes does each friend get?", {op:"÷", a:24, b:6}),
+      W("A spider has 8 legs. How many legs do 6 spiders have?", {op:"×", a:8, b:6}),
+      W("35 students make teams of 5. How many teams are there?", {op:"÷", a:35, b:5}),
+      W("Movie tickets cost $6 each. How many dollars do 9 tickets cost?", {op:"×", a:6, b:9}),
+      W("A garden has 7 rows with 7 carrots in each row. How many carrots are there?", {op:"×", a:7, b:7}),
+      W("Mom puts 42 stickers into 7 equal rows. How many stickers are in each row?", {op:"÷", a:42, b:7}),
+      W("Eggs come in cartons of 12. How many eggs are in 5 cartons?", {op:"×", a:12, b:5}),
+      W("Juice boxes come in packs of 3. How many packs make 27 juice boxes?", {op:"÷", a:27, b:3}),
+      W("A table has 4 legs. How many legs do 8 tables have?", {op:"×", a:4, b:8}),
+    ] },
+  4: { title: "Grade 4 Math Practice", sub: "Multi-Digit Operations & Long Division",
+    skills: ["Adding and subtracting multi-digit numbers", "Multiplying by a 1-digit number", "Multiplying 2-digit by 2-digit numbers", "Long division with remainders", "Word problems"],
+    sections: [
+      ...times(2, i => ({t:`Multi-digit addition · ${i+1}`, kind:"v", f:G.addBig, n:20, cols:4, size:19})),
+      ...times(2, i => ({t:`Multi-digit subtraction · ${i+1}`, kind:"v", f:G.subBig, n:20, cols:4, size:19})),
+      ...times(3, i => ({t:`Multiplying by 1 digit · ${i+1}`, kind:"v", f:G.mult1, n:20, cols:4, size:19, tall:true})),
+      ...times(3, i => ({t:`2-digit × 2-digit · ${i+1}`, kind:"v", f:G.mult22, n:12, cols:4, size:19, tall:true, tip:"Multiply by the ones, then by the tens (start with a 0), then add."})),
+      ...times(4, i => ({t:`Long division · ${i+1}`, kind:"ld", f:G.div1, n:12, tip:"Divide, multiply, subtract, bring down. Write any remainder with R."})),
+      ...times(2, i => ({t:`Mixed review · ${i+1}`, kind:"v", f:G.mixed4, n:20, cols:4, size:19, tall:true, tip:"Watch the sign!"})),
+    ],
+    words: [
+      W("A stadium has 4,250 seats. 2,875 seats are filled. How many seats are empty?", {op:"−", a:4250, b:2875}),
+      W("A factory makes 365 toys each day. How many toys does it make in 7 days?", {op:"×", a:365, b:7}),
+      W("A school bought 24 boxes of pencils with 36 pencils in each box. How many pencils is that?", {op:"×", a:24, b:36}),
+      W("96 students ride 4 buses. Each bus has the same number of students. How many students ride each bus?", {op:"÷", a:96, b:4}),
+      W("A farmer packs 1,248 eggs into cartons of 6. How many cartons does he fill?", {op:"÷", a:1248, b:6}),
+      W("Grace walked 2,346 steps in the morning and 4,789 steps in the afternoon. How many steps in all?", {op:"+", a:2346, b:4789}),
+      W("A theater sold 58 tickets for $15 each. How many dollars did it collect?", {op:"×", a:58, b:15}),
+      W("150 cookies are packed into bags of 8. How many full bags are there, and how many cookies are left over?", {op:"÷", a:150, b:8}),
+      W("A library had 6,000 books. It lent out 1,457. How many books are still in the library?", {op:"−", a:6000, b:1457}),
+      W("A book has 312 pages. Ana reads 8 pages a day. How many days will it take her to finish?", {op:"÷", a:312, b:8}),
+      W("A hall has 23 rows with 47 chairs in each row. How many chairs are there?", {op:"×", a:23, b:47}),
+      W("A car travels 65 miles each hour. How far does it travel in 9 hours?", {op:"×", a:65, b:9}),
+    ] },
+  5: { title: "Grade 5 Math Practice", sub: "Multi-Digit, Decimals & Fractions",
+    skills: ["Multiplying 3-digit by 2-digit numbers", "Dividing by 2-digit numbers", "Adding, subtracting and multiplying decimals", "Adding and subtracting fractions with unlike denominators", "Word problems"],
+    sections: [
+      ...times(3, i => ({t:`3-digit × 2-digit · ${i+1}`, kind:"v", f:G.mult32, n:12, cols:4, size:19, tall:true})),
+      ...times(3, i => ({t:`Dividing by 2 digits · ${i+1}`, kind:"ld", f:G.div2, n:12, tip:"Estimate each step. Write any remainder with R."})),
+      ...times(2, i => ({t:`Adding decimals · ${i+1}`, kind:"v", f:G.decAdd, n:20, cols:4, size:19, tip:"Line up the decimal points, then add."})),
+      ...times(2, i => ({t:`Subtracting decimals · ${i+1}`, kind:"v", f:G.decSub, n:20, cols:4, size:19, tip:"Line up the decimal points, then subtract."})),
+      ({t:"Multiplying decimals by whole numbers", kind:"v", f:G.decMul, n:20, cols:4, size:19, tip:"Multiply as whole numbers, then place the decimal point."}),
+      ...times(2, i => ({t:`Adding fractions · ${i+1}`, kind:"fr", f:G.fAdd, n:12, tip:"Find a common denominator first. Simplify your answer, and write it as a mixed number if it's more than 1."})),
+      ({t:"Subtracting fractions", kind:"fr", f:G.fSub, n:12, tip:"Find a common denominator first. Simplify your answer."}),
+      ({t:"Mixed review", kind:"v", f:G.mixed5, n:16, cols:4, size:19, tall:true, tip:"Watch the sign and the decimal points!"}),
+    ],
+    words: [
+      W("A school orders 128 boxes of paper with 24 packs in each box. How many packs is that?", {op:"×", a:128, b:24}),
+      W("864 students are split equally into 32 classrooms. How many students are in each room?", {op:"÷", a:864, b:32}),
+      W("Liam buys a book for $12.75 and a pen for $3.50. How much does he spend in all?", {op:"+", dp:2, a:1275, b:350}),
+      W("A jug holds 3.75 liters of water. Ben pours out 1.20 liters. How much water is left?", {op:"−", dp:2, a:375, b:120}),
+      W("Each notebook costs $2.45. How much do 6 notebooks cost?", {op:"×", dp:2, a:245, b:6}),
+      W("Mia ate 1/4 of a pizza and her brother ate 1/3. How much of the pizza did they eat together?", {op:"f+", n1:1, d1:4, n2:1, d2:3}),
+      W("A ribbon is 5/6 of a yard long. Ella cuts off 1/2 of a yard. How much ribbon is left?", {op:"f−", n1:5, d1:6, n2:1, d2:2}),
+      W("A truck carries 1,250 pounds on each trip. How many pounds does it carry in 36 trips?", {op:"×", a:1250, b:36}),
+      W("1,000 stickers are put into packs of 24. How many full packs are there, and how many stickers are left over?", {op:"÷", a:1000, b:24}),
+      W("A runner ran 4.80 km on Monday and 5.65 km on Tuesday. How far did she run in all?", {op:"+", dp:2, a:480, b:565}),
+      W("Jake practiced piano for 2/3 of an hour on Saturday and 3/4 of an hour on Sunday. How many hours did he practice?", {op:"f+", n1:2, d1:3, n2:3, d2:4}),
+      W("A bag of flour weighs 18.5 pounds. How much do 4 bags weigh?", {op:"×", dp:1, a:185, b:4}),
+    ] },
+};
+const C = GRADES[GRADE];
+const TITLE = `${C.title} Workbook`;
+document.title = TITLE;
+
+/* ===================== page builders ===================== */
+const pages = [], keys = [];
+const foot = (n) => `<div class="foot"><span>${TITLE} · Kind Keeping With Love</span><span>${n}</span></div>`;
+const header = (title, tag, sub) => `<div class="ph"><h2>${title}</h2><span class="tag">${tag}</span></div>${sub ? `<p class="sub">${sub}</p>` : ""}`;
+const namebar = (n, timed) => `<div class="namebar"><div class="field"><label>Name</label><span></span></div><div class="field" style="flex:.55"><label>${timed ? "Time" : "Date"}</label><span></span></div>${n ? `<div class="field" style="flex:.5"><label>Score /${n}</label><span></span></div>` : ""}</div>`;
+const vprob = (p, i) => `<div class="prob"><div class="n">${i+1}</div><div class="a">${show(p.a, p)}</div><div class="b"><span class="op">${p.op}</span><span class="bv">${p.bw ? p.b : show(p.b, p)}</span></div><div class="ans"></div></div>`;
+const hq = (p) => p.op === "miss+" ? `${p.a} + <span class="mbox"></span> = ${p.c}` : p.op === "miss−" ? `${p.a} − <span class="mbox"></span> = ${p.c}` : `${show(p.a, p)} ${p.op} ${show(p.b, p)} =`;
+const frac = (n, d) => `<span class="fr"><span class="nu">${n}</span><span class="de">${d}</span></span>`;
+const tracked = [];
+
+function section(s) {
+  const list = gen(s.f, s.n);
+  keys.push({label: s.t, start: 1, ans: list.map(answer)});
+  tracked.push(s);
+  let body = "";
+  if (s.kind === "v") {
+    const rows = Math.ceil(s.n / s.cols);
+    body = `${s.skip ? `<div class="skip"><span class="lab">Skip count by ${s.skip}</span><i>${s.skip}</i>${"<i></i>".repeat(11)}</div>` : ""}
+      <div class="probs ${s.tall ? "tall" : ""}" style="grid-template-columns:repeat(${s.cols},1fr);grid-template-rows:repeat(${rows},1fr);font-size:${s.size}pt">${list.map(vprob).join("")}</div>`;
+  } else if (s.kind === "h") {
+    const rows = Math.ceil(s.n / s.cols);
+    body = `<div class="drill" style="grid-template-columns:repeat(${s.cols},1fr);grid-template-rows:repeat(${rows},1fr);font-size:${s.size}pt">${list.map((p,k)=>`<div><span class="k">${k+1}.</span><span class="q">${hq(p)}</span>${p.op.startsWith("miss") ? "" : '<span class="blank"></span>'}</div>`).join("")}</div>`;
+  } else if (s.kind === "ld") {
+    body = `<div class="lds">${list.map((p,k)=>`<div class="ld"><span class="n">${k+1}</span><div class="row"><span class="dvsr">${p.b}</span><span class="dvnd">${p.a}</span></div></div>`).join("")}</div>`;
+  } else if (s.kind === "fr") {
+    body = `<div class="frs">${list.map((p,k)=>`<div class="frp"><span class="n">${k+1}</span>${frac(p.n1,p.d1)}<span class="op">${p.op[1]}</span>${frac(p.n2,p.d2)}<span class="op">=</span><span class="work"></span></div>`).join("")}</div>`;
+  }
+  const tip = s.timed ? (s.kind === "h" ? `Set a timer for ${s.n >= 60 ? 5 : 3} minutes. How many can you answer? Next time, try to beat your score!` : "") : (s.tip || "");
+  pages.push({html: header(s.t, C.sub.split(" ")[0] === "Addition" ? `Grade ${GRADE}` : `Grade ${GRADE}`) + namebar(s.n, s.timed) + (tip ? `<p class="tip">${tip}</p>` : "") + body});
+}
+
+/* cover */
+pages.push({cls:"cover", html:`
+  <div class="kicker">Grade ${GRADE} · Practice pages · Answer keys included</div>
+  <h1>Grade ${GRADE}<br>Math Practice</h1>
+  <p style="font-family:Caladea,Georgia,serif;font-size:20pt;color:var(--ink);margin-bottom:10px">${C.sub}</p>
+  <p>Clear, focused practice pages that build confidence one skill at a time, with word problems, a progress tracker, a certificate, and full answer keys.</p>
+  <div class="rule"></div>
+  <div class="field"><label>This book belongs to</label><span></span></div>
+  <div class="contents">${C.skills.join("<br>")}</div>
+  <div class="brand">Kind Keeping With Love</div>`});
+
+/* how to use */
+pages.push({html:`${header("How to use this workbook", "For grown-ups")}
+  <div class="intro">
+    <p>This workbook gives your child steady, focused practice with the core math skills of grade ${GRADE}. Each page works on one skill, so it's easy to see what's been mastered and what needs a little more time.</p>
+    <div class="box" style="margin-bottom:14px"><h3>Skills in this book</h3><div style="font-size:10.5pt;line-height:1.9">${C.skills.map(s=>`✓ ${s}`).join("<br>")}</div></div>
+    <ol>
+      <li><b>Go in order.</b> Skills build on each other, so the pages get a little harder as you go.</li>
+      <li><b>Keep sessions short.</b> One page a day, 10 to 15 minutes, works better than a long sitting.</li>
+      <li><b>Check together.</b> Answer keys are at the back. Talk through any mistakes. They're how we learn!</li>
+      <li><b>Track progress.</b> Write each score on the progress tracker. A score of 90% or more means that skill is mastered.</li>
+      <li><b>Celebrate!</b> Fill in the certificate when the workbook is complete.</li>
+    </ol>
+    <p>Print as many copies of any page as you like for extra practice.</p>
+  </div>
+  <p class="note">For printing: US Letter, "fit to page." For personal, single-family or single-classroom use. Please don't resell or redistribute.</p>`});
+
+/* tracker placeholder (filled after sections are known) */
+const trackerIndex = pages.length; pages.push(null);
+
+/* grade 3 charts */
+if (C.charts) {
+  pages.push({html:`${header("Multiplication chart", "Reference", "Find the row and column. Where they meet is the answer. The shaded squares are the square numbers.")}
+    <div class="fill"><table class="chart"><tr><th>×</th>${times(12,i=>`<th>${i+1}</th>`).join("")}</tr>
+    ${times(12,r=>`<tr><th>${r+1}</th>${times(12,c=>`<td class="${r===c?'sq':''}">${(r+1)*(c+1)}</td>`).join("")}</tr>`).join("")}</table></div>`});
+  pages.push({html:`${header("Fill-in chart", "Practice", "Fill in as many as you can from memory, then check with the chart.")}${namebar(0)}
+    <div class="fill"><table class="chart"><tr><th>×</th>${times(12,i=>`<th>${i+1}</th>`).join("")}</tr>
+    ${times(12,r=>`<tr><th>${r+1}</th>${"<td></td>".repeat(12)}</tr>`).join("")}</table></div>`});
+}
+
+C.sections.forEach(section);
+
+/* word problems */
+[0, 1].forEach(pg => {
+  const set = C.words.slice(pg*6, pg*6+6);
+  keys.push({label: `Word problems ${pg+1}`, start: pg*6+1, ans: set.map(w => answer(w.p))});
+  tracked.push({t:`Word problems ${pg+1}`, n:6});
+  pages.push({html:`${header(`Word problems ${pg+1}`, "Think it through", "Read carefully. Draw a picture or write the number sentence, then solve.")}${namebar(6)}
+    <div class="wp">${set.map((w,i)=>`<div class="item"><div class="num">${pg*6+i+1}</div><div class="txt">${w.text}<div class="work"></div><div class="answer">Answer: <span></span></div></div></div>`).join("")}</div>`});
+});
+
+/* tracker */
+pages[trackerIndex] = {html:`${header("My progress tracker", "Progress", "Write your score after each page. Color the star when you score 90% or more!")}
+  <div class="fill"><table class="track" style="height:100%"><thead><tr><th style="width:44%">Page</th><th style="text-align:center">Date</th><th style="text-align:center">Score</th><th style="text-align:center">Try again</th><th style="width:10%;text-align:center">★</th></tr></thead>
+  <tbody>${tracked.map(s=>`<tr><td>${s.t}</td><td></td><td style="color:var(--muted);font-size:8pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/${s.n}</td><td></td><td style="color:#d9cfc5;font-size:13pt">☆</td></tr>`).join("")}</tbody></table></div>`};
+
+/* certificate */
+pages.push({html:`<div class="cert">
+  <div style="font-size:11pt;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600">Certificate of completion</div>
+  <h1>Grade ${GRADE} Math Champion</h1>
+  <div class="big">This certifies that</div><div class="line"></div>
+  <div class="big">has completed the ${C.title} Workbook:<br>${C.sub}!</div>
+  <div style="display:flex;gap:60px;margin-top:50px;width:80%">
+    <div style="flex:1"><div style="border-bottom:1.5px solid var(--ink);height:30px"></div><div style="font-size:9pt;color:var(--muted);margin-top:4px">Date</div></div>
+    <div style="flex:1"><div style="border-bottom:1.5px solid var(--ink);height:30px"></div><div style="font-size:9pt;color:var(--muted);margin-top:4px">Signed</div></div>
+  </div><div style="font-size:40pt;color:var(--accent);margin-top:30px">★ ★ ★</div></div>`});
+
+/* answer keys: pack blocks into pages */
+const colsFor = (k) => { const L = Math.max(...k.ans.map(a => a.length)); const full = k.ans.length > 30; return {full, cols: full ? (L > 4 ? 6 : 10) : (L > 7 ? 3 : L > 4 ? 4 : 6)}; };
+const est = (k) => { const {cols} = colsFor(k); return 36 + Math.ceil(k.ans.length / cols) * 14; };
+const blk = (k) => { const {full, cols} = colsFor(k); return `<div class="blk ${full ? "full" : ""}"><h4>${k.label}</h4><div class="grid" style="grid-template-columns:repeat(${cols},1fr)">${k.ans.map((a,i)=>`<span><b>${i+k.start}.</b>${a}</span>`).join("")}</div></div>`; };
+let kp = [], h = 0, half = null; const BUDGET = 740; const kpages = [];
+const flushRow = (rowH) => { h += rowH + 10; };
+keys.forEach(k => {
+  const {full} = colsFor(k); const e = est(k);
+  if (full) { if (half) { flushRow(half); half = null; } if (h + e > BUDGET) { kpages.push(kp); kp = []; h = 0; } kp.push(k); flushRow(e); }
+  else if (half === null) { if (h + e > BUDGET) { kpages.push(kp); kp = []; h = 0; } kp.push(k); half = e; }
+  else { kp.push(k); flushRow(Math.max(half, e)); half = null; }
+});
+if (kp.length) kpages.push(kp);
+kpages.forEach((list, i) => pages.push({html:`${header(i ? "Answer keys (continued)" : "Answer keys", "Answers")}<div class="key">${list.map(blk).join("")}</div>`}));
+
+document.getElementById("book").innerHTML = pages.map((p, i) => `<section class="page ${p.cls||""}">${p.html}${i>0 ? foot(i+1) : ""}</section>`).join("");
+</script>
+</body>
+</html>

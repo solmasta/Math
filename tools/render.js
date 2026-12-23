@@ -1,11 +1,11 @@
-// Usage: node tools/render.js <product.html> <output.pdf> <pngDir>
+// Usage: node tools/render.js <product.html[?query]> <output.pdf> <pngDir>
 const { chromium } = require('playwright');
 const [html, pdf, pngDir] = process.argv.slice(2);
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 816, height: 1056 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto('file://' + require('path').resolve(html));
+  const [file, query] = html.split('?'); await p.goto('file://' + require('path').resolve(file) + (query ? '?' + query : ''));
   await p.pdf({ path: pdf, preferCSSPageSize: true, printBackground: true });
   require('fs').mkdirSync(pngDir, { recursive: true });
   const pages = p.locator('section.page'); const n = await pages.count();
