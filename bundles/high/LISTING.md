@@ -1,10 +1,10 @@
 # High Math Bundle: Etsy listing
 
-Upload these 4 files (the same PDFs as the single listings):
-- `Grade9MathWorkbook.pdf`
-- `Grade10MathWorkbook.pdf`
-- `Grade11MathWorkbook.pdf`
-- `Grade12MathWorkbook.pdf`
+Upload these 4 files (same workbooks as the single listings, renamed so the phone never adds "(1)"):
+- `HighBundle-Grade9.pdf`
+- `HighBundle-Grade10.pdf`
+- `HighBundle-Grade11.pdf`
+- `HighBundle-Grade12.pdf`
 
 Price: $22.00 (separately $32)  
 Photos: listing-photo-1.jpg, 2, 3

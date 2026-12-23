@@ -1,9 +1,9 @@
 # Middle Math Bundle: Etsy listing
 
-Upload these 3 files (the same PDFs as the single listings):
-- `Grade6MathWorkbook.pdf`
-- `Grade7MathWorkbook.pdf`
-- `Grade8MathWorkbook.pdf`
+Upload these 3 files (same workbooks as the single listings, renamed so the phone never adds "(1)"):
+- `MiddleBundle-Grade6.pdf`
+- `MiddleBundle-Grade7.pdf`
+- `MiddleBundle-Grade8.pdf`
 
 Price: $15.00 (separately $21)  
 Photos: listing-photo-1.jpg, 2, 3

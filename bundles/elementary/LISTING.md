@@ -1,11 +1,11 @@
 # Elementary Math Bundle: Etsy listing
 
-Upload these 5 files (the same PDFs as the single listings):
-- `Grade1MathWorkbook.pdf`
-- `Grade2MathWorkbook.pdf`
-- `Grade3MathWorkbook.pdf`
-- `Grade4MathWorkbook.pdf`
-- `Grade5MathWorkbook.pdf`
+Upload these 5 files (same workbooks as the single listings, renamed so the phone never adds "(1)"):
+- `ElemBundle-Grade1.pdf`
+- `ElemBundle-Grade2.pdf`
+- `ElemBundle-Grade3.pdf`
+- `ElemBundle-Grade4.pdf`
+- `ElemBundle-Grade5.pdf`
 
 Price: $25.00 (separately $35)  
 Photos: listing-photo-1.jpg, 2, 3
