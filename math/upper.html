@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Math Practice Workbook</title>
+<link rel="stylesheet" href="../caregiver/style.css">
+<style>
+  body { font-variant-numeric: tabular-nums; }
+  .h { display:none; }
+  .brand { position:absolute; bottom: 0.7in; left: 1in; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight:600; }
+  .namebar { display:flex; gap: 18px; margin-bottom: 12px; } .namebar .field { flex:1; margin:0; }
+  .tip { margin: -4px 0 10px; font-size: 9.5pt; color: var(--muted); }
+  /* math typography */
+  sup { font-size: .68em; vertical-align: .55em; line-height: 0; } sub { font-size: .68em; vertical-align: -.3em; line-height: 0; }
+  .fr { display:inline-flex; flex-direction:column; align-items:center; vertical-align: middle; line-height: 1.1; margin: 0 2px; }
+  .fr .nu { border-bottom: 1.5px solid currentColor; padding: 0 3px; } .fr .de { padding: 0 3px; }
+  .rad { white-space: nowrap; } .rad .ov { border-top: 1.4px solid currentColor; padding: 0 2px; margin-left: 1px; }
+  .mbox { display:inline-block; width: 40px; height: 24px; border: 1.5px solid var(--ink); border-radius: 5px; vertical-align: middle; margin: 0 4px; }
+  .mx { display:inline-grid; gap: 2px 12px; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); border-radius: 4px; padding: 2px 8px; vertical-align: middle; text-align:center; line-height: 1.3; }
+  /* drills */
+  .drill { flex:1; display:grid; grid-auto-flow: column; gap: 0 26px; min-height:0; }
+  .drill > div { display:flex; align-items:center; border-bottom: 1px solid #efe7de; gap: 6px; }
+  .drill .q { flex:1; white-space:nowrap; } .drill .bl { display:flex; align-items:center; gap: 4px; font-style: italic; color: var(--muted); font-size: .9em; }
+  .drill .blank { width: 72px; border-bottom: 1.5px solid var(--ink); height: 20px; } .drill.wide .blank { width: 120px; }
+  .drill .k { width: 24px; font-size: 7.5pt; color: var(--muted); }
+  /* work cells */
+  .cells { flex:1; display:grid; gap: 8px 16px; min-height:0; }
+  .cell { display:flex; flex-direction:column; border: 1px solid #ebe2d8; border-radius: 8px; padding: 6px 10px 6px; min-height:0; overflow:hidden; }
+  .cell .n { font-size: 7.5pt; color: var(--accent); font-weight: 700; }
+  .cell .q { line-height: 1.5; } .cell .q .ln { display:block; }
+  .cell svg { display:block; margin: 2px auto 0; max-width: 100%; }
+  .cell .work { flex:1; } .cell .ansl { align-self:flex-end; font-size: 8.5pt; color: var(--muted); }
+  .cell .ansl span { display:inline-block; width: 92px; border-bottom: 1.5px solid var(--ink); }
+  /* vertical */
+  .probs { flex:1; display:grid; gap: 4px 18px; min-height:0; }
+  .prob { display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-start; padding-top: 6px; font-weight: 500; line-height: 1.25; padding-right: 18px; }
+  .prob .b { display:flex; gap: 10px; } .prob .b .op { color: var(--accent); }
+  .prob .ans { border-top: 2.5px solid var(--ink); flex:1; width: 100%; } .prob .n { align-self:flex-start; font-size: 7.5pt; color: var(--muted); margin-bottom: -10px; font-weight:400; }
+  /* word problems */
+  .wp { flex:1; display:grid; grid-template-rows: repeat(6, 1fr); gap: 10px; min-height:0; }
+  .wp .item { border:1px solid var(--line); border-radius: 10px; padding: 10px 14px; display:flex; gap: 14px; }
+  .wp .item .num { font-family: Caladea, Georgia, serif; font-size: 20pt; color: var(--accent); font-weight:700; line-height:1; }
+  .wp .item .txt { flex:1; font-size: 11.5pt; line-height: 1.45; display:flex; flex-direction:column; }
+  .wp .item .work { flex:1; } .wp .item .answer { align-self:flex-end; font-size: 10pt; color: var(--muted); }
+  .wp .item .answer span { display:inline-block; width: 140px; border-bottom: 1.5px solid var(--ink); }
+  /* keys */
+  .key { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content:start; }
+  .key .blk { border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; } .key .blk.full { grid-column: span 2; }
+  .key .blk h4 { margin: 0 0 5px; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  .key .blk .grid { display:grid; gap: 1px 8px; font-size: 8pt; line-height: 1.55; }
+  .key .blk .grid > span > b { color: var(--muted); font-weight: 400; margin-right: 3px; }
+  .cert { flex:1; border: 10px double var(--accent); border-radius: 14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 40px; background: #fffdfa; }
+  .cert h1 { font-size: 40pt; margin: 10px 0; } .cert .big { font-family: Caladea, Georgia, serif; font-size: 18pt; color: var(--muted); }
+  .cert .line { width: 70%; border-bottom: 2px solid var(--ink); height: 56px; margin: 18px 0 6px; }
+  .track td { text-align:center; } .track td:first-child { text-align:left; font-weight: 600; font-size: 9.5pt; }
+  svg text { font-family: Inter, sans-serif; font-size: 12px; fill: #2b2724; }
+</style>
+</head>
+<body>
+<div id="book"></div>
+<script>
+/* ============ basics ============ */
+const GRADE = +(new URLSearchParams(location.search).get("grade") || 6);
+let seed = 5000 + GRADE * 104729;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+const rnz = (a, b) => { let v; do { v = ri(a, b); } while (v === 0); return v; };
+const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
+const times = (n, f) => Array.from({length:n}, (_, i) => f(i));
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const sgn = (n) => n < 0 ? `-${-n}` : `${n}`;
+const par = (n) => n < 0 ? `(-${-n})` : `${n}`;
+const fr = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; n /= g; d /= g; if (d === 1) return sgn(n); return (n < 0 ? "-" : "") + `{${Math.abs(n)}/${d}}`; };
+const frP = (n, d) => (n * d < 0 ? `(${fr(n, d)})` : fr(n, d));
+const mixed = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; n /= g; d /= g; const neg = n < 0; n = Math.abs(n); if (n < d || d === 1) return fr(neg ? -n : n, d); const w = Math.floor(n / d), r = n % d; return (neg ? "-" : "") + `M{${w}|${r}|${d}}`; };
+const trimz = (s) => s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, "") : s;
+const dstr = (v, dp, keep) => { const neg = v < 0; v = Math.abs(v); let s = String(v); if (dp) { s = s.padStart(dp + 1, "0"); s = s.slice(0, -dp) + "." + s.slice(-dp); } return (neg ? "-" : "") + (keep ? s : trimz(s)); };
+const money = (c) => { c = Math.round(c); return "$" + Math.floor(c / 100).toLocaleString("en-US") + "." + String(c % 100).padStart(2, "0"); };
+const poly = (cs, v = "x") => { const deg = cs.length - 1; let out = ""; cs.forEach((c, i) => { if (!c) return; const p = deg - i, ac = Math.abs(c); const coef = (ac === 1 && p > 0) ? "" : `${ac}`; const vv = p === 0 ? "" : p === 1 ? v : `${v}^${p}`; out += out ? (c < 0 ? " - " : " + ") : (c < 0 ? "-" : ""); out += coef + vv; }); return out || "0"; };
+const lin2 = (a, b, v1 = "x", v2 = "y") => { let out = ""; [[a, v1], [b, v2]].forEach(([c, v]) => { if (!c) return; const ac = Math.abs(c); out += out ? (c < 0 ? " - " : " + ") : (c < 0 ? "-" : ""); out += (ac === 1 ? "" : ac) + v; }); return out; };
+const coefX = (n, d, v = "x") => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; n /= g; d /= g; const s = n < 0 ? "-" : ""; n = Math.abs(n); if (d === 1) return s + (n === 1 ? "" : n) + v; return s + `{${n === 1 ? "" : n}${v}/${d}}`; };
+const mxb = (mn, md, b) => { let s = mn ? coefX(mn, md) : ""; if (b) s += s ? (b < 0 ? ` - ${-b}` : ` + ${b}`) : sgn(b); return s || "0"; };
+const piStr = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; if (n === 0) return "0"; const s = n < 0 ? "-" : ""; n = Math.abs(n); const num = (n === 1 ? "" : n) + "π"; return s + (d === 1 ? num : `{${num}/${d}}`); };
+const sqfree = (n) => { let k = 1, m = n; for (let f = 2; f * f <= m; f++) while (m % (f * f) === 0) { m /= f * f; k *= f; } return [k, m]; };
+const radStr = (k, m) => m === 1 ? `${k}` : `${k === 1 ? "" : k}sqrt{${m}}`;
+const cx = (a, b) => { if (!b) return sgn(a); const bs = Math.abs(b) === 1 ? "i" : `${Math.abs(b)}i`; if (!a) return (b < 0 ? "-" : "") + bs; return `${a < 0 ? "-" + (-a) : a} ${b < 0 ? "-" : "+"} ${bs}`; };
+const pt = (x, y) => `(${sgn(x)}, ${sgn(y)})`;
+const exM = (e) => e < 0 ? `^{${sgn(e)}}` : `^${e}`;
+
+/* ============ markup renderer ============ */
+function grab(s, i) { let d = 0, j = i; for (; j < s.length; j++) { if (s[j] === "{") d++; else if (s[j] === "}") { d--; if (d === 0) break; } } return [s.slice(i + 1, j), j + 1]; }
+function topSlash(s) { let d = 0; for (let i = 0; i < s.length; i++) { if (s[i] === "{") d++; else if (s[i] === "}") d--; else if (s[i] === "/" && d === 0) return i; } return -1; }
+function frac(n, d, inline) {
+  if (inline) { const w = (t) => /\s/.test(t) ? `(${conv(t, true)})` : `<span class="h">(</span>${conv(t, true)}<span class="h">)</span>`; return `<span class="h">(</span>` + w(n) + "/" + w(d) + `<span class="h">)</span>`; }
+  return `<span class="fr"><span class="h">((</span><span class="nu">${conv(n)}</span><span class="h">)/(</span><span class="de">${conv(d)}</span><span class="h">))</span></span>`;
+}
+function conv(s, inline) {
+  let out = "", i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (s.startsWith("sqrt{", i) || s.startsWith("cbrt{", i)) { const sym = s[i] === "s" ? "√" : "∛"; const [inner, j] = grab(s, i + 4); out += `<span class="rad">${sym}<span class="h">(</span><span class="ov">${conv(inner, inline)}</span><span class="h">)</span></span>`; i = j; continue; }
+    if (s.startsWith("M{", i)) { const [inner, j] = grab(s, i + 1); const [w, n, d] = inner.split("|"); out += `<span class="h">(</span>${w}<span class="h">+</span>` + frac(n, d, inline) + `<span class="h">)</span>`; i = j; continue; }
+    if (c === "{") { const [inner, j] = grab(s, i); const k = topSlash(inner); out += k < 0 ? conv(inner, inline) : frac(inner.slice(0, k), inner.slice(k + 1), inline); i = j; continue; }
+    if (c === "^" || c === "_") { let inner, j; if (s[i + 1] === "{") [inner, j] = grab(s, i + 1); else { inner = s.slice(i + 1).match(/^(\d+|[a-zA-Z])/)[0]; j = i + 1 + inner.length; } const tag = c === "^" ? "sup" : "sub"; out += `<span class="h">${c}(</span><${tag}>${conv(inner, inline)}</${tag}><span class="h">)</span>`; i = j; continue; }
+    if (s.startsWith("[]", i)) { out += `<span class="mbox"><span class="h">☐</span></span>`; i += 2; continue; }
+    if (c === "-") { out += "−"; i++; continue; }
+    if (c === "*") { out += "·"; i++; continue; }
+    out += c; i++;
+  }
+  return out;
+}
+const R = (s, inline) => conv(String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"), inline);
+const vis = (s) => String(s).replace(/M\{(\d+)\|(\d+)\|(\d+)\}/g, "$1 $2/$3").replace(/sqrt|cbrt/g, "√").replace(/[{}^_]/g, "");
+
+/* ============ diagrams ============ */
+const T = (x, y, s, a = "middle") => `<text x="${x}" y="${y}" text-anchor="${a}">${R(String(s))}</text>`;
+function triSVG(L) { // right angle bottom-left; L.v vertical leg, L.h base, L.c hypotenuse, L.ang angle label at bottom-right
+  let s = `<svg width="190" height="118" viewBox="0 0 190 118"><path d="M30 12 L30 96 L170 96 Z" fill="#f5ece3" stroke="#2b2724" stroke-width="2"/><path d="M30 84 H42 V96" fill="none" stroke="#2b2724" stroke-width="1.4"/>`;
+  if (L.v !== undefined && L.v !== "") s += T(24, 58, L.v, "end");
+  if (L.h !== undefined && L.h !== "") s += T(100, 112, L.h);
+  if (L.c !== undefined && L.c !== "") s += T(108, 46, L.c, "start");
+  if (L.ang) s += `<path d="M146 96 A24 24 0 0 0 150.9 81.5" fill="none" stroke="#b5562f" stroke-width="2"/>` + T(140, 89, L.ang, "end");
+  return s + `</svg>`;
+}
+function shapeSVG(kind, a, b, c) {
+  const st = `fill="#f5ece3" stroke="#2b2724" stroke-width="2"`, dash = `stroke="#b5562f" stroke-width="1.4" stroke-dasharray="4 3"`;
+  let s = `<svg width="190" height="104" viewBox="0 0 190 104">`;
+  if (kind === "rect") s += `<rect x="40" y="14" width="110" height="64" ${st}/>` + T(95, 94, a) + T(34, 50, b, "end");
+  if (kind === "tri") s += `<path d="M30 80 L160 80 L110 12 Z" ${st}/><line x1="110" y1="12" x2="110" y2="80" ${dash}/>` + T(95, 96, a) + T(116, 52, b, "start");
+  if (kind === "para") s += `<path d="M30 80 L130 80 L160 14 L60 14 Z" ${st}/><line x1="60" y1="14" x2="60" y2="80" ${dash}/>` + T(80, 96, a) + T(54, 52, b, "end");
+  if (kind === "trap") s += `<path d="M24 80 L166 80 L130 16 L62 16 Z" ${st}/><line x1="62" y1="16" x2="62" y2="80" ${dash}/>` + T(96, 11, a) + T(95, 96, b) + T(56, 52, c, "end");
+  return s + `</svg>`;
+}
+const mxHTML = (M) => `<span class="mx" style="grid-template-columns:repeat(${M[0].length},auto)"><span class="h">[</span>${M.map((row, r) => `<span class="h">${r ? "," : ""}[</span>` + row.map((v, c) => `${c ? '<span class="h">,</span>' : ""}<span>${R(sgn(v))}</span>`).join("") + `<span class="h">]</span>`).join("")}<span class="h">]</span></span>`;
+const mxKey = (M) => "[" + M.map(r => r.map(sgn).join(", ")).join("; ") + "]";
+
+/* ============ generators ============ */
+const UNITS = ["cm", "in", "ft", "m"];
+const TRIPLES = [[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15],[12,16,20],[20,21,29],[9,40,41],[15,20,25],[10,24,26],[12,35,37]];
+const PNAMES = {3:"triangle",4:"quadrilateral",5:"pentagon",6:"hexagon",8:"octagon",9:"nonagon",10:"decagon",12:"dodecagon"};
+const Q = {
+  /* grade 6 */
+  fracMul: () => { const d1 = ri(2, 12), d2 = ri(2, 12), n1 = ri(1, d1 - 1), n2 = ri(1, d2 - 1); return {m:`{${n1}/${d1}} × {${n2}/${d2}} =`, v:"eval", a:mixed(n1 * n2, d1 * d2)}; },
+  fracDiv: () => { const d1 = ri(2, 12), d2 = ri(2, 12), n1 = ri(1, d1 - 1), n2 = ri(1, d2 - 1); return {m:`{${n1}/${d1}} ÷ {${n2}/${d2}} =`, v:"eval", a:mixed(n1 * d2, d1 * n2)}; },
+  fracDivMix: () => { const w = ri(1, 4), d1 = ri(2, 8), n1 = ri(1, d1 - 1), N = w * d1 + n1, r = rnd();
+    if (r < 0.3) { const k = ri(2, 6); return {m:`M{${w}|${n1}|${d1}} ÷ ${k} =`, v:"eval", a:mixed(N, d1 * k)}; }
+    if (r < 0.5) { const k = ri(2, 9), d2 = ri(2, 9), n2 = ri(1, d2 - 1); return {m:`${k} ÷ {${n2}/${d2}} =`, v:"eval", a:mixed(k * d2, n2)}; }
+    const d2 = ri(2, 6), n2 = ri(1, d2 - 1), w2 = ri(0, 2), N2 = w2 * d2 + n2; return {m:`M{${w}|${n1}|${d1}} ÷ ${w2 ? `M{${w2}|${n2}|${d2}}` : `{${n2}/${d2}}`} =`, v:"eval", a:mixed(N * d2, d1 * N2)}; },
+  decMul: () => { const a = ri(101, 999), b = ri(11, 99); return {vert:[dstr(a, 2), "×", dstr(b, 1)], v:"eval", a:dstr(a * b, 3)}; },
+  decDiv: () => { const [dv, dd] = pick([[2,1],[4,1],[5,1],[25,2],[15,1],[3,1],[6,1],[8,1],[12,1],[4,0],[6,0],[8,0],[25,1]]); const qd = pick([0, 1]), qi = ri(12, 250); return {m:`${dstr(dv * qi, dd + qd)} ÷ ${dstr(dv, dd)} =`, v:"eval", a:dstr(qi, qd)}; },
+  gcfLcm: () => { if (rnd() < 0.5) { const g = ri(2, 12); let m1, m2; do { m1 = ri(1, 9); m2 = ri(2, 9); } while (m1 === m2 || gcd(m1, m2) !== 1); return {m:`GCF of ${g * m1} and ${g * m2} =`, v:"gcf", a:`${g}`}; }
+    let a, b; do { a = ri(2, 15); b = ri(2, 15); } while (a === b); return {m:`LCM of ${a} and ${b} =`, v:"lcm", a:`${a * b / gcd(a, b)}`}; },
+  expo: () => { const b = pick([2,2,3,3,4,5,6,7,8,9,10,10,1,0]); const e = b === 10 ? ri(2, 6) : b === 2 ? ri(2, 8) : b === 3 ? ri(2, 5) : b <= 1 ? ri(2, 9) : pick([0, 1, 2, 2, 3, 3]); return {m:`${b}^${e} =`, v:"eval", a:`${b ** e}`}; },
+  orderOps: () => { const Ts = [
+      () => { const a = ri(2, 20), b = ri(2, 9), c = ri(2, 9); return [`${a} + ${b} × ${c}`, a + b * c]; },
+      () => { const a = ri(2, 9), b = ri(2, 9), c = ri(2, 6); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; },
+      () => { const a = ri(3, 9), b = ri(3, 9), c = ri(2, 5), d = ri(2, 5); return [`${a} × ${b} - ${c} × ${d}`, a * b - c * d]; },
+      () => { const a = ri(2, 9), b = ri(2, 6), c = ri(2, 6); return [`${a}^2 + ${b} × ${c}`, a * a + b * c]; },
+      () => { const k = ri(2, 8), b = ri(1, 10); const ds = times(k * k, i => i + 1).filter(d => d > 1 && (k * k) % d === 0 && d <= 16); const c = pick(ds); return [`(${b + k} - ${b})^2 ÷ ${c}`, k * k / c]; },
+      () => { const a = ri(2, 15), b = ri(2, 6), c = ri(5, 12), d = ri(1, 4); return [`${a} + ${b} × (${c} - ${d})`, a + b * (c - d)]; },
+      () => { const b = ri(2, 9), q = ri(2, 9), c = ri(2, 9), d = ri(2, 6); return [`${b * q} ÷ ${b} + ${c} × ${d}`, q + c * d]; },
+      () => { const a = ri(2, 6), b = ri(2, 6), c = ri(2, 6), d = ri(2, 4); return [`${a} × (${b} + ${c}) - ${d}^2`, a * (b + c) - d * d]; },
+    ]; let e, v; do { [e, v] = pick(Ts)(); } while (v < 0); return {m:`${e} =`, v:"eval", a:`${v}`}; },
+  ratio: () => { let a, b; do { a = ri(1, 9); b = ri(2, 12); } while (gcd(a, b) !== 1 || a === b); const k = ri(2, 9), r = rnd();
+    if (r < 0.4) return {m:`${a} : ${b} = [] : ${b * k}`, v:"ratio", a:`${a * k}`}; if (r < 0.8) return {m:`${a} : ${b} = ${a * k} : []`, v:"ratio", a:`${b * k}`}; return {m:`[] : ${b} = ${a * k} : ${b * k}`, v:"ratio", a:`${a}`}; },
+  unitRate: () => { const [u1, u2, pre] = pick([["for", "pounds", "$"], ["miles in", "hours", ""], ["words in", "minutes", ""], ["pages in", "days", ""], ["for", "tickets", "$"], ["cookies in", "boxes", ""]]); const r = pre ? ri(2, 15) : ri(4, 65), q = ri(2, 9);
+    return {m:`${pre}${r * q} ${u1} ${q} ${u2} = ${pre}[] per ${u2.replace(/s$/, "").replace("boxe", "box")}`, v:"rate", a:`${pre}${r}`}; },
+  pct: () => { const p = pick([10, 20, 25, 50, 75, 5, 15, 30, 40, 60, 80, 1, 12, 35]); let n; do { n = ri(2, 60) * pick([1, 2, 4, 5, 10]); } while ((p * n) % 10 !== 0); return {m:`${p}% of ${n} =`, v:"eval", a:dstr(p * n / 10, 1)}; },
+  evalx: () => { const x = ri(1, 9), a = ri(2, 9), b = ri(1, 15), r = rnd();
+    if (r < 0.2) return {m:`${a}x + ${b}, when x = ${x}`, v:"subs", a:`${a * x + b}`};
+    if (r < 0.35) { const xx = ri(a, 12); return {m:`${a}x - ${b}, when x = ${xx}`, v:"subs", a:`${a * xx - b}`}; }
+    if (r < 0.5) return {m:`x^2 + ${b}, when x = ${x}`, v:"subs", a:`${x * x + b}`};
+    if (r < 0.65) return {m:`${a}(x + ${b}), when x = ${x}`, v:"subs", a:`${a * (x + b)}`};
+    if (r < 0.8) { const k = ri(1, 6); return {m:`{x/${a}} + ${b}, when x = ${a * k}`, v:"subs", a:`${k + b}`}; }
+    const m = ri(1, 9), n = ri(1, 9), c = ri(2, 6); return {m:`${a}m + ${c}n, when m = ${m} and n = ${n}`, v:"subs", a:`${a * m + c * n}`}; },
+  oneStep: () => { const x = ri(2, 30), a = ri(2, 15), r = rnd();
+    if (r < 0.25) return {m:`x + ${a} = ${x + a}`, v:"solve", a:`x = ${x}`};
+    if (r < 0.5) return {m:`x - ${a} = ${x}`, v:"solve", a:`x = ${x + a}`};
+    if (r < 0.75) { const k = ri(2, 12), aa = ri(2, 12); return {m:`${aa}x = ${aa * k}`, v:"solve", a:`x = ${k}`}; }
+    const k = ri(2, 12), aa = ri(2, 9); return {m:`{x/${aa}} = ${k}`, v:"solve", a:`x = ${aa * k}`}; },
+  area: (perim) => { const u = pick(UNITS), k = ri(0, perim ? 4 : 3);
+    if (k === 0) { const l = ri(4, 15), w = ri(2, 12); return {m:`Rectangle · length ${l} ${u} · width ${w} ${u} · Area`, svg:shapeSVG("rect", `${l} ${u}`, `${w} ${u}`), v:"area", a:`${l * w} ${u}^2`}; }
+    if (k === 1) { const b = ri(4, 16), h = ri(3, 12); return {m:`Triangle · base ${b} ${u} · height ${h} ${u} · Area`, svg:shapeSVG("tri", `${b} ${u}`, `${h} ${u}`), v:"area", a:`${dstr(b * h * 5, 1)} ${u}^2`}; }
+    if (k === 2) { const b = ri(4, 15), h = ri(3, 10); return {m:`Parallelogram · base ${b} ${u} · height ${h} ${u} · Area`, svg:shapeSVG("para", `${b} ${u}`, `${h} ${u}`), v:"area", a:`${b * h} ${u}^2`}; }
+    if (k === 3) { const b1 = ri(3, 10), b2 = b1 + ri(2, 8), h = ri(2, 10); return {m:`Trapezoid · bases ${b1} ${u} and ${b2} ${u} · height ${h} ${u} · Area`, svg:shapeSVG("trap", `${b1} ${u}`, `${b2} ${u}`, `${h} ${u}`), v:"area", a:`${dstr((b1 + b2) * h * 5, 1)} ${u}^2`}; }
+    const l = ri(4, 20), w = ri(2, 15); return {m:`Rectangle · length ${l} ${u} · width ${w} ${u} · Perimeter`, svg:shapeSVG("rect", `${l} ${u}`, `${w} ${u}`), v:"area", a:`${2 * (l + w)} ${u}`}; },
+  /* grade 7 */
+  intAdd: () => { let a, b; do { a = rnz(-20, 20); b = rnz(-20, 20); } while (a > 0 && b > 0); return {m:`${sgn(a)} + ${par(b)} =`, v:"eval", a:sgn(a + b)}; },
+  intSub: () => { const a = rnz(-20, 20), b = rnz(-20, 20); return {m:`${sgn(a)} - ${par(b)} =`, v:"eval", a:sgn(a - b)}; },
+  intMulDiv: () => { if (rnd() < 0.5) { let a, b; do { a = rnz(-12, 12); b = rnz(-12, 12); } while (a > 0 && b > 0); return {m:`${sgn(a)} × ${par(b)} =`, v:"eval", a:sgn(a * b)}; }
+    let b, q; do { b = rnz(-12, 12); q = rnz(-12, 12); } while ((b > 0 && q > 0) || Math.abs(b) === 1); return {m:`${sgn(b * q)} ÷ ${par(b)} =`, v:"eval", a:sgn(q)}; },
+  intOrder: () => { const Ts = [
+      () => { const a = rnz(-15, 15), b = ri(2, 9), c = rnz(-9, -1); return [`${sgn(a)} + ${b} × ${par(c)}`, a + b * c]; },
+      () => { const a = rnz(-9, 9), b = ri(2, 12), c = rnz(-6, 6); return [`(${sgn(a)} - ${b}) × ${par(c)}`, (a - b) * c]; },
+      () => { const a = rnz(-9, -2), b = ri(2, 6), c = ri(2, 9); return [`${par(a)}^2 - ${b} × ${c}`, a * a - b * c]; },
+      () => { const b = rnz(-9, 9), q = rnz(-9, 9), c = rnz(-12, 12); return [`${sgn(b * q)} ÷ ${par(b)} + ${par(c)}`, q + c]; },
+      () => { const a = ri(2, 9), b = ri(2, 9), c = ri(2, 5); return [`-${a} × ${b} + ${c}^2`, -a * b + c * c]; },
+      () => { const a = rnz(-8, 8), b = rnz(-8, 8), c = rnz(-5, 5); return [`${par(a)} × ${par(b)} - ${par(c)}`, a * b - c]; },
+    ]; const [e, v] = pick(Ts)(); return {m:`${e} =`, v:"eval", a:sgn(v)}; },
+  ratAdd: () => { const d1 = ri(2, 10), d2 = ri(2, 10), n1 = rnz(-(d1 - 1), d1 - 1), n2 = rnz(-(d2 - 1), d2 - 1), op = pick(["+", "-"]); const N = op === "+" ? n1 * d2 + n2 * d1 : n1 * d2 - n2 * d1; return {m:`${fr(n1, d1)} ${op} ${frP(n2, d2)} =`, v:"eval", a:mixed(N, d1 * d2)}; },
+  decSigned: () => { const op = pick(["+", "-", "×"]); if (op === "×") { const a = rnz(-99, 99), b = rnz(-99, 99); return {m:`${dstr(a, 1)} × ${b < 0 ? `(${dstr(b, 1)})` : dstr(b, 1)} =`, v:"eval", a:dstr(a * b, 2)}; }
+    const a = rnz(-999, 999), b = rnz(-999, 999), bs = b < 0 ? `(${dstr(b, 2)})` : dstr(b, 2); return {m:`${dstr(a, 2)} ${op} ${bs} =`, v:"eval", a:dstr(op === "+" ? a + b : a - b, 2)}; },
+  twoStep: () => { const x = rnz(-10, 12), r = rnd();
+    if (r < 0.3) { const a = rnz(-9, 9) || 2, b = rnz(-20, 20); if (Math.abs(a) === 1) return Q.twoStep(); return {m:`${poly([a, b])} = ${sgn(a * x + b)}`, v:"solve", a:`x = ${sgn(x)}`}; }
+    if (r < 0.55) { const a = ri(2, 6), k = rnz(-6, 8), b = rnz(-12, 12); return {m:`{x/${a}} ${b < 0 ? "-" : "+"} ${Math.abs(b)} = ${sgn(k + b)}`, v:"solve", a:`x = ${sgn(a * k)}`}; }
+    if (r < 0.8) { const a = rnz(-8, 8), b = rnz(-9, 9); if (Math.abs(a) === 1) return Q.twoStep(); return {m:`${sgn(a)}(${poly([1, b])}) = ${sgn(a * (x + b))}`, v:"solve", a:`x = ${sgn(x)}`}; }
+    const a = ri(2, 9), b = ri(1, 30); return {m:`${b} - ${a}x = ${sgn(b - a * x)}`, v:"solve", a:`x = ${sgn(x)}`}; },
+  simplify: () => { const r = rnd(), a = ri(2, 6), b = ri(1, 6), c = rnz(-9, 9), d = rnz(-9, 9);
+    if (r < 0.25) return {m:`${a}(${poly([b, c])}) ${d < 0 ? "-" : "+"} ${Math.abs(d) === 1 ? "" : Math.abs(d)}x`, v:"simp", a:poly([a * b + d, a * c])};
+    if (r < 0.5) { const e = rnz(-9, 9), f = ri(1, 12); return {m:`${a}x + ${b} ${e < 0 ? "-" : "+"} ${Math.abs(e) === 1 ? "" : Math.abs(e)}x - ${f}`, v:"simp", a:poly([a + e, b - f])}; }
+    if (r < 0.75) return {m:`-${a}(${poly([b, c])}) + ${Math.abs(d)}`, v:"simp", a:poly([-a * b, -a * c + Math.abs(d)])};
+    const e = ri(2, 5), f = ri(1, 9); return {m:`${a}(x + ${b}) - ${e}(x - ${f})`, v:"simp", a:poly([a - e, a * b + e * f])}; },
+  proportion: () => { let n, d; do { n = ri(1, 9); d = ri(2, 12); } while (gcd(n, d) !== 1); const k1 = ri(2, 9), k2 = ri(2, 6), x = n * k1, r = rnd();
+    if (r < 0.4) return {m:`{x/${d * k1}} = {${n * k2}/${d * k2}}`, v:"solve", a:`x = ${x}`};
+    if (r < 0.7) return {m:`{${d * k1}/x} = {${d * k2}/${n * k2}}`, v:"solve", a:`x = ${x}`};
+    return {m:`{${n * k2}/${d * k2}} = {x/${d * k1}}`, v:"solve", a:`x = ${x}`}; },
+  pctApp: () => { const r = rnd();
+    if (r < 0.25) { const P = ri(4, 40) * 5, o = pick([10, 15, 20, 25, 30, 40, 50]); return {m:`$${P} item, ${o}% off. Sale price =`, v:"pct", a:money(P * (100 - o))}; }
+    if (r < 0.45) { const M = ri(20, 120), t = pick([15, 18, 20]); return {m:`$${M} meal, ${t}% tip. Tip =`, v:"pct", a:money(M * t)}; }
+    if (r < 0.65) { const P = ri(10, 200), t = pick([5, 6, 7, 8]); return {m:`$${P} item, ${t}% sales tax. Total =`, v:"pct", a:money(P * (100 + t))}; }
+    const A = pick([20, 25, 40, 50, 60, 80, 100, 120, 200, 250]), p = pick([10, 20, 25, 30, 40, 50, 75]); if ((A * p) % 100) return Q.pctApp();
+    return rnd() < 0.5 ? {m:`${A} to ${A * (100 + p) / 100}. Percent increase =`, v:"pct", a:`${p}%`} : {m:`${A} to ${A * (100 - p) / 100}. Percent decrease =`, v:"pct", a:`${p}%`}; },
+  ineq1: () => { const x = rnz(-9, 12), r = rnd(), a = ri(2, 9), b = ri(1, 15), ops = ["<", ">", "≤", "≥"], flip = {"<":">", ">":"<", "≤":"≥", "≥":"≤"}, o = pick(ops);
+    if (r < 0.2) return {m:`x + ${b} ${o} ${sgn(x + b)}`, v:"ineq", a:`x ${o} ${sgn(x)}`};
+    if (r < 0.35) return {m:`x - ${b} ${o} ${sgn(x - b)}`, v:"ineq", a:`x ${o} ${sgn(x)}`};
+    if (r < 0.5) return {m:`${a}x ${o} ${sgn(a * x)}`, v:"ineq", a:`x ${o} ${sgn(x)}`};
+    if (r < 0.7) return {m:`-${a}x ${o} ${sgn(-a * x)}`, v:"ineq", a:`x ${flip[o]} ${sgn(x)}`};
+    if (r < 0.85) return {m:`{x/${a}} ${o} ${sgn(x)}`, v:"ineq", a:`x ${o} ${sgn(a * x)}`};
+    return {m:`${a}x + ${b} ${o} ${sgn(a * x + b)}`, v:"ineq", a:`x ${o} ${sgn(x)}`}; },
+  circ314: () => { const u = pick(UNITS), r = ri(2, 15), useD = rnd() < 0.4, area = rnd() < 0.5; const lab = useD ? `Diameter ${2 * r} ${u}` : `Radius ${r} ${u}`;
+    return area ? {m:`${lab} · Area =`, v:"circ314", a:`${dstr(314 * r * r, 2)} ${u}^2`} : {m:`${lab} · Circumference =`, v:"circ314", a:`${dstr(628 * r, 2)} ${u}`}; },
+  /* grade 8 */
+  exp1: () => { const a = ri(2, 9), b = ri(2, 8), r = rnd();
+    if (r < 0.3) return {m:`x^${a} * x^${b}`, v:"simp", a:`x^${a + b}`};
+    if (r < 0.5) return {m:`(x^${a})^${b}`, v:"simp", a:`x^${a * b}`};
+    if (r < 0.7) return {m:`{x^${a + b}/x^${b}}`, v:"simp", a:a === 1 ? "x" : `x^${a}`};
+    const c = ri(2, 6), d = ri(2, 6); return rnd() < 0.5 ? {m:`${c}x^${a} * ${d}x^${b}`, v:"simp", a:`${c * d}x^${a + b}`} : {m:`(${c}x^${a})^2`, v:"simp", a:`${c * c}x^${2 * a}`}; },
+  exp2: () => { const r = rnd(); const pw = (e) => e > 1 ? `x^${e}` : e === 1 ? "x" : e === 0 ? "1" : `{1/x${-e > 1 ? "^" + (-e) : ""}}`;
+    if (r < 0.25) { const a = ri(2, 9), b = ri(1, 9); return {m:`x^{-${a}} * x^${b}`, v:"simp", a:pw(b - a)}; }
+    if (r < 0.45) { const a = ri(1, 6), b = ri(a + 1, 10); return {m:`{x^${a}/x^${b}}`, v:"simp", a:pw(a - b)}; }
+    if (r < 0.6) { const a = ri(2, 4), b = ri(2, 4); return {m:`(x^{-${a}})^${b}`, v:"simp", a:pw(-a * b)}; }
+    if (r < 0.8) { const b = pick([2, 3, 4, 5, 10]), e = b === 2 ? ri(1, 5) : b === 10 ? ri(1, 4) : ri(1, 3); return {m:`${b}^{-${e}} =`, v:"eval", a:`{1/${b ** e}}`}; }
+    if (r < 0.9) { const b = ri(2, 99); return {m:`${b}^0 =`, v:"eval", a:"1"}; }
+    const a = ri(2, 5), b = ri(2, 5); return {m:`${a}^${b} * ${a}^{-${b}} =`, v:"eval", a:"1"}; },
+  sciStd: (mI, md, e) => { const k = e - md; if (k >= 0) return Number(String(mI) + "0".repeat(k)).toLocaleString("en-US"); return dstr(mI, -k); },
+  sciConv: () => { const md = ri(0, 2), mI = md === 0 ? ri(1, 9) : md === 1 ? ri(11, 99) : ri(101, 999); if (mI % 10 === 0 && md) return Q.sciConv(); const e = rnz(-6, 8); const sci = `${dstr(mI, md)} × 10${exM(e)}`, std = Q.sciStd(mI, md, e);
+    return rnd() < 0.55 ? {m:`${std} =`, v:"sci", a:sci} : {m:`${sci} =`, v:"sci", a:std}; },
+  sciOps: () => { const p = ri(-5, 9), q = ri(-5, 9);
+    if (rnd() < 0.55) { const a = ri(11, 95), b = ri(2, 9); if (a % 10 === 0) return Q.sciOps(); const prod = a * b; const [mI, md, e] = prod >= 100 ? [prod, 2, p + q + 1] : [prod, 1, p + q]; return {m:`(${dstr(a, 1)} × 10${exM(p)})(${b} × 10${exM(q)}) =`, v:"sci", a:`${dstr(mI, md)} × 10${exM(e)}`}; }
+    const bI = pick([12, 15, 20, 25, 30, 40, 16, 21]), rr = ri(1, Math.floor(99 / bI)); return {m:`(${dstr(rr * bI, 1)} × 10${exM(p)}) ÷ (${dstr(bI, 1)} × 10${exM(q)}) =`, v:"sci", a:`${rr} × 10${exM(p - q)}`}; },
+  roots: () => { const r = rnd(); if (r < 0.45) { const n = ri(1, 15); return {m:`sqrt{${n * n}} =`, v:"eval", a:`${n}`}; } if (r < 0.7) { const n = ri(1, 6); return {m:`cbrt{${n ** 3}} =`, v:"eval", a:`${n}`}; }
+    if (r < 0.8) { const n = ri(2, 5); return {m:`cbrt{-${n ** 3}} =`, v:"eval", a:`-${n}`}; } if (r < 0.9) { const n = ri(2, 12); return {m:`-sqrt{${n * n}} =`, v:"eval", a:`-${n}`}; }
+    let a, b; do { a = ri(1, 9); b = ri(2, 10); } while (gcd(a, b) !== 1); return {m:`sqrt{{${a * a}/${b * b}}} =`, v:"eval", a:`{${a}/${b}}`}; },
+  multiStep: () => { const x = rnz(-9, 10), r = rnd();
+    if (r < 0.45) { let a, c; do { a = rnz(-9, 9); c = rnz(-9, 9); } while (a === c); const b = rnz(-15, 15), d = a * x + b - c * x; return {m:`${poly([a, b])} = ${poly([c, d])}`, v:"solve", a:`x = ${sgn(x)}`}; }
+    if (r < 0.8) { const a = ri(2, 6), b = rnz(-8, 8); let c; do { c = rnz(-6, 9); } while (c === a); const d = a * (x + b) - c * x; return {m:`${a}(${poly([1, b])}) = ${poly([c, d])}`, v:"solve", a:`x = ${sgn(x)}`}; }
+    const a = ri(2, 5), b = rnz(-6, 6), c = ri(2, 5), e = rnz(-5, 5); if (a === c) return Q.multiStep(); const d = (a * (x + b) - c * x - e) ; if (d % c) return Q.multiStep(); return {m:`${a}(${poly([1, b])}) = ${c}(${poly([1, d / c])}) ${e < 0 ? "-" : "+"} ${Math.abs(e)}`, v:"solve", a:`x = ${sgn(x)}`}; },
+  slope: () => { let x1, x2; do { x1 = ri(-9, 9); x2 = ri(-9, 9); } while (x1 === x2); const y1 = ri(-9, 9), y2 = rnd() < 0.1 ? y1 : ri(-9, 9); return {m:`${pt(x1, y1)} and ${pt(x2, y2)}`, v:"slope", lab:"m =", a:fr(y2 - y1, x2 - x1)}; },
+  line2: () => { const m = rnz(-5, 5), b = ri(-9, 9); let x1, x2; do { x1 = ri(-5, 5); x2 = ri(-5, 5); } while (x1 === x2); return {m:`${pt(x1, m * x1 + b)} and ${pt(x2, m * x2 + b)}`, v:"line2", a:`y = ${poly([m, b])}`}; },
+  sysSlope: () => { const x0 = ri(-6, 8), y0 = ri(-6, 9); let m1, m2; do { m1 = rnz(-5, 5); m2 = rnz(-5, 5); } while (m1 === m2); return {lines:[`y = ${poly([m1, y0 - m1 * x0])}`, `y = ${poly([m2, y0 - m2 * x0])}`], v:"system", a:pt(x0, y0)}; },
+  sysStd: () => { const x0 = ri(-6, 8), y0 = ri(-6, 9); let a, b, c, d; do { a = rnz(-5, 5); b = rnz(-5, 5); c = rnz(-5, 5); d = rnz(-5, 5); } while (a * d - b * c === 0 || gcd(gcd(a, b), 1) !== 1); return {lines:[`${lin2(a, b)} = ${sgn(a * x0 + b * y0)}`, `${lin2(c, d)} = ${sgn(c * x0 + d * y0)}`], v:"system", a:pt(x0, y0)}; },
+  pyth: (round) => { if (!round) { const [p, q, h] = pick(TRIPLES), sw = rnd() < 0.5, [v, w] = sw ? [p, q] : [q, p], u = rnd(); const L = u < 0.5 ? {v, h:w, c:"x"} : u < 0.75 ? {v:"x", h:w, c:h} : {v, h:"x", c:h}; const ans = u < 0.5 ? h : u < 0.75 ? v : w; return {m:`Find x.§pyth ${L.v} ${L.h} ${L.c} 0`, svg:triSVG(L), v:"pyth", a:`${ans}`}; }
+    const a = ri(2, 15), b = ri(2, 15); if (rnd() < 0.55) { const c = Math.sqrt(a * a + b * b); if (Number.isInteger(c)) return Q.pyth(1); return {m:`Find x.§pyth ${a} ${b} x 1`, svg:triSVG({v:a, h:b, c:"x"}), v:"pyth", a:c.toFixed(1)}; }
+    const c = Math.max(a, b) + ri(1, 8), l = Math.min(a, b), o = Math.sqrt(c * c - l * l); if (Number.isInteger(o)) return Q.pyth(1); return {m:`Find x.§pyth ${l} x ${c} 1`, svg:triSVG({v:l, h:"x", c}), v:"pyth", a:o.toFixed(1)}; },
+  volPi: () => { const u = pick(UNITS), r = ri(1, 9), h = ri(2, 12), k = rnd();
+    if (k < 0.4) return {m:`Cylinder · radius ${r} ${u} · height ${h} ${u} · Volume`, v:"vol", a:`${piStr(r * r * h, 1)} ${u}^3`};
+    if (k < 0.7) return {m:`Cone · radius ${r} ${u} · height ${h} ${u} · Volume`, v:"vol", a:`${piStr(r * r * h, 3)} ${u}^3`};
+    return {m:`Sphere · radius ${r} ${u} · Volume`, v:"vol", a:`${piStr(4 * r ** 3, 3)} ${u}^3`}; },
+  feval: (quad) => { const v = rnz(-6, 7), a = rnz(-6, 6), b = rnz(-9, 9), c = rnz(-9, 9); if (!quad || rnd() < 0.3) return {m:`f(x) = ${poly([a, b])}. Find f(${sgn(v)}).`, v:"feval", a:sgn(a * v + b)};
+    const A = pick([1, 1, 2, -1, 3]); return {m:`f(x) = ${poly([A, b, c])}. Find f(${sgn(v)}).`, v:"feval", a:sgn(A * v * v + b * v + c)}; },
+  /* grade 9 */
+  multiStep9: () => { const x = rnz(-8, 10), r = rnd();
+    if (r < 0.35) { const a = ri(2, 5), b = rnz(-6, 6), c = ri(2, 5), d = rnz(-6, 6), e = a * (x + b) - c * (x + d); if (a === c) return Q.multiStep9(); return {m:`${a}(${poly([1, b])}) = ${c}(${poly([1, d])}) ${e < 0 ? "-" : "+"} ${Math.abs(e)}`.replace(/ \+ 0$/, ""), v:"solve", a:`x = ${sgn(x)}`}; }
+    if (r < 0.65) { const n = ri(2, 5), d = ri(2, 6), b = rnz(-9, 9); if (gcd(n, d) !== 1) return Q.multiStep9(); const xx = d * rnz(-5, 6); return {m:`{${n}x/${d}} ${b < 0 ? "-" : "+"} ${Math.abs(b)} = ${sgn(n * xx / d + b)}`, v:"solve", a:`x = ${sgn(xx)}`}; }
+    return Q.multiStep(); },
+  ineq2: () => { const x = rnz(-8, 9), o = pick(["<", ">", "≤", "≥"]), flip = {"<":">", ">":"<", "≤":"≥", "≥":"≤"}, r = rnd();
+    if (r < 0.4) { let a, c; do { a = rnz(-7, 7); c = rnz(-7, 7); } while (a === c); const b = rnz(-12, 12), d = (a - c) * x + b; return {m:`${poly([a, b])} ${o} ${poly([c, d])}`, v:"ineq", a:`x ${a - c > 0 ? o : flip[o]} ${sgn(x)}`}; }
+    if (r < 0.7) { const a = rnz(-5, 5), b = rnz(-6, 6); return {m:`${sgn(a)}(${poly([1, b])}) ${o} ${sgn(a * (x + b))}`, v:"ineq", a:`x ${a > 0 ? o : flip[o]} ${sgn(x)}`}; }
+    const a = ri(2, 6), b = ri(1, 20); return {m:`${b} - ${a}x ${o} ${sgn(b - a * x)}`, v:"ineq", a:`x ${flip[o]} ${sgn(x)}`}; },
+  rewrite: () => { const B = pick([1, 2, 3, 4, 5, -1, -2, -3]), A = rnz(-6, 6), b = ri(-6, 6), C = B * b; return {m:`${lin2(A, B)} = ${sgn(C)}`, v:"rewrite", a:`y = ${mxb(-A, B, b)}`}; },
+  monomial: () => { const r = rnd(), a = ri(2, 6), b = ri(2, 6), p = ri(1, 5), q = ri(1, 5), s = ri(1, 4), t = ri(1, 4); const mono = (c, e1, e2) => `${c === 1 ? "" : c === -1 ? "-" : c}${e1 ? (e1 === 1 ? "x" : `x^${e1}`) : ""}${e2 ? (e2 === 1 ? "y" : `y^${e2}`) : ""}`;
+    if (r < 0.4) return {m:`(${mono(a, p, s)})(${mono(b, q, t)})`, v:"simp", a:mono(a * b, p + q, s + t)};
+    if (r < 0.7) { const n = ri(2, 4), c = ri(1, 3); return {m:`(${mono(c, p, s)})^${n}`, v:"simp", a:mono(c ** n, p * n, s * n)}; }
+    const c = ri(2, 6), k = ri(2, 5), e1 = ri(2, 8), e2 = ri(1, e1 - 1), f1 = ri(2, 5), f2 = ri(1, f1 - 1); return {m:`{${mono(c * k, e1, f1)}/${mono(k, e2, f2)}}`, v:"simp", a:mono(c, e1 - e2, f1 - f2)}; },
+  polyAdd: () => { const A = [rnz(-6, 6), rnz(-9, 9), rnz(-9, 9)], B = [rnz(-6, 6), rnz(-9, 9), rnz(-9, 9)], minus = rnd() < 0.5; const S = A.map((v, i) => minus ? v - B[i] : v + B[i]); return {m:`(${poly(A)}) ${minus ? "-" : "+"} (${poly(B)})`, v:"simp", a:poly(S)}; },
+  polyMul: () => { const r = rnd();
+    if (r < 0.35) { const a = rnz(-9, 9), b = rnz(-9, 9); return {m:`(${poly([1, a])})(${poly([1, b])})`, v:"expand", a:poly([1, a + b, a * b])}; }
+    if (r < 0.65) { const a = ri(2, 5), b = rnz(-7, 7), c = ri(1, 4), d = rnz(-7, 7); return {m:`(${poly([a, b])})(${poly([c, d])})`, v:"expand", a:poly([a * c, a * d + b * c, b * d])}; }
+    if (r < 0.8) { const a = rnz(-6, 6); return {m:`(${poly([1, a])})^2`, v:"expand", a:poly([1, 2 * a, a * a])}; }
+    const k = rnz(-5, 5), b = rnz(-6, 6), c = rnz(-9, 9); return {m:`${sgn(k)}x(${poly([1, b, c])})`, v:"expand", a:poly([k, k * b, k * c, 0])}; },
+  factor1: () => { const r = rnd(); if (r < 0.3) { const g = ri(2, 6); let a, b; do { a = ri(1, 7); b = rnz(-9, 9); } while (gcd(a, b) !== 1); return {m:poly([g * a, g * b, 0]), v:"factor", a:`${g}x(${poly([a, b])})`}; }
+    const p = rnz(-9, 9), q = rnz(-9, 9); if (p + q === 0) return Q.factor1(); const [s, t] = [Math.min(p, q), Math.max(p, q)]; return {m:poly([1, p + q, p * q]), v:"factor", a:p === q ? `(${poly([1, p])})^2` : `(${poly([1, t])})(${poly([1, s])})`}; },
+  factor2: () => { if (rnd() < 0.35) { let a, q; do { a = ri(1, 6); q = ri(1, 11); } while (gcd(a, q) !== 1); return {m:poly([a * a, 0, -q * q]), v:"factor", a:`(${poly([a, -q])})(${poly([a, q])})`}; }
+    let a, b, p, q; do { a = ri(1, 4); b = ri(2, 5); p = rnz(-7, 7); q = rnz(-7, 7); } while (gcd(a, p) !== 1 || gcd(b, q) !== 1 || a * q + b * p === 0); return {m:poly([a * b, a * q + b * p, p * q]), v:"factor", a:`(${poly([a, p])})(${poly([b, q])})`}; },
+  quadSolve: (hard) => { const r = rnd();
+    if (hard && r < 0.45) { let a, p, q; do { a = ri(2, 4); p = rnz(-7, 7); q = rnz(-7, 7); } while (gcd(a, p) !== 1); const roots = [[-p, a], [-q, 1]]; return {m:`${poly([a, a * q + p, p * q])} = 0`, v:"solve", a:roots.map(([n, d]) => `x = ${fr(n, d)}`).join(", ")}; }
+    if (hard && r < 0.7) { const n = ri(2, 12); return rnd() < 0.5 ? {m:`x^2 = ${n * n}`, v:"solve", a:`x = ${n}, x = -${n}`} : {m:`x^2 - ${n * n} = 0`, v:"solve", a:`x = ${n}, x = -${n}`}; }
+    if (hard) { const b = rnz(-9, 9); return {m:`${poly([1, b, 0])} = 0`, v:"solve", a:`x = 0, x = ${sgn(-b)}`}; }
+    const p = rnz(-9, 9); let q; do { q = rnz(-9, 9); } while (q === p); return {m:`${poly([1, -(p + q), p * q])} = 0`, v:"solve", a:`x = ${sgn(Math.min(p, q))}, x = ${sgn(Math.max(p, q))}`}; },
+  radical: () => { const k = ri(2, 9), m = pick([2, 3, 5, 6, 7, 10, 11, 13, 14, 15]); if (rnd() < 0.8) return {m:`sqrt{${k * k * m}} =`, v:"rad", a:radStr(k, m)}; const a = pick([2, 3, 5]), b = a * ri(2, 6) ** 2; const [kk, mm] = sqfree(a * b); return {m:`sqrt{${a}} * sqrt{${b}} =`, v:"rad", a:radStr(kk, mm)}; },
+  /* grade 10 */
+  angle: () => { const r = rnd();
+    if (r < 0.2) { const a = ri(5, 85); return {m:`Complement of ${a}° =`, v:"angle", a:`${90 - a}°`}; }
+    if (r < 0.4) { const a = ri(5, 175); return {m:`Supplement of ${a}° =`, v:"angle", a:`${180 - a}°`}; }
+    if (r < 0.65) { const a = ri(20, 100), b = ri(10, 160 - a); return {m:`Triangle angles ${a}°, ${b}°, and x°. x =`, v:"angle", a:`${180 - a - b}°`}; }
+    if (r < 0.8) { const a = ri(10, 170); return {m:`Vertical angle to ${a}° =`, v:"angle", a:`${a}°`}; }
+    const a = 2 * ri(10, 80); return {m:`Isosceles triangle, vertex angle ${a}°. Each base angle =`, v:"angle", a:`${(180 - a) / 2}°`}; },
+  polyAng: () => { const n = pick([3, 4, 5, 6, 8, 9, 10, 12]), r = rnd(), nm = PNAMES[n];
+    if (r < 0.35) return {m:`Interior angle sum of a ${nm} =`, v:"polyang", a:`${(n - 2) * 180}°`};
+    if (r < 0.7) return {m:`Each interior angle of a regular ${nm} =`, v:"polyang", a:`${(n - 2) * 180 / n}°`};
+    return {m:`Each exterior angle of a regular ${nm} =`, v:"polyang", a:`${360 / n}°`}; },
+  circPi: () => { const u = pick(UNITS), r = ri(2, 12), k = rnd();
+    if (k < 0.2) return {m:`Radius ${r} ${u} · Circumference =`, v:"circpi", a:`${piStr(2 * r, 1)} ${u}`};
+    if (k < 0.4) return {m:`Radius ${r} ${u} · Area =`, v:"circpi", a:`${piStr(r * r, 1)} ${u}^2`};
+    if (k < 0.55) { const d = 2 * ri(2, 10); return {m:`Diameter ${d} ${u} · Area =`, v:"circpi", a:`${piStr(d * d / 4, 1)} ${u}^2`}; }
+    const th = pick([30, 45, 60, 90, 120, 135, 150, 180, 240, 270]); return rnd() < 0.5 ? {m:`Radius ${r} ${u} · central angle ${th}° · Arc length =`, v:"circpi", a:`${piStr(2 * r * th, 360)} ${u}`} : {m:`Radius ${r} ${u} · central angle ${th}° · Sector area =`, v:"circpi", a:`${piStr(r * r * th, 360)} ${u}^2`}; },
+  special: () => { const s = ri(2, 12), r = rnd(), T45 = "45°–45°–90° triangle", T30 = "30°–60°–90° triangle";
+    const opts = [[T45, "leg", `${s}`, "hypotenuse", radStr(s, 2)], [T45, "hypotenuse", radStr(s, 2), "leg", `${s}`], [T45, "hypotenuse", `${2 * s}`, "leg", radStr(s, 2)],
+      [T30, "short leg", `${s}`, "hypotenuse", `${2 * s}`], [T30, "short leg", `${s}`, "long leg", radStr(s, 3)], [T30, "hypotenuse", `${2 * s}`, "short leg", `${s}`],
+      [T30, "hypotenuse", `${2 * s}`, "long leg", radStr(s, 3)], [T30, "long leg", radStr(s, 3), "short leg", `${s}`], [T30, "long leg", radStr(s, 3), "hypotenuse", `${2 * s}`]];
+    const [t, g, gv, f, fv] = pick(opts); return {m:`${t} · ${g} = ${gv} · ${f} =`, v:"special", a:fv}; },
+  trig3: () => { const [p, q, h] = pick(TRIPLES.slice(0, 9)), [o, a] = rnd() < 0.5 ? [p, q] : [q, p]; return {m:`Find sin A, cos A, and tan A.§trig3 ${o} ${a} ${h}`, svg:triSVG({v:o, h:a, c:h, ang:"A"}), v:"trig3", a:`${fr(o, h)}, ${fr(a, h)}, ${fr(o, a)}`}; },
+  trigX: () => { const th = ri(18, 72), D = Math.PI / 180, k = rnd();
+    if (k < 0.22) { const c = ri(6, 30), v = c * Math.sin(th * D); return {m:`Find x to the nearest tenth.§trigx ${th} hyp ${c} opp`, svg:triSVG({v:"x", c, ang:`${th}°`}), v:"trigx", a:v.toFixed(1)}; }
+    if (k < 0.4) { const c = ri(6, 30), v = c * Math.cos(th * D); return {m:`Find x to the nearest tenth.§trigx ${th} hyp ${c} adj`, svg:triSVG({h:"x", c, ang:`${th}°`}), v:"trigx", a:v.toFixed(1)}; }
+    if (k < 0.58) { const b = ri(5, 25), v = b * Math.tan(th * D); return {m:`Find x to the nearest tenth.§trigx ${th} adj ${b} opp`, svg:triSVG({v:"x", h:b, ang:`${th}°`}), v:"trigx", a:v.toFixed(1)}; }
+    if (k < 0.75) { const o = ri(5, 25), v = o / Math.sin(th * D); return {m:`Find x to the nearest tenth.§trigx ${th} opp ${o} hyp`, svg:triSVG({v:o, c:"x", ang:`${th}°`}), v:"trigx", a:v.toFixed(1)}; }
+    const o = ri(3, 20), a = ri(3, 20), v = Math.atan(o / a) / D; return {m:`Find x° to the nearest tenth.§trigang ${o} ${a}`, svg:triSVG({v:o, h:a, ang:"x°"}), v:"trigx", a:`${v.toFixed(1)}°`}; },
+  dist: () => { const x1 = ri(-8, 8), y1 = ri(-8, 8); let dx, dy; if (rnd() < 0.6) { const [p, q] = pick(TRIPLES.slice(0, 6)); [dx, dy] = rnd() < 0.5 ? [p, q] : [q, p]; } else { dx = ri(1, 7); dy = ri(1, 7); } dx *= pick([1, -1]); dy *= pick([1, -1]); const [k, m] = sqfree(dx * dx + dy * dy); return {m:`${pt(x1, y1)} and ${pt(x1 + dx, y1 + dy)}`, v:"dist", lab:"d =", a:radStr(k, m)}; },
+  mid: () => { const x1 = ri(-9, 9), y1 = ri(-9, 9), x2 = ri(-9, 9), y2 = ri(-9, 9); const h = (s) => dstr(s * 5, 1); return {m:`${pt(x1, y1)} and ${pt(x2, y2)}`, v:"mid", lab:"M =", a:`(${h(x1 + x2)}, ${h(y1 + y2)})`}; },
+  similar: () => { const a = ri(2, 12), k = pick([[3, 2], [2, 1], [5, 2], [4, 3], [3, 1], [1, 2], [2, 3]]), b = ri(2, 12), c = ri(3, 14); const [n, d] = k; if ((a * n) % d || (b * n) % d || (c * n) % d) return Q.similar(); const D = a * n / d, E = b * n / d, F = c * n / d, r = rnd();
+    if (r < 0.4) return {m:`△ABC ~ △DEF. AB = ${a}, BC = ${b}, DE = ${D}. EF =`, v:"similar", a:`${E}`};
+    if (r < 0.7) return {m:`△ABC ~ △DEF. AB = ${a}, DE = ${D}, DF = ${F}. AC =`, v:"similar", a:`${c}`};
+    return {m:`△ABC ~ △DEF. BC = ${b}, EF = ${E}, AB = ${a}. DE =`, v:"similar", a:`${D}`}; },
+  vol: (sa) => { const u = pick(UNITS), r = ri(1, 9), h = ri(2, 12), k = rnd();
+    if (!sa) { if (k < 0.2) { const l = ri(2, 12), w = ri(2, 12); return {m:`Rectangular prism · ${l} by ${w} by ${h} ${u} · Volume`, v:"vol", a:`${l * w * h} ${u}^3`}; }
+      if (k < 0.45) return Q.volPi(); if (k < 0.65) { const s = ri(2, 12), hh = 3 * ri(1, 5); return {m:`Square pyramid · base side ${s} ${u} · height ${hh} ${u} · Volume`, v:"vol", a:`${s * s * hh / 3} ${u}^3`}; } return Q.volPi(); }
+    if (k < 0.35) { const l = ri(2, 12), w = ri(2, 12); return {m:`Rectangular prism · ${l} by ${w} by ${h} ${u} · Surface area`, v:"vol", a:`${2 * (l * w + l * h + w * h)} ${u}^2`}; }
+    if (k < 0.65) return {m:`Cylinder · radius ${r} ${u} · height ${h} ${u} · Surface area`, v:"vol", a:`${piStr(2 * r * (r + h), 1)} ${u}^2`};
+    if (k < 0.85) return {m:`Sphere · radius ${r} ${u} · Surface area`, v:"vol", a:`${piStr(4 * r * r, 1)} ${u}^2`};
+    const s = ri(2, 10); return {m:`Cube · side ${s} ${u} · Surface area`, v:"vol", a:`${6 * s * s} ${u}^2`}; },
+  parPerp: () => { const n = rnz(-6, 6), d = pick([1, 1, 2, 3, 4, 5]), b = ri(-9, 9), per = rnd() < 0.55; if (gcd(n, d) !== 1) return Q.parPerp(); return {m:`Slope of a line ${per ? "perpendicular" : "parallel"} to y = ${mxb(n, d, b)}`, v:"parperp", lab:"m =", a:per ? fr(-d, n) : fr(n, d)}; },
+  transf: () => { const x = rnz(-9, 9), y = rnz(-9, 9), r = rnd(), P = pt(x, y);
+    if (r < 0.15) return {m:`${P} reflected over the x‑axis →`, v:"transf", a:pt(x, -y)};
+    if (r < 0.3) return {m:`${P} reflected over the y‑axis →`, v:"transf", a:pt(-x, y)};
+    if (r < 0.4) return {m:`${P} reflected over the line y = x →`, v:"transf", a:pt(y, x)};
+    if (r < 0.55) { const a = rnz(-6, 6), b = rnz(-6, 6); return {m:`${P} translated by ${pt(a, b)} →`, v:"transf", a:pt(x + a, y + b)}; }
+    if (r < 0.7) return {m:`${P} rotated 90° counterclockwise about the origin →`, v:"transf", a:pt(-y, x)};
+    if (r < 0.8) return {m:`${P} rotated 180° about the origin →`, v:"transf", a:pt(-x, -y)};
+    if (r < 0.88) return {m:`${P} rotated 270° counterclockwise about the origin →`, v:"transf", a:pt(y, -x)};
+    const k = ri(2, 4); return {m:`${P} dilated by a scale factor of ${k} →`, v:"transf", a:pt(k * x, k * y)}; },
+  /* grade 11 */
+  quadReal: () => { const a = pick([1, 1, 2, 3]), b = rnz(-9, 9), c = rnz(-9, 9), D = b * b - 4 * a * c; if (D <= 0) return Q.quadReal(); const [k, m] = sqfree(D); if (m === 1) return Q.quadReal(); const g = gcd(gcd(b, k), 2 * a), p = -b / g, kk = k / g, den = 2 * a / g;
+    const num = `${sgn(p)} ± ${radStr(kk, m)}`; return {m:`${poly([a, b, c])} = 0`, v:"solve", a:den === 1 ? `x = ${num}` : `x = {${num}/${den}}`}; },
+  quadCx: () => { const p = ri(-5, 5), q = ri(1, 6); const num = p === 0 ? `± ${q === 1 ? "" : q}i` : `${sgn(p)} ± ${q === 1 ? "" : q}i`; return {m:`${poly([1, -2 * p, p * p + q * q])} = 0`, v:"solveC", a:`x = ${num}`}; },
+  cxOps: () => { const a = rnz(-9, 9), b = rnz(-9, 9), c = rnz(-9, 9), d = rnz(-9, 9), r = rnd();
+    if (r < 0.25) return {m:`(${cx(a, b)}) + (${cx(c, d)}) =`, v:"evalC", a:cx(a + c, b + d)};
+    if (r < 0.45) return {m:`(${cx(a, b)}) - (${cx(c, d)}) =`, v:"evalC", a:cx(a - c, b - d)};
+    if (r < 0.7) { const [A, B, C, D] = [rnz(-6, 6), rnz(-6, 6), rnz(-6, 6), rnz(-6, 6)]; return {m:`(${cx(A, B)})(${cx(C, D)}) =`, v:"evalC", a:cx(A * C - B * D, A * D + B * C)}; }
+    if (r < 0.85) { const n = ri(5, 60); return {m:`i^${n} =`, v:"evalC", a:["1", "i", "-1", "-i"][n % 4]}; }
+    const [e, f, C, D] = [rnz(-5, 5), rnz(-5, 5), rnz(-4, 4), rnz(-4, 4)]; return {m:`(${cx(e * C - f * D, e * D + f * C)}) ÷ (${cx(C, D)}) =`, v:"evalC", a:cx(e, f)}; },
+  radExp: () => { const r = rnd(); if (r < 0.6) { const base = ri(2, 5), q = pick([2, 3]), p = pick([1, 2, 3, -1, -2]); if (gcd(Math.abs(p), q) !== 1) return Q.radExp(); const B = base ** q; return {m:`${B}^{${p < 0 ? "-" : ""}${Math.abs(p)}/${q}} =`, v:"eval", a:p > 0 ? `${base ** p}` : `{1/${base ** -p}}`}; }
+    if (r < 0.8) { const k = ri(2, 4), m = pick([2, 3, 4, 5, 6, 7, 9]); return {m:`cbrt{${k ** 3 * m}} =`, v:"rad", a:`${k}cbrt{${m}}`}; } return Q.radical(); },
+  fops: () => { const a = rnz(-5, 5), b = rnz(-9, 9), c = rnz(-9, 9), v = rnz(-4, 5); const f = (t) => a * t + b, g = (t) => t * t + c; const F = `f(x) = ${poly([a, b])}`, G = `g(x) = ${poly([1, 0, c])}`, r = rnd();
+    let req, ans; if (r < 0.3) { req = `f(g(${sgn(v)}))`; ans = f(g(v)); } else if (r < 0.55) { req = `g(f(${sgn(v)}))`; ans = g(f(v)); } else if (r < 0.7) { req = `(f + g)(${sgn(v)})`; ans = f(v) + g(v); } else if (r < 0.85) { req = `(f - g)(${sgn(v)})`; ans = f(v) - g(v); } else { req = `(f * g)(${sgn(v)})`; ans = f(v) * g(v); }
+    return {lines:[`${F}, ${G}.`, `Find ${req}.`], v:"fops", a:sgn(ans)}; },
+  inverse: () => { const r = rnd(), a = ri(2, 9), b = rnz(-12, 12);
+    if (r < 0.5) return {m:`f(x) = ${poly([a, b])}`, v:"inv", a:`f^{-1}(x) = {${poly([1, -b])}/${a}}`};
+    if (r < 0.75) return {m:`f(x) = {x/${a}} ${b < 0 ? "-" : "+"} ${Math.abs(b)}`, v:"inv", a:`f^{-1}(x) = ${poly([a, -a * b])}`};
+    return {m:`f(x) = x^3 ${b < 0 ? "-" : "+"} ${Math.abs(b)}`, v:"inv", a:`f^{-1}(x) = cbrt{${poly([1, -b])}}`}; },
+  logEval: () => { const r = rnd(), b = pick([2, 3, 4, 5, 2, 3]), k = b === 2 ? ri(1, 7) : ri(1, 4);
+    if (r < 0.35) return {m:`log_${b} ${b ** k} =`, v:"eval", a:`${k}`};
+    if (r < 0.55) return {m:`log_${b} {1/${b ** k}} =`, v:"eval", a:`-${k}`};
+    if (r < 0.7) { const e = ri(1, 6); return {m:`log ${10 ** e} =`.replace(/(\d)(?=(\d{3})+ =)/g, "$1,"), v:"eval", a:`${e}`}; }
+    if (r < 0.8) return {m:`log_${b} 1 =`, v:"eval", a:"0"};
+    if (r < 0.9) { const e = ri(2, 9); return {m:`ln e^${e} =`, v:"eval", a:`${e}`}; }
+    const [B, A, ans] = pick([[4, 2, "{1/2}"], [8, 2, "{1/3}"], [9, 3, "{1/2}"], [27, 3, "{1/3}"], [16, 2, "{1/4}"], [25, 5, "{1/2}"], [8, 4, "{2/3}"]]); return {m:`log_${B} ${A} =`, v:"eval", a:ans}; },
+  expEq: () => { const r = rnd(), b = pick([2, 3, 5, 2]), k = ri(2, b === 2 ? 7 : 4);
+    if (r < 0.25) return {m:`${b}^x = ${b ** k}`, v:"solve", a:`x = ${k}`};
+    if (r < 0.45) { const c = rnz(-3, 3); return {m:`${b}^{x ${c < 0 ? "-" : "+"} ${Math.abs(c)}} = ${b ** k}`, v:"solve", a:`x = ${sgn(k - c)}`}; }
+    if (r < 0.6) { const [B, A, ans] = pick([[4, 8, "{3/2}"], [9, 27, "{3/2}"], [8, 4, "{2/3}"], [27, 9, "{2/3}"], [4, 32, "{5/2}"], [25, 125, "{3/2}"]]); return {m:`${B}^x = ${A}`, v:"solve", a:`x = ${ans}`}; }
+    if (r < 0.75) { const a = ri(2, 5); return {m:`${a} * ${b}^x = ${a * b ** k}`, v:"solve", a:`x = ${k}`}; }
+    if (r < 0.9) { const c = rnz(-9, 9), kk = ri(1, 5), bb = pick([2, 3]); if (bb ** kk - c <= 0) return Q.expEq(); return {m:`log_${bb} (${poly([1, c])}) = ${kk}`, v:"solve", a:`x = ${bb ** kk - c}`}; }
+    const kk = ri(1, 4), bb = pick([2, 3, 5, 10]); return {m:bb === 10 ? `log x = ${kk}` : `log_${bb} x = ${kk}`, v:"solve", a:`x = ${(bb ** kk).toLocaleString("en-US")}`}; },
+  polyDiv: () => { const rr = rnz(-5, 5), A = [ri(1, 3), rnz(-6, 6), rnz(-9, 9)]; const P = [A[0], A[1] - rr * A[0], A[2] - rr * A[1], -rr * A[2]]; return {m:`(${poly(P)}) ÷ (${poly([1, -rr])})`, v:"simp", a:poly(A)}; },
+  ratExpr: () => { let a, b, c; do { a = rnz(-7, 7); b = rnz(-7, 7); c = rnz(-7, 7); } while (a === b || c === b || a === c); return {m:`{${poly([1, a + b, a * b])}/${poly([1, b + c, b * c])}}`, v:"simp", a:`{${poly([1, a])}/${poly([1, c])}}`}; },
+  seq: () => { if (rnd() < 0.55) { const a = ri(-10, 20), d = rnz(-7, 9), n = ri(10, 40); return {m:`Arithmetic: ${[0, 1, 2, 3].map(i => sgn(a + i * d)).join(", ")}, ... Find a_{${n}}.`, v:"seq", a:sgn(a + (n - 1) * d)}; }
+    const a = rnz(-5, 6), r = pick([2, 3, -2, 2, 3]), n = ri(5, r === 3 ? 7 : 9); return {m:`Geometric: ${[0, 1, 2, 3].map(i => sgn(a * r ** i)).join(", ")}, ... Find a_{${n}}.`, v:"seq", a:sgn(a * r ** (n - 1))}; },
+  radEq: () => { const r = rnd(), k = ri(2, 9);
+    if (r < 0.45) { const a = ri(1, 4), b = rnz(-9, 9); if ((k * k - b) % a) return Q.radEq(); return {m:`sqrt{${poly([a, b])}} = ${k}`, v:"solve", a:`x = ${sgn((k * k - b) / a)}`}; }
+    if (r < 0.75) { const c = ri(1, 9); return {m:`sqrt{x} + ${c} = ${k + c}`, v:"solve", a:`x = ${k * k}`}; }
+    const a = ri(2, 5), c = ri(1, 9); return {m:`${a}sqrt{x} - ${c} = ${a * k - c}`, v:"solve", a:`x = ${k * k}`}; },
+  cubes: () => { const a = pick([1, 1, 1, 2, 3]), k = ri(1, 5), plus = rnd() < 0.5; if (gcd(a, k) !== 1) return Q.cubes(); return {m:poly([a ** 3, 0, 0, plus ? k ** 3 : -(k ** 3)]), v:"factor", a:`(${poly([a, plus ? k : -k])})(${poly([a * a, plus ? -a * k : a * k, k * k])})`}; },
+  /* grade 12 */
+  degRad: () => { if (rnd() < 0.5) { const d = pick([30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360, 15, 75, 20, 72]); return {m:`${d}° =`, v:"degrad", a:piStr(d, 180)}; }
+    const [n, d] = pick([[1,6],[1,4],[1,3],[1,2],[2,3],[3,4],[5,6],[7,6],[5,4],[4,3],[3,2],[5,3],[7,4],[11,6],[2,1],[1,12],[5,12],[1,9]]); return {m:`${piStr(n, d)} =`, v:"degrad", a:`${n * 180 / d}°`}; },
+  unitC: (deg) => { const angs = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330]; const t = pick(angs), f = pick(["sin", "cos", "tan"]);
+    const ref = {0:["0","1","0"], 30:["{1/2}","{sqrt{3}/2}","{sqrt{3}/3}"], 45:["{sqrt{2}/2}","{sqrt{2}/2}","1"], 60:["{sqrt{3}/2}","{1/2}","sqrt{3}"], 90:["1","0","undefined"]};
+    const q = Math.floor(t / 90) % 4, rem = t % 90; let base, sS, cS; if (rem === 0) { const m = {0:[0, 1], 1:[1, 0], 2:[0, -1], 3:[-1, 0]}[t / 90]; const [s, c] = m; const val = f === "sin" ? s : f === "cos" ? c : (c === 0 ? "undefined" : s / c); return {m:`${f}(${deg ? t + "°" : piStr(t, 180)}) =`, v:"eval", a:`${val}`.replace("-0", "0")}; }
+    const rr = [rem, 90 - rem, rem, 90 - rem][q]; const [s0, c0, t0] = ref[rr]; sS = q < 2 ? 1 : -1; cS = (q === 0 || q === 3) ? 1 : -1; const sign = f === "sin" ? sS : f === "cos" ? cS : sS * cS; const val = f === "sin" ? s0 : f === "cos" ? c0 : t0;
+    return {m:`${f}(${deg ? t + "°" : piStr(t, 180)}) =`, v:"eval", a:(sign < 0 ? "-" : "") + val}; },
+  invTrig: () => { const opts = [["sin", "{1/2}", 1, 6], ["sin", "-{1/2}", -1, 6], ["sin", "{sqrt{2}/2}", 1, 4], ["sin", "{sqrt{3}/2}", 1, 3], ["sin", "-{sqrt{3}/2}", -1, 3], ["sin", "1", 1, 2], ["sin", "-1", -1, 2], ["sin", "0", 0, 1],
+      ["cos", "{1/2}", 1, 3], ["cos", "-{1/2}", 2, 3], ["cos", "{sqrt{2}/2}", 1, 4], ["cos", "-{sqrt{2}/2}", 3, 4], ["cos", "{sqrt{3}/2}", 1, 6], ["cos", "-{sqrt{3}/2}", 5, 6], ["cos", "0", 1, 2], ["cos", "-1", 1, 1], ["cos", "1", 0, 1],
+      ["tan", "1", 1, 4], ["tan", "-1", -1, 4], ["tan", "sqrt{3}", 1, 3], ["tan", "-sqrt{3}", -1, 3], ["tan", "{sqrt{3}/3}", 1, 6], ["tan", "0", 0, 1]];
+    const [f, arg, n, d] = pick(opts); return {m:`${f}^{-1}(${arg}) =`, v:"eval", a:piStr(n, d)}; },
+  laws: () => { const D = Math.PI / 180, r = rnd();
+    if (r < 0.4) { const A = ri(25, 80), B = ri(25, 150 - A), a = ri(5, 30), b = a * Math.sin(B * D) / Math.sin(A * D); return {m:`A = ${A}°, B = ${B}°, a = ${a}. Find b.`, v:"laws", a:b.toFixed(1)}; }
+    if (r < 0.75) { const a = ri(4, 20), b = ri(4, 20), C = ri(20, 140), c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(C * D)); return {m:`a = ${a}, b = ${b}, C = ${C}°. Find c.`, v:"laws", a:c.toFixed(1)}; }
+    const a = ri(5, 15), b = ri(5, 15), c = ri(Math.abs(a - b) + 2, a + b - 2), C = Math.acos((a * a + b * b - c * c) / (2 * a * b)) / D; return {m:`a = ${a}, b = ${b}, c = ${c}. Find C.`, v:"laws", a:`${C.toFixed(1)}°`}; },
+  logEq12: () => { const r = rnd();
+    if (r < 0.45) { const [b, d, k, x0] = pick([[2, 2, 3, 4], [2, 4, 5, 8], [2, 6, 4, 8], [2, 12, 6, 16], [10, 3, 1, 5], [10, 15, 2, 20], [10, 21, 2, 25], [3, 8, 2, 9], [3, 6, 3, 9], [2, 7, 3, 8], [2, 15, 4, 16]]); return {m:`${b === 10 ? "log x + log (x - " + d + ")" : `log_${b} x + log_${b} (x - ${d})`} = ${k}`, v:"solve", a:`x = ${x0}`}; }
+    if (r < 0.7) { const b = pick([2, 3]), c = ri(2, 7), k = ri(1, 3); return {m:`log_${b} x - log_${b} ${c} = ${k}`, v:"solve", a:`x = ${c * b ** k}`}; }
+    const b = pick([2, 3]), a = ri(2, 4), c = rnz(-3, 3), x0 = ri(1, 3), e = a * x0 + c; if (e < 1) return Q.logEq12(); return {m:`${b}^{${poly([a, c])}} = ${b ** e}`, v:"solve", a:`x = ${x0}`}; },
+  compound: () => { const P = pick([500, 1000, 1500, 2000, 2500, 5000, 8000, 10000]), rate = pick([2, 3, 4, 5, 6, 8]), t = ri(2, 20), n = pick([1, 4, 12, 0]); const nm = {1:"yearly", 4:"quarterly", 12:"monthly", 0:"continuously"}[n];
+    const A = n ? P * (1 + rate / 100 / n) ** (n * t) : P * Math.exp(rate / 100 * t); return {m:`$${P.toLocaleString("en-US")} at ${rate}% compounded ${nm} for ${t} years`, v:"money", a:money(Math.round(A * 100))}; },
+  series: () => { const r = rnd();
+    if (r < 0.3) { const a = ri(-5, 15), d = rnz(-4, 8), n = ri(8, 40); return {m:`Sum of the first ${n} terms: ${[0, 1, 2].map(i => sgn(a + i * d)).join(", ")}, ...`, v:"series", a:sgn(n * (2 * a + (n - 1) * d) / 2)}; }
+    if (r < 0.55) { const a = ri(1, 6), q = pick([2, 3, -2]), n = ri(4, q === 3 ? 7 : 9); return {m:`Sum of the first ${n} terms: ${[0, 1, 2].map(i => sgn(a * q ** i)).join(", ")}, ...`, v:"series", a:sgn(a * (q ** n - 1) / (q - 1))}; }
+    if (r < 0.8) { const [n, d] = pick([[1, 2], [1, 3], [2, 3], [-1, 2], [1, 4], [3, 4]]); const a = d * d * ri(1, 4) * (d === 4 ? 1 : 1); const t = (i) => a * n ** i / d ** i; return {m:`${sgn(a)} ${[1, 2].map(i => (t(i) < 0 ? "- " : "+ ") + Math.abs(t(i))).join(" ")} + ... =`, v:"series", a:fr(a * d, d - n)}; }
+    const c = rnz(-4, 6), e = rnz(-5, 9), n = ri(4, 12); let s = 0; for (let k = 1; k <= n; k++) s += c * k + e; return {m:`Σ_{k=1}^{${n}} (${poly([c, e], "k")}) =`, v:"series", a:sgn(s)}; },
+  det: () => { if (rnd() < 0.6) { const M = [[rnz(-9, 9), ri(-9, 9)], [ri(-9, 9), rnz(-9, 9)]]; return {html:`det ${mxHTML(M)} =`, v:"det", a:sgn(M[0][0] * M[1][1] - M[0][1] * M[1][0])}; }
+    const M = times(3, () => times(3, () => ri(-4, 5))); const d = M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]); return {html:`det ${mxHTML(M)} =`, v:"det", a:sgn(d)}; },
+  matOps: () => { const r = rnd(), A = [[ri(-5, 6), ri(-5, 6)], [ri(-5, 6), ri(-5, 6)]], B = [[ri(-5, 6), ri(-5, 6)], [ri(-5, 6), ri(-5, 6)]]; const mul = (X, Y) => [[X[0][0] * Y[0][0] + X[0][1] * Y[1][0], X[0][0] * Y[0][1] + X[0][1] * Y[1][1]], [X[1][0] * Y[0][0] + X[1][1] * Y[1][0], X[1][0] * Y[0][1] + X[1][1] * Y[1][1]]];
+    if (r < 0.45) return {html:`${mxHTML(A)} × ${mxHTML(B)} =`, v:"mat", a:mxKey(mul(A, B))};
+    if (r < 0.7) { const k = rnz(-4, 4), m = rnz(-3, 3); return {html:`${R(sgn(k))}${mxHTML(A)} ${m < 0 ? "−" : "+"} ${Math.abs(m) === 1 ? "" : Math.abs(m)}${mxHTML(B)} =`, v:"mat", a:mxKey(A.map((row, i) => row.map((v, j) => k * v + m * B[i][j])))}; }
+    const opts = [[[2, 1], [1, 1]], [[3, 2], [1, 1]], [[5, 3], [3, 2]], [[2, 3], [1, 2]], [[4, 3], [1, 1]], [[1, 2], [0, 1]], [[3, 5], [1, 2]], [[2, 5], [1, 3]], [[4, 1], [3, 1]], [[1, -2], [-1, 3]]]; const M = pick(opts), d = M[0][0] * M[1][1] - M[0][1] * M[1][0];
+    return {html:`${mxHTML(M)}<span class="h">^(</span><sup>−1</sup><span class="h">)</span> =`, v:"mat", a:mxKey([[M[1][1] / d, -M[0][1] / d], [-M[1][0] / d, M[0][0] / d]])}; },
+  vec: () => { const u = [rnz(-8, 8), rnz(-8, 8)], v = [rnz(-8, 8), rnz(-8, 8)], r = rnd(), V = (p) => `⟨${sgn(p[0])}, ${sgn(p[1])}⟩`; const head = `u = ${V(u)}, v = ${V(v)}`;
+    if (r < 0.3) { const [k, m] = sqfree(u[0] ** 2 + u[1] ** 2); return {lines:[head, "Find |u|."], v:"vec", a:radStr(k, m)}; }
+    if (r < 0.55) return {lines:[head, "Find u · v."], v:"vec", a:sgn(u[0] * v[0] + u[1] * v[1])};
+    if (r < 0.75) return {lines:[head, "Find u + v."], v:"vec", a:V([u[0] + v[0], u[1] + v[1]])};
+    const a = ri(2, 4), b = ri(1, 3); return {lines:[head, `Find ${a}u - ${b === 1 ? "" : b}v.`], v:"vec", a:V([a * u[0] - b * v[0], a * u[1] - b * v[1]])}; },
+  limit: () => { const r = rnd();
+    if (r < 0.25) { const a = rnz(-4, 5), P = [rnz(-3, 3), rnz(-6, 6), rnz(-9, 9)]; return {m:`lim_{x→${sgn(a)}} (${poly(P)}) =`, v:"lim", a:sgn(P[0] * a * a + P[1] * a + P[2])}; }
+    if (r < 0.55) { const a = rnz(-6, 6); return {m:`lim_{x→${sgn(a)}} {${poly([1, 0, -a * a])}/${poly([1, -a])}} =`, v:"lim", a:sgn(2 * a)}; }
+    if (r < 0.75) { const a = rnz(-5, 5), b = rnz(-6, 6); if (a === b) return Q.limit(); return {m:`lim_{x→${sgn(a)}} {${poly([1, -(a + b), a * b])}/${poly([1, -a])}} =`, v:"lim", a:sgn(a - b)}; }
+    const p = rnz(-6, 6), q = ri(1, 5), deg = rnd() < 0.7; return deg ? {m:`lim_{x→∞} {${poly([p, rnz(-5, 5), ri(-9, 9)])}/${poly([q, ri(-5, 5), rnz(-9, 9)])}} =`, v:"lim", a:fr(p, q)} : {m:`lim_{x→∞} {${poly([p, ri(-9, 9)])}/${poly([q, ri(-5, 5), rnz(-9, 9)])}} =`, v:"lim", a:"0"}; },
+  deriv: () => { const deg = ri(2, 5), cs = times(deg + 1, (i) => i === 0 ? rnz(-6, 6) : (rnd() < 0.3 ? 0 : rnz(-9, 9))); const d = cs.slice(0, -1).map((c, i) => c * (deg - i)); return {m:`{d/dx}(${poly(cs)})`, v:"deriv", a:poly(d)}; },
+  zeros: () => { const rs = new Set(); while (rs.size < 3) rs.add(ri(-5, 5)); const [p, q, s] = [...rs].sort((a, b) => a - b); return {m:`${poly([1, -(p + q + s), p * q + p * s + q * s, -p * q * s])} = 0`, v:"solve", a:`x = ${sgn(p)}, x = ${sgn(q)}, x = ${sgn(s)}`}; },
+};
+
+/* ============ grade content ============ */
+const W = (text, a, v) => ({text, a, v});
+const S = (t, lay, f, n, o = {}) => ({t, lay, f, n, ...o});
+const GR = {
+  6: { title:"Grade 6 Math Practice", h1:"Grade 6<br>Math Practice", sub:"Ratios, Fractions, Decimals & Equations",
+    skills:["Multiplying and dividing fractions", "Decimal multiplication and division", "GCF, LCM and exponents", "Order of operations", "Ratios, rates and percents", "Expressions and one-step equations", "Area and perimeter", "Word problems"],
+    sections:[S("Multiplying fractions", "drill", Q.fracMul, 20, {cols:2, size:15, tip:"Multiply across, then simplify. Write answers greater than 1 as mixed numbers."}),
+      S("Dividing fractions", "drill", Q.fracDiv, 20, {cols:2, size:15, tip:"Keep, change, flip: multiply by the reciprocal of the second fraction. Simplify your answer."}),
+      S("Dividing fractions and mixed numbers", "drill", Q.fracDivMix, 20, {cols:2, size:15, tip:"Change mixed numbers to improper fractions first."}),
+      S("Multiplying decimals", "vert", Q.decMul, 20, {cols:4, size:19, tip:"Multiply as whole numbers, then count the decimal places in both factors."}),
+      S("Dividing decimals", "cells", Q.decDiv, 15, {cols:3, size:14, tip:"Move the decimal point in the divisor to make it a whole number. Move it the same number of places in the dividend."}),
+      S("GCF and LCM", "drill", Q.gcfLcm, 30, {cols:2, size:13, tip:"GCF = greatest common factor. LCM = least common multiple."}),
+      S("Exponents", "drill", Q.expo, 45, {cols:3, size:13}),
+      S("Order of operations · 1", "cells", Q.orderOps, 15, {cols:3, size:14, tip:"Parentheses, exponents, multiply and divide (left to right), add and subtract (left to right)."}),
+      S("Order of operations · 2", "cells", Q.orderOps, 15, {cols:3, size:14}),
+      S("Equivalent ratios", "drill", Q.ratio, 30, {cols:2, size:14, tip:"Fill in the box to make the ratios equivalent."}),
+      S("Unit rates", "drill", Q.unitRate, 20, {cols:1, size:13, tip:"Divide to find the amount for one unit."}),
+      S("Percent of a number · 1", "drill", Q.pct, 30, {cols:2, size:14, tip:"Change the percent to a decimal or fraction, then multiply."}),
+      S("Percent of a number · 2", "drill", Q.pct, 30, {cols:2, size:14}),
+      S("Evaluating expressions", "cells", Q.evalx, 15, {cols:3, size:13, tip:"Substitute the value for the variable, then simplify."}),
+      S("One-step equations · 1", "drill", Q.oneStep, 30, {cols:2, size:14, lab:"x =", tip:"Do the inverse operation to both sides."}),
+      S("One-step equations · 2", "drill", Q.oneStep, 30, {cols:2, size:14, lab:"x ="}),
+      S("Area and perimeter", "cells", () => Q.area(true), 9, {cols:3, size:11, tip:"Triangle: ½ × base × height. Trapezoid: ½ × (base 1 + base 2) × height."})],
+    words:[W("A recipe uses 3 cups of flour for every 2 cups of sugar. How many cups of flour are needed for 8 cups of sugar?", "12 cups", "12"),
+      W("A car travels 228 miles on 6 gallons of gas. How many miles per gallon is that?", "38 miles per gallon", "38"),
+      W("A jacket costs $64. It is on sale for 25% off. How much money do you save?", "$16", "16"),
+      W("Maya has 3/4 of a pound of trail mix. She fills bags that each hold 1/8 of a pound. How many bags can she fill?", "6 bags", "(3/4)/(1/8)"),
+      W("Pencils cost $0.35 each. How much do 12 pencils cost?", "$4.20", "0.35*12"),
+      W("A rectangular garden is 14 feet long and 9 feet wide. What is its area?", "126 ft^2", "14*9"),
+      W("There are 24 boys and 18 girls in a club. What is the ratio of boys to girls in simplest form?", "4 : 3", "str:4 : 3"),
+      W("Ella answered 45 out of 50 test questions correctly. What percent did she get right?", "90%", "45/50*100"),
+      W("A pack of 8 juice boxes costs $6.00. What is the cost per juice box?", "$0.75", "6/8"),
+      W("A rope is 7 1/2 feet long. It is cut into pieces that are each 3/4 of a foot long. How many pieces are there?", "10 pieces", "7.5/0.75"),
+      W("The temperature was 5°F in the morning and dropped 12 degrees by night. What was the temperature at night?", "-7°F", "5-12"),
+      W("A gym charges $15 to join plus $8 per class. What is the total cost for 7 classes?", "$71", "15+8*7")] },
+  7: { title:"Grade 7 Math Practice", h1:"Grade 7<br>Math Practice", sub:"Integers, Equations, Proportions & Percents",
+    skills:["Adding and subtracting integers", "Multiplying and dividing integers", "Rational number operations", "Two-step equations and inequalities", "Simplifying expressions", "Proportions and percents", "Circles", "Word problems"],
+    sections:[S("Adding integers", "drill", Q.intAdd, 45, {cols:3, size:13}),
+      S("Subtracting integers", "drill", Q.intSub, 45, {cols:3, size:13, tip:"Subtracting a number is the same as adding its opposite."}),
+      S("Multiplying and dividing integers · 1", "drill", Q.intMulDiv, 45, {cols:3, size:13, tip:"Same signs: positive answer. Different signs: negative answer."}),
+      S("Multiplying and dividing integers · 2", "drill", Q.intMulDiv, 45, {cols:3, size:13}),
+      S("Order of operations with integers", "cells", Q.intOrder, 15, {cols:3, size:14}),
+      S("Adding and subtracting fractions", "drill", Q.ratAdd, 20, {cols:2, size:15, tip:"Find a common denominator. Watch the signs! Write answers greater than 1 as mixed numbers."}),
+      S("Decimals with negative numbers", "drill", Q.decSigned, 30, {cols:2, size:13}),
+      S("Two-step equations · 1", "cells", Q.twoStep, 15, {cols:3, size:14, tip:"Undo addition or subtraction first, then multiplication or division."}),
+      S("Two-step equations · 2", "cells", Q.twoStep, 15, {cols:3, size:14}),
+      S("Two-step equations · 3", "cells", Q.twoStep, 15, {cols:3, size:14}),
+      S("Simplifying expressions", "cells", Q.simplify, 18, {cols:3, size:13, tip:"Use the distributive property, then combine like terms."}),
+      S("Solving proportions", "cells", Q.proportion, 15, {cols:3, size:14, tip:"Cross multiply, then solve."}),
+      S("Percent problems", "drill", Q.pctApp, 20, {cols:1, size:13, wide:true, tip:"Round money to the nearest cent."}),
+      S("Solving inequalities", "cells", Q.ineq1, 15, {cols:3, size:14, tip:"When you multiply or divide both sides by a negative number, flip the inequality sign."}),
+      S("Circumference and area", "drill", Q.circ314, 20, {cols:2, size:12, wide:true, tip:"Use 3.14 for π. C = 2πr and A = πr²."})],
+    words:[W("The temperature was -8°F at 6 a.m. By noon it had risen 15 degrees. What was the temperature at noon?", "7°F", "-8+15"),
+      W("A diver is at -45 feet. She rises 18 feet. What is her new position?", "-27 ft", "-45+18"),
+      W("An $85 pair of shoes is 20% off. What is the sale price?", "$68.00", "85*0.8"),
+      W("Dinner costs $42. You leave an 18% tip. How much is the tip?", "$7.56", "42*0.18"),
+      W("A map scale is 1 inch : 25 miles. Two towns are 3.5 inches apart on the map. How far apart are they in real life?", "87.5 miles", "3.5*25"),
+      W("Jon has $50 and spends $8 each week. After how many weeks will he have $10 left?", "5 weeks", "(50-10)/8"),
+      W("A phone plan costs $20 per month plus $0.10 per text. Last month's bill was $32. How many texts were sent?", "120 texts", "(32-20)/0.10"),
+      W("A circular pool has a radius of 6 meters. What is its area? Use 3.14 for π.", "113.04 m^2", "3.14*36"),
+      W("A town's population grew from 2,400 to 3,000. What was the percent increase?", "25%", "(3000-2400)/2400*100"),
+      W("Ava read 3/5 of a book on Saturday and 1/4 of it on Sunday. What fraction of the book has she read?", "{17/20}", "3/5+1/4"),
+      W("A bike shop marks up a $240 bike by 35%. What is the selling price?", "$324.00", "240*1.35"),
+      W("The sum of three consecutive integers is 72. What is the smallest of the three?", "23", "(72-3)/3")] },
+  8: { title:"Grade 8 Math Practice", h1:"Grade 8<br>Math Practice", sub:"Exponents, Linear Equations & the Pythagorean Theorem",
+    skills:["Exponent rules", "Scientific notation", "Square roots and cube roots", "Multi-step equations", "Slope and equations of lines", "Systems of equations", "Pythagorean theorem and volume", "Functions and word problems"],
+    sections:[S("Exponent rules · 1", "drill", Q.exp1, 30, {cols:2, size:15, tip:"Multiply: add exponents. Divide: subtract exponents. Power of a power: multiply exponents."}),
+      S("Exponent rules · 2", "drill", Q.exp2, 30, {cols:2, size:15, tip:"Write answers with positive exponents. Any nonzero number to the 0 power is 1."}),
+      S("Scientific notation", "drill", Q.sciConv, 30, {cols:2, size:13, wide:true, tip:"Write standard numbers in scientific notation, and scientific notation in standard form."}),
+      S("Operations with scientific notation", "drill", Q.sciOps, 20, {cols:1, size:14, wide:true, tip:"Multiply or divide the numbers, then use exponent rules for the powers of 10. Write the answer in scientific notation."}),
+      S("Square roots and cube roots", "drill", Q.roots, 45, {cols:3, size:14}),
+      S("Multi-step equations · 1", "cells", Q.multiStep, 15, {cols:3, size:13, tip:"Distribute, combine like terms, get the variable on one side, then solve."}),
+      S("Multi-step equations · 2", "cells", Q.multiStep, 15, {cols:3, size:13}),
+      S("Multi-step equations · 3", "cells", Q.multiStep, 15, {cols:3, size:13}),
+      S("Slope from two points", "drill", Q.slope, 30, {cols:2, size:13, tip:"m = (y₂ − y₁) ÷ (x₂ − x₁). Simplify fractions."}),
+      S("Equation of a line", "drill", Q.line2, 20, {cols:1, size:13, wide:true, lab:"", tip:"Find the slope, then the y-intercept. Write the equation as y = mx + b."}),
+      S("Systems of equations · 1", "cells", Q.sysSlope, 10, {cols:2, size:14, tip:"Solve each system. Write the answer as (x, y)."}),
+      S("Systems of equations · 2", "cells", Q.sysStd, 10, {cols:2, size:14, tip:"Use substitution or elimination. Write the answer as (x, y)."}),
+      S("Pythagorean theorem · 1", "cells", () => Q.pyth(0), 12, {cols:3, size:11, tip:"a² + b² = c². The hypotenuse c is across from the right angle. Not drawn to scale."}),
+      S("Pythagorean theorem · 2", "cells", () => Q.pyth(1), 12, {cols:3, size:11, tip:"Round to the nearest tenth. Not drawn to scale."}),
+      S("Volume of cylinders, cones and spheres", "cells", Q.volPi, 15, {cols:3, size:12, tip:"Leave answers in terms of π. Cylinder: πr²h. Cone: ⅓πr²h. Sphere: ⁴⁄₃πr³."}),
+      S("Evaluating functions", "cells", () => Q.feval(1), 15, {cols:3, size:13})],
+    words:[W("A 13-foot ladder leans against a wall. Its base is 5 feet from the wall. How high up the wall does it reach?", "12 ft", "sqrt(13**2-5**2)"),
+      W("The distance from Earth to the Sun is about 93,000,000 miles. Write this in scientific notation.", "9.3 × 10^7 miles", "9.3e7"),
+      W("A plumber charges a $45 visit fee plus $30 per hour. How much does a 4-hour job cost?", "$165", "45+30*4"),
+      W("A can has a radius of 3 cm and a height of 10 cm. What is its volume, in terms of π?", "90π cm^3", "90*pi"),
+      W("Plan A costs $25 plus $5 per movie. Plan B costs $10 per movie. For how many movies do the plans cost the same?", "5 movies", "25/5"),
+      W("A line passes through (0, 4) and (2, 10). What is its slope?", "3", "(10-4)/2"),
+      W("Adult tickets cost $8 and child tickets cost $5. A family bought 7 tickets for $47. How many adult tickets did they buy?", "4 adult tickets", "4"),
+      W("A ball has a radius of 6 inches. What is its volume, in terms of π?", "288π in^3", "4/3*pi*6**3"),
+      W("A virus is about 0.0000012 meters wide. Write this in scientific notation.", "1.2 × 10^{-6} m", "1.2e-6"),
+      W("A TV screen is 32 inches wide and 24 inches tall. How long is its diagonal?", "40 in", "sqrt(32**2+24**2)"),
+      W("A taxi charges $3 plus $2 per mile. Ben paid $19. How many miles did he ride?", "8 miles", "(19-3)/2"),
+      W("The cost of x pizzas with delivery is C(x) = 12x + 5 dollars. What is the cost of 4 pizzas?", "$53", "12*4+5")] },
+  9: { title:"Algebra 1 Practice", h1:"Grade 9<br>Algebra 1", sub:"Equations, Systems, Polynomials & Quadratics",
+    skills:["Multi-step equations and inequalities", "Slope-intercept form", "Systems of equations", "Exponent rules with monomials", "Adding and multiplying polynomials", "Factoring", "Solving quadratics by factoring", "Simplifying radicals"],
+    sections:[S("Multi-step equations · 1", "cells", Q.multiStep9, 15, {cols:3, size:13}),
+      S("Multi-step equations · 2", "cells", Q.multiStep9, 15, {cols:3, size:13}),
+      S("Multi-step inequalities", "cells", Q.ineq2, 15, {cols:3, size:13, tip:"Flip the inequality sign when you multiply or divide by a negative number."}),
+      S("Slope-intercept form", "cells", Q.rewrite, 15, {cols:3, size:13, tip:"Rewrite each equation in the form y = mx + b."}),
+      S("Systems of equations · 1", "cells", Q.sysStd, 10, {cols:2, size:14, tip:"Use substitution or elimination. Write the answer as (x, y)."}),
+      S("Systems of equations · 2", "cells", Q.sysStd, 10, {cols:2, size:14}),
+      S("Monomials and exponent rules", "drill", Q.monomial, 20, {cols:2, size:15}),
+      S("Adding and subtracting polynomials", "cells", Q.polyAdd, 12, {cols:2, size:13, tip:"Distribute the negative sign when subtracting, then combine like terms."}),
+      S("Multiplying polynomials · 1", "cells", Q.polyMul, 15, {cols:3, size:13}),
+      S("Multiplying polynomials · 2", "cells", Q.polyMul, 15, {cols:3, size:13}),
+      S("Factoring · 1", "cells", Q.factor1, 15, {cols:3, size:14, tip:"Look for a greatest common factor first."}),
+      S("Factoring · 2", "cells", Q.factor2, 15, {cols:3, size:14, tip:"Includes ax² + bx + c and the difference of squares."}),
+      S("Solving quadratics by factoring · 1", "cells", () => Q.quadSolve(0), 15, {cols:3, size:13, tip:"Factor, set each factor equal to zero, and solve."}),
+      S("Solving quadratics by factoring · 2", "cells", () => Q.quadSolve(1), 15, {cols:3, size:13}),
+      S("Simplifying radicals", "drill", Q.radical, 30, {cols:2, size:15}),
+      S("Evaluating functions", "cells", () => Q.feval(1), 15, {cols:3, size:13})],
+    words:[W("A rectangle's length is 3 cm more than twice its width. Its perimeter is 42 cm. What is the width?", "6 cm", "6"),
+      W("A rectangle's area is x² + 7x + 12. Its width is x + 3. Write an expression for its length.", "x + 4", "sym:x+4"),
+      W("A ball's height is h = -16t² + 64t feet after t seconds. After how many seconds does it hit the ground?", "4 seconds", "4"),
+      W("3 adult and 2 child tickets cost $46. 2 adult and 4 child tickets cost $44. How much is one adult ticket?", "$12", "12"),
+      W("You have $200 and save $15 per week. After how many weeks will you have at least $500?", "20 weeks", "(500-200)/15"),
+      W("The sum of two numbers is 30 and their difference is 8. What is the larger number?", "19", "(30+8)/2"),
+      W("A square has sides of length x + 5. Write its area as a polynomial.", "x^2 + 10x + 25", "sym:x**2+10*x+25"),
+      W("The product of two consecutive positive integers is 132. What are the integers?", "11 and 12", "str:11 and 12"),
+      W("Gym A charges $30 per month. Gym B charges $90 to join plus $20 per month. After how many months do they cost the same?", "9 months", "90/10"),
+      W("A car worth $20,000 loses 15% of its value each year. What is it worth after 2 years?", "$14,450", "20000*0.85**2"),
+      W("A garden has an area of 60 square feet. Its length is 7 feet more than its width. What is the width?", "5 ft", "5"),
+      W("A line has slope 2 and passes through (3, 1). Write its equation in slope-intercept form.", "y = 2x - 5", "symy:2*x-5")] },
+  10: { title:"Geometry Practice", h1:"Grade 10<br>Geometry", sub:"Angles, Triangles, Trigonometry, Circles & Volume",
+    skills:["Angle relationships and polygons", "Area, perimeter and circles", "Pythagorean theorem and special right triangles", "Trigonometric ratios", "Distance and midpoint", "Similar triangles", "Volume and surface area", "Transformations"],
+    sections:[S("Angle relationships", "drill", Q.angle, 24, {cols:1, size:13, tip:"Complementary angles add to 90°. Supplementary angles add to 180°. Triangle angles add to 180°."}),
+      S("Angles of polygons", "drill", Q.polyAng, 24, {cols:1, size:13, tip:"Interior angle sum = (n − 2) × 180°. Exterior angles of any polygon add to 360°."}),
+      S("Area and perimeter", "cells", () => Q.area(true), 9, {cols:3, size:11}),
+      S("Circles", "drill", Q.circPi, 20, {cols:1, size:13, tip:"Leave answers in terms of π. Arc length = (angle ÷ 360) × 2πr. Sector area = (angle ÷ 360) × πr²."}),
+      S("Pythagorean theorem", "cells", () => Q.pyth(rnd() < 0.5 ? 0 : 1), 12, {cols:3, size:11, tip:"Round to the nearest tenth when needed. Not drawn to scale."}),
+      S("Special right triangles", "cells", Q.special, 12, {cols:2, size:13, tip:"45°–45°–90°: legs x, hypotenuse x√2. 30°–60°–90°: short leg x, long leg x√3, hypotenuse 2x."}),
+      S("Trigonometric ratios", "cells", Q.trig3, 9, {cols:3, size:11, tip:"SOH CAH TOA. Write each ratio as a simplified fraction."}),
+      S("Solving right triangles", "cells", Q.trigX, 9, {cols:3, size:11, tip:"Use sine, cosine or tangent. Round to the nearest tenth. Not drawn to scale."}),
+      S("Distance formula", "drill", Q.dist, 30, {cols:2, size:13, tip:"d = √((x₂ − x₁)² + (y₂ − y₁)²). Simplify radicals."}),
+      S("Midpoint formula", "drill", Q.mid, 30, {cols:2, size:13, wide:true, tip:"M = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2)."}),
+      S("Similar triangles", "cells", Q.similar, 12, {cols:2, size:13, tip:"Corresponding sides of similar triangles are proportional."}),
+      S("Volume", "cells", () => Q.vol(0), 12, {cols:2, size:12, tip:"Leave answers in terms of π where needed."}),
+      S("Surface area", "cells", () => Q.vol(1), 12, {cols:2, size:12, tip:"Leave answers in terms of π where needed."}),
+      S("Parallel and perpendicular lines", "drill", Q.parPerp, 20, {cols:1, size:13, tip:"Parallel lines have equal slopes. Perpendicular slopes are negative reciprocals."}),
+      S("Transformations", "drill", Q.transf, 20, {cols:1, size:13, wide:true})],
+    words:[W("A 20-foot ladder leans against a wall and makes a 70° angle with the ground. How high up the wall does it reach? Round to the nearest tenth.", "18.8 ft", "round(20*sin(radians(70)),1)"),
+      W("A circular garden has a diameter of 14 feet. What is its area, in terms of π?", "49π ft^2", "49*pi"),
+      W("A tree casts a 24-foot shadow. At the same time, a 6-foot person casts an 8-foot shadow. How tall is the tree?", "18 ft", "6/8*24"),
+      W("A box is 8 inches long, 5 inches wide and 4 inches tall. What is its volume?", "160 in^3", "8*5*4"),
+      W("From 50 m away from a building, the angle of elevation to the top is 38°. How tall is the building? Round to the nearest tenth.", "39.1 m", "round(50*tan(radians(38)),1)"),
+      W("What is the distance between (-2, 3) and (4, 11)?", "10", "sqrt(6**2+8**2)"),
+      W("A regular hexagon has a perimeter of 48 cm. How long is each side?", "8 cm", "48/6"),
+      W("A cone-shaped cup has a radius of 3 cm and a height of 8 cm. What is its volume, in terms of π?", "24π cm^3", "pi*9*8/3"),
+      W("A pizza with a 12-inch radius is cut into 8 equal slices. What is the area of one slice, in terms of π?", "18π in^2", "144*pi/8"),
+      W("The angles of a triangle measure x°, 2x° and 3x°. What is the largest angle?", "90°", "3*180/6"),
+      W("A square has a diagonal of 10√2 cm. How long is each side?", "10 cm", "10"),
+      W("A ramp rises 3 feet over a horizontal distance of 12 feet. What angle does it make with the ground? Round to the nearest degree.", "14°", "round(degrees(atan(3/12)))")] },
+  11: { title:"Algebra 2 Practice", h1:"Grade 11<br>Algebra 2", sub:"Quadratics, Complex Numbers, Functions, Exponents & Logs",
+    skills:["The quadratic formula", "Complex numbers", "Rational exponents and radicals", "Function operations and inverses", "Logarithms and exponential equations", "Polynomial division and rational expressions", "Sequences and radical equations", "Word problems"],
+    sections:[S("The quadratic formula · real solutions", "cells", Q.quadReal, 12, {cols:3, size:13, tip:"x = (−b ± √(b² − 4ac)) ÷ 2a. Simplify radicals."}),
+      S("The quadratic formula · complex solutions", "cells", Q.quadCx, 12, {cols:3, size:13, tip:"When b² − 4ac is negative, the solutions are complex. √−1 = i."}),
+      S("Complex numbers · 1", "drill", Q.cxOps, 24, {cols:1, size:14, wide:true, tip:"Write each answer in the form a + bi. Remember i² = −1."}),
+      S("Complex numbers · 2", "drill", Q.cxOps, 24, {cols:1, size:14, wide:true}),
+      S("Rational exponents and radicals", "drill", Q.radExp, 30, {cols:2, size:15}),
+      S("Function operations", "cells", Q.fops, 12, {cols:2, size:13}),
+      S("Inverse functions", "cells", Q.inverse, 12, {cols:3, size:13, tip:"Swap x and y, then solve for y."}),
+      S("Evaluating logarithms", "drill", Q.logEval, 36, {cols:3, size:14, tip:"log_b x = y means b^y = x. log with no base means base 10."}),
+      S("Exponential and log equations", "cells", Q.expEq, 15, {cols:3, size:13}),
+      S("Polynomial division", "cells", Q.polyDiv, 12, {cols:2, size:13, tip:"Use long division or synthetic division."}),
+      S("Simplifying rational expressions", "cells", Q.ratExpr, 12, {cols:3, size:13, tip:"Factor the numerator and denominator, then cancel common factors."}),
+      S("Sequences", "cells", Q.seq, 12, {cols:2, size:12, tip:"Arithmetic: aₙ = a₁ + (n − 1)d. Geometric: aₙ = a₁ · rⁿ⁻¹."}),
+      S("Radical equations", "cells", Q.radEq, 15, {cols:3, size:13, tip:"Isolate the radical, then square both sides. Check your answer."}),
+      S("Sum and difference of cubes", "cells", Q.cubes, 15, {cols:3, size:13, tip:"a³ + b³ = (a + b)(a² − ab + b²) and a³ − b³ = (a − b)(a² + ab + b²)."})],
+    words:[W("A ball's height is h = -16t² + 48t + 64 feet after t seconds. After how many seconds does it hit the ground?", "4 seconds", "4"),
+      W("$2,000 is invested at 5% interest compounded yearly. How much is it worth after 3 years?", "$2,315.25", "2000*1.05**3"),
+      W("A bacteria population starts at 300 and doubles every hour. How many bacteria are there after 6 hours?", "19,200", "300*2**6"),
+      W("A sample of 80 grams has a half-life of 5 days. How much remains after 20 days?", "5 g", "80*0.5**4"),
+      W("How many years will it take an investment to double at 7% interest compounded yearly? Round to the nearest tenth.", "10.2 years", "round(log(2)/log(1.07),1)"),
+      W("The sum of a positive number and its square is 56. What is the number?", "7", "7"),
+      W("A rectangle has a perimeter of 34 m and an area of 60 m². What are its dimensions?", "12 m by 5 m", "str:12 m by 5 m"),
+      W("A theater has 20 seats in row 1, 24 in row 2, 28 in row 3, and so on. How many seats are in row 15?", "76 seats", "20+14*4"),
+      W("A car worth $25,000 loses 12% of its value each year. What is it worth after 4 years? Round to the nearest dollar.", "$14,992", "round(25000*0.88**4)"),
+      W("A colony of 5 cells doubles every day. After how many days will there be 160 cells?", "5 days", "log(32,2)"),
+      W("A store marks up an item's cost by $5, then adds 8% tax: f(x) = x + 5 and g(x) = 1.08x. Find g(f(20)).", "$27", "1.08*25"),
+      W("The product of two consecutive positive odd integers is 143. What is the smaller integer?", "11", "11")] },
+  12: { title:"Precalculus Practice", h1:"Grade 12<br>Precalculus", sub:"Trigonometry, Logs, Series, Matrices, Vectors & Limits",
+    skills:["Radians and the unit circle", "Inverse trig and the laws of sines and cosines", "Log equations and compound interest", "Sequences and series", "Matrices and determinants", "Vectors", "Limits and derivatives (calculus preview)", "Polynomial zeros and word problems"],
+    sections:[S("Degrees and radians", "drill", Q.degRad, 30, {cols:3, size:14, tip:"Multiply by π/180 to get radians. Multiply by 180/π to get degrees."}),
+      S("Unit circle · radians", "drill", () => Q.unitC(0), 30, {cols:3, size:14, tip:"Give exact values. Write undefined where needed."}),
+      S("Unit circle · degrees", "drill", () => Q.unitC(1), 30, {cols:3, size:14, tip:"Give exact values. Write undefined where needed."}),
+      S("Inverse trig functions", "drill", Q.invTrig, 30, {cols:2, size:15, tip:"Give answers in radians, using the principal values."}),
+      S("Law of sines and law of cosines", "cells", Q.laws, 12, {cols:2, size:13, tip:"Round to the nearest tenth."}),
+      S("Log and exponential equations", "cells", Q.logEq12, 15, {cols:3, size:13, tip:"Check your answers: the argument of a log must be positive."}),
+      S("Compound interest", "cells", Q.compound, 12, {cols:2, size:12, tip:"A = P(1 + r/n)^(nt). Continuously: A = Pe^(rt). Round to the nearest cent."}),
+      S("Sequences and series · 1", "cells", Q.series, 12, {cols:2, size:13, tip:"Arithmetic: Sₙ = n(a₁ + aₙ)/2. Geometric: Sₙ = a₁(1 − rⁿ)/(1 − r). Infinite: S = a₁/(1 − r)."}),
+      S("Sequences and series · 2", "cells", Q.series, 12, {cols:2, size:13}),
+      S("Determinants", "cells", Q.det, 12, {cols:3, size:13}),
+      S("Matrix operations", "cells", Q.matOps, 12, {cols:2, size:13}),
+      S("Vectors", "cells", Q.vec, 15, {cols:3, size:12, tip:"Leave magnitudes in simplest radical form."}),
+      S("Limits", "cells", Q.limit, 15, {cols:3, size:13, tip:"Try direct substitution. If you get 0/0, factor and cancel."}),
+      S("Derivatives (power rule)", "cells", Q.deriv, 15, {cols:3, size:12, tip:"d/dx(xⁿ) = n·xⁿ⁻¹."}),
+      S("Zeros of polynomials", "cells", Q.zeros, 12, {cols:3, size:13, tip:"Try the rational root theorem, then factor."})],
+    words:[W("$10,000 is invested at 6% interest compounded monthly. What is it worth after 5 years?", "$13,488.50", "round(10000*(1+0.06/12)**60,2)"),
+      W("$5,000 is invested at 4% interest compounded continuously. What is it worth after 10 years?", "$7,459.12", "round(5000*exp(0.4),2)"),
+      W("Two sides of a triangle are 8 and 11, and the angle between them is 40°. How long is the third side? Round to the nearest tenth.", "7.1", "round(sqrt(64+121-176*cos(radians(40))),1)"),
+      W("In triangle ABC, A = 35°, B = 80° and a = 12. Find b. Round to the nearest tenth.", "20.6", "round(12*sin(radians(80))/sin(radians(35)),1)"),
+      W("A ball is dropped from 10 feet. Each bounce reaches 60% of the height before. What total distance does it travel going down?", "25 ft", "10/(1-0.6)"),
+      W("A theater has 30 seats in row 1, and each row has 2 more seats than the one before. How many seats are in the first 20 rows?", "980 seats", "20*(2*30+19*2)/2"),
+      W("Convert 225° to radians.", "{5π/4}", "5*pi/4"),
+      W("A wheel with a radius of 2 ft turns through 150°. How far does a point on its edge travel? Round to the nearest tenth.", "5.2 ft", "round(2*radians(150),1)"),
+      W("The amount of a medicine in the body is A = 200(0.8)^t mg after t hours. How much is left after 3 hours?", "102.4 mg", "200*0.8**3"),
+      W("A town's population is P = 1,500e^(0.02t) after t years. When will it reach 3,000? Round to the nearest tenth.", "34.7 years", "round(log(2)/0.02,1)"),
+      W("A force is represented by the vector ⟨6, 8⟩. What is its magnitude?", "10", "sqrt(36+64)"),
+      W("A car's position is s(t) = t³ - 6t² + 12t meters. What is its velocity at t = 4 seconds? (Velocity is the derivative.)", "12 m/s", "3*16-12*4+12")] },
+};
+const C = GR[GRADE];
+const TITLE = `${C.title} Workbook`;
+document.title = TITLE;
+
+/* ============ page builders ============ */
+const pages = [], keys = [], tracked = [];
+const foot = (n) => `<div class="foot"><span>${TITLE} · Kind Keeping With Love</span><span>${n}</span></div>`;
+const header = (title, tag, sub) => `<div class="ph"><h2>${title}</h2><span class="tag">${tag}</span></div>${sub ? `<p class="sub">${sub}</p>` : ""}`;
+const namebar = (n) => `<div class="namebar"><div class="field"><label>Name</label><span></span></div><div class="field" style="flex:.55"><label>Date</label><span></span></div>${n ? `<div class="field" style="flex:.5"><label>Score /${n}</label><span></span></div>` : ""}</div>`;
+const qhtml = (p) => { if (p.html) return p.html; if (p.lines) return p.lines.map((l, i) => `${i ? '<span class="h">;</span>' : ""}<span class="ln">${R(l)}</span>`).join(""); const [vis_, hid] = String(p.m).split("§"); return R(vis_) + (hid ? `<span class="h">§${hid}</span>` : ""); };
+const gen = (f, n) => { const out = [], seen = new Set(); let g = 0; while (out.length < n) { const p = f(); const k = JSON.stringify([p.m, p.lines, p.html, p.vert]); if (!seen.has(k) || g++ > 800) { seen.add(k); out.push(p); } } return out; };
+
+function section(s) {
+  const list = gen(s.f, s.n);
+  keys.push({label: s.t, start: 1, ans: list.map(p => p.a)});
+  tracked.push(s);
+  let body = "";
+  if (s.lay === "drill") {
+    const rows = Math.ceil(s.n / s.cols);
+    body = `<div class="drill ${s.wide ? "wide" : ""}" style="grid-template-columns:repeat(${s.cols},1fr);grid-template-rows:repeat(${rows},1fr);font-size:${s.size}pt">${list.map((p, k) => `<div><span class="k">${k + 1}.</span><span class="q" data-v="${p.v}">${qhtml(p)}</span>${String(p.m || "").includes("[]") ? "" : `<span class="bl">${p.lab ?? s.lab ?? ""}<span class="blank"></span></span>`}</div>`).join("")}</div>`;
+  } else if (s.lay === "cells") {
+    const rows = Math.ceil(s.n / s.cols);
+    body = `<div class="cells" style="grid-template-columns:repeat(${s.cols},1fr);grid-template-rows:repeat(${rows},1fr);font-size:${s.size}pt">${list.map((p, k) => `<div class="cell"><span class="n">${k + 1}</span><div class="q" data-v="${p.v}">${qhtml(p)}</div>${p.svg || ""}<div class="work"></div><div class="ansl">${p.lab || "Answer"}: <span></span></div></div>`).join("")}</div>`;
+  } else if (s.lay === "vert") {
+    const rows = Math.ceil(s.n / s.cols);
+    body = `<div class="probs" style="grid-template-columns:repeat(${s.cols},1fr);grid-template-rows:repeat(${rows},1fr);font-size:${s.size}pt">${list.map((p, i) => `<div class="prob"><div class="n">${i + 1}</div><div class="q" data-v="${p.v}" style="display:flex;flex-direction:column;align-items:flex-end"><div>${R(p.vert[0])}</div><div class="b"><span class="op">${p.vert[1]}</span><span>${R(p.vert[2])}</span></div></div><div class="ans"></div></div>`).join("")}</div>`;
+  }
+  pages.push({html: header(s.t, `Grade ${GRADE}`) + namebar(s.n) + (s.tip ? `<p class="tip">${s.tip}</p>` : "") + body});
+}
+
+pages.push({cls:"cover", html:`
+  <div class="kicker">Grade ${GRADE} · Practice pages · Answer keys included</div>
+  <h1>${C.h1}</h1>
+  <p style="font-family:Caladea,Georgia,serif;font-size:19pt;color:var(--ink);margin-bottom:10px">${C.sub}</p>
+  <p>Clear, focused practice pages that build confidence one skill at a time, with word problems, a progress tracker, a certificate, and full answer keys.</p>
+  <div class="rule"></div>
+  <div class="field"><label>This book belongs to</label><span></span></div>
+  <div class="contents">${C.skills.join("<br>")}</div>
+  <div class="brand">Kind Keeping With Love</div>`});
+pages.push({html:`${header("How to use this workbook", "For students & parents")}
+  <div class="intro">
+    <p>This workbook gives steady, focused practice with the core skills of ${GRADE >= 9 ? C.title.replace(" Practice", "") : `grade ${GRADE} math`}. Each page works on one skill, so it's easy to see what's been mastered and what needs a little more time.</p>
+    <div class="box" style="margin-bottom:14px"><h3>Skills in this book</h3><div style="font-size:10.5pt;line-height:1.9">${C.skills.map(s => `✓ ${s}`).join("<br>")}</div></div>
+    <ol>
+      <li><b>Go in order.</b> Skills build on each other, so the pages get a little harder as you go.</li>
+      <li><b>Show your work.</b> Every page has room to work each problem out.</li>
+      <li><b>Keep sessions short.</b> One page a day, 15 to 20 minutes, works better than a long sitting.</li>
+      <li><b>Check your answers.</b> Answer keys are at the back. Go over any mistakes. They're how we learn!</li>
+      <li><b>Track progress.</b> Write each score on the progress tracker. A score of 90% or more means that skill is mastered.</li>
+    </ol>
+    <p>Print as many copies of any page as you like for extra practice.</p>
+  </div>
+  <p class="note">For printing: US Letter, "fit to page." For personal, single-family or single-classroom use. Please don't resell or redistribute.</p>`});
+const trackerIndex = pages.length; pages.push(null);
+C.sections.forEach(section);
+[0, 1].forEach(pg => {
+  const set = C.words.slice(pg * 6, pg * 6 + 6);
+  keys.push({label: `Word problems ${pg + 1}`, start: pg * 6 + 1, ans: set.map(w => w.a), wp: set.map(w => w.v)});
+  tracked.push({t:`Word problems ${pg + 1}`, n:6});
+  pages.push({html:`${header(`Word problems ${pg + 1}`, "Think it through", "Read carefully, write an equation or draw a diagram, then solve.")}${namebar(6)}
+    <div class="wp">${set.map((w, i) => `<div class="item"><div class="num">${pg * 6 + i + 1}</div><div class="txt">${w.text.replace(/-(?=\d)/g, "−")}<div class="work"></div><div class="answer">Answer: <span></span></div></div></div>`).join("")}</div>`});
+});
+pages[trackerIndex] = {html:`${header("My progress tracker", "Progress", "Write your score after each page. Color the star when you score 90% or more!")}
+  <div class="fill"><table class="track" style="height:100%"><thead><tr><th style="width:50%">Page</th><th style="text-align:center">Date</th><th style="text-align:center">Score</th><th style="text-align:center">Try again</th><th style="width:9%;text-align:center">★</th></tr></thead>
+  <tbody>${tracked.map(s => `<tr><td>${s.t}</td><td></td><td style="color:var(--muted);font-size:8pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/${s.n}</td><td></td><td style="color:#d9cfc5;font-size:13pt">☆</td></tr>`).join("")}</tbody></table></div>`};
+pages.push({html:`<div class="cert">
+  <div style="font-size:11pt;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600">Certificate of completion</div>
+  <h1>${GRADE >= 9 ? C.title.replace(" Practice", "") : `Grade ${GRADE} Math`} Champion</h1>
+  <div class="big">This certifies that</div><div class="line"></div>
+  <div class="big">has completed the ${TITLE}:<br>${C.sub}!</div>
+  <div style="display:flex;gap:60px;margin-top:50px;width:80%">
+    <div style="flex:1"><div style="border-bottom:1.5px solid var(--ink);height:30px"></div><div style="font-size:9pt;color:var(--muted);margin-top:4px">Date</div></div>
+    <div style="flex:1"><div style="border-bottom:1.5px solid var(--ink);height:30px"></div><div style="font-size:9pt;color:var(--muted);margin-top:4px">Signed</div></div>
+  </div><div style="font-size:40pt;color:var(--accent);margin-top:30px">★ ★ ★</div></div>`});
+
+/* answer keys */
+const colsFor = (k) => { const L = Math.max(...k.ans.map(a => vis(a).length)); const full = k.ans.length > 30 || L > 16; const c = full ? (L > 26 ? 1 : L > 18 ? 2 : L > 11 ? 3 : L > 6 ? 5 : 8) : (L > 9 ? 2 : L > 5 ? 3 : 4); return {full, cols: c}; };
+const est = (k) => { const {cols} = colsFor(k); return 36 + Math.ceil(k.ans.length / cols) * 15; };
+const blk = (k) => { const {full, cols} = colsFor(k); return `<div class="blk ${full ? "full" : ""}"><h4>${k.label}</h4><div class="grid" style="grid-template-columns:repeat(${cols},1fr)">${k.ans.map((a, i) => `<span><b>${i + k.start}.</b><span class="av">${R(a, true)}</span></span>`).join("")}</div></div>`; };
+let kp = [], h = 0, half = null; const BUDGET = 720; const kpages = [];
+keys.forEach(k => { const {full} = colsFor(k); const e = est(k);
+  if (full) { if (half) { h += half + 10; half = null; } if (h + e > BUDGET) { kpages.push(kp); kp = []; h = 0; } kp.push(k); h += e + 10; }
+  else if (half === null) { if (h + e > BUDGET) { kpages.push(kp); kp = []; h = 0; } kp.push(k); half = e; }
+  else { kp.push(k); h += Math.max(half, e) + 10; half = null; } });
+if (kp.length) kpages.push(kp);
+kpages.forEach((list, i) => pages.push({html:`${header(i ? "Answer keys (continued)" : "Answer keys", "Answers")}<div class="key">${list.map(blk).join("")}</div>`}));
+window.__KEYS = keys.map(k => ({label: k.label, wp: k.wp || null}));
+document.getElementById("book").innerHTML = pages.map((p, i) => `<section class="page ${p.cls || ""}">${p.html}${i > 0 ? foot(i + 1) : ""}</section>`).join("");
+</script>
+</body>
+</html>
